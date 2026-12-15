@@ -106,8 +106,8 @@ SERVICES = [
         "range": "$1,000–$5,000 CAD",
         "icon": "grid",
         "blurb": "A fast, mobile-friendly site built and shipped by the same hands that built "
-                 "Road to CISSP and Kay Ayiti — from a one-page landing to a full business "
-                 "site with a blog or catalogue.",
+                 "Road to CISSP, Kay Ayiti and ShipItAyiti — for clients in Montréal, Haiti and "
+                 "the diaspora, from a one-page landing to a full business site.",
         "note": "Price depends on complexity — a landing page starts at $1,000, a full business "
                 "site runs up to $5,000. Scope and a fixed price are agreed before any work starts.",
         "subject": "Website build",
@@ -215,6 +215,9 @@ def _topics() -> list[dict]:
 
 
 def _render(request: Request, name: str, ctx: dict, status_code: int = 200) -> HTMLResponse:
+    path = request.url.path
+    ctx.setdefault("canonical_url", BASE_URL + ("/" if path == "/" else path.rstrip("/")))
+    ctx.setdefault("og_image", f"{BASE_URL}/media/project-zero/key-art.jpg")
     ctx.setdefault("topics", _topics())
     ctx.setdefault("year", date.today().year)   # per request, so the footer turns over on Jan 1
     ctx.setdefault("nav", None)
@@ -254,6 +257,8 @@ def home(request: Request):
         "lab": LAB.status(), "activity": ACTIVITY.feed(_ENTRIES, limit=8),
         "building": [e for e in _ENTRIES if e.get("status") in ("in-progress", "planned")][:3],
         "services": SERVICES,
+        "seo_title": "SpencerLab — Website builds & home servers in Montréal, for Haiti & remote",
+        "seo_desc": "Website development for Haitian businesses and the diaspora, mini home servers built in person in Montréal, and build logs from a working homelab. English, français, kreyòl.",
     })
 
 
@@ -292,7 +297,7 @@ def by_tag(request: Request, tag: str, page: int = 1):
 def search_page(request: Request, q: str = ""):
     q = q.strip()[:120]
     results = search(_ENTRIES, q) if q else []
-    return _render(request, "search.html", {"q": q, "results": results})
+    return _render(request, "search.html", {"q": q, "results": results, "robots": "noindex,follow"})
 
 
 @app.get("/about", response_class=HTMLResponse)
@@ -313,13 +318,25 @@ def projects_page(request: Request):
     by_slug = {e["slug"]: e for e in _ENTRIES}
     projects = [dict(p, entry=by_slug.get(p.get("post"))) for p in PROJECTS]
     return _render(request, "projects.html", {"nav": "projects", "projects": projects,
-                                              "minecraft": MINECRAFT.status()})
+                                              "minecraft": MINECRAFT.status(),
+                                              "seo_title": "Projects — ShipItAyiti, Kay Ayiti, Road to CISSP & more | SpencerLab",
+                                              "seo_desc": "Live products built by SpencerLab: ShipItAyiti and Kay Ayiti for Haiti, Road to CISSP, Farelune, Project Zero — each with its build write-up."})
 
 
 @app.get("/services", response_class=HTMLResponse)
 def services_page(request: Request):
     return _render(request, "services.html", {"nav": "services", "services": SERVICES,
-                                              "email": CONTACT_EMAIL})
+                                              "email": CONTACT_EMAIL,
+                                              "seo_title": "Website Development & Home Server Builds — Montréal, Haiti & Remote | SpencerLab",
+                                              "seo_desc": "Création de site web pour entreprises haïtiennes et la diaspora, website builds $1,000–$5,000 CAD remote, mini home servers $500–$1,500 CAD in Montréal. Fixed price agreed first."})
+
+
+@app.get("/creation-site-web-haiti", response_class=HTMLResponse)
+def haiti_page(request: Request):
+    return _render(request, "haiti.html", {"nav": "services", "services": SERVICES,
+                                           "email": CONTACT_EMAIL, "lang": "fr",
+                                           "seo_title": "Création de site web en Haïti et pour la diaspora | SpencerLab",
+                                           "seo_desc": "Création de site web pour entreprises haïtiennes et la diaspora : site vitrine ou boutique, en français, anglais ou kreyòl. Prix fixe en dollars canadiens, convenu avant de commencer."})
 
 
 @app.get("/api/minecraft")
@@ -398,7 +415,7 @@ def feed(request: Request):
 
 @app.get("/sitemap.xml")
 def sitemap():
-    urls = ["/", "/posts", "/videos", "/topics", "/projects", "/services", "/lab", "/about"]
+    urls = ["/", "/posts", "/videos", "/topics", "/projects", "/services", "/creation-site-web-haiti", "/lab", "/about"]
     urls += [f"/{c['slug']}" for c in CATEGORIES] + [e["url"] for e in _ENTRIES]
     xml = "".join(f"<url><loc>{BASE_URL}{u}</loc></url>" for u in urls)
     return Response('<?xml version="1.0" encoding="UTF-8"?>'
@@ -437,7 +454,7 @@ def entry(request: Request, cat: str, slug: str):
         "entry": post, "nav": "posts", "related": related,
         "newer": _ENTRIES[idx - 1] if idx > 0 else None,
         "older": _ENTRIES[idx + 1] if idx + 1 < len(_ENTRIES) else None,
-        "canonical": f"{BASE_URL}{post['url']}",
+        "canonical": f"{BASE_URL}{post['url']}", "seo_title": f"{post['title']} | SpencerLab", "seo_desc": post["summary"],
     })
 
 

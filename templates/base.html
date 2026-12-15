@@ -1,11 +1,43 @@
 <!doctype html>
 {% import "macros.html" as bm %}
-<html lang="en">
+<html lang="{{ lang or 'en' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}SpencerLab — build logs, security write-ups & videos{% endblock %}</title>
-<meta name="description" content="{% block description %}A self-hosted technical journal and vlog — infrastructure built, faults repaired, systems pentested and assessed, networks administered. The commands, the wrong turns, and why each fix mattered.{% endblock %}">
+<title>{% block title %}{{ seo_title or "SpencerLab — Website builds & home servers | Montréal, Haiti & remote" }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ seo_desc or "Website development for Haitian businesses and the diaspora, mini home servers built in Montréal, and build logs from a working homelab." }}{% endblock %}">
+<meta name="author" content="Spencer Spady">
+{% if robots %}<meta name="robots" content="{{ robots }}">{% endif %}
+<link rel="canonical" href="{{ canonical or canonical_url }}">
+<link rel="alternate" hreflang="en" href="{{ base_url }}/services">
+<link rel="alternate" hreflang="fr" href="{{ base_url }}/creation-site-web-haiti">
+<link rel="alternate" hreflang="x-default" href="{{ base_url }}/services">
+<meta property="og:site_name" content="SpencerLab">
+<meta property="og:locale" content="{{ 'fr_CA' if lang == 'fr' else 'en_CA' }}">
+<meta property="og:type" content="{% block og_type %}website{% endblock %}">
+<meta property="og:title" content="{{ seo_title or 'SpencerLab — Website builds & home servers' }}">
+<meta property="og:description" content="{{ seo_desc or 'Website development for Haitian businesses and the diaspora; mini home servers in Montréal.' }}">
+<meta property="og:url" content="{{ canonical or canonical_url }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:alt" content="Project Zero key art by SpencerLab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ seo_title or 'SpencerLab — Website builds & home servers' }}">
+<meta name="twitter:description" content="{{ seo_desc or 'Website development for Haitian businesses and the diaspora; mini home servers in Montréal.' }}">
+<meta name="twitter:image" content="{{ og_image }}">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"ProfessionalService","@id":"{{ base_url }}/#business","name":"SpencerLab","url":"{{ base_url }}/",
+ "description":"Website development for Haitian businesses and the diaspora, and mini home server builds in Montréal.",
+ "email":"spencerawlson.spad@gmail.com","priceRange":"$500–$5,000 CAD","currenciesAccepted":"CAD",
+ "areaServed":[{"@type":"City","name":"Montréal"},{"@type":"Country","name":"Haiti"},{"@type":"Place","name":"Remote — Haitian diaspora"}],
+ "knowsLanguage":["en","fr","ht"],
+ "founder":{"@type":"Person","name":"Spencer Spady","sameAs":["https://github.com/spencerawlson"]},
+ "makesOffer":[
+  {"@type":"Offer","itemOffered":{"@type":"Service","name":"Website development — création de site web Haïti et diaspora"},"priceSpecification":{"@type":"PriceSpecification","minPrice":1000,"maxPrice":5000,"priceCurrency":"CAD"}},
+  {"@type":"Offer","itemOffered":{"@type":"Service","name":"Mini home server builds in Montréal"},"priceSpecification":{"@type":"PriceSpecification","minPrice":500,"maxPrice":1500,"priceCurrency":"CAD"}}]},
+{"@type":"WebSite","@id":"{{ base_url }}/#website","url":"{{ base_url }}/","name":"SpencerLab","inLanguage":["en","fr"]}
+]}
+</script>
 {% block head_extra %}{% endblock %}
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#070C18">
@@ -13,14 +45,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/static/site.css?v=27">
+<link rel="stylesheet" href="/static/site.css?v=28">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='%232563EB'/><stop offset='1' stop-color='%230EA5E9'/></linearGradient></defs><rect width='32' height='32' rx='7' fill='url(%23g)'/><text x='16' y='21' font-family='monospace' font-weight='700' font-size='14' text-anchor='middle' fill='white'>&gt;_</text></svg>">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="SpencerLab home"><span class="mark">&gt;_</span><span class="name"><b>SPENCERLAB</b><small>SECURITY · INFRASTRUCTURE</small></span></a>
+    <a class="brand" href="/" aria-label="SpencerLab home"><span class="mark">&gt;_</span><span class="name"><b>SPENCERLAB</b><small>WEBSITES · HOME SERVERS · SECURITY</small></span></a>
     <span class="status-pill"><span class="ping" aria-hidden="true"></span><span class="ok">SERVING FROM THE HOMELAB</span><span class="sep">|</span><span class="dim">0 INBOUND PORTS</span></span>
     <nav class="mainnav" aria-label="Main">
       <a href="/posts" {% if nav == 'posts' %}aria-current="page"{% endif %}>Posts</a>
@@ -40,7 +72,7 @@
       <a class="iconbtn only-mobile" href="/search" aria-label="Search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       </a>
-      <a class="head-btn" href="https://github.com/spencerawlson" rel="noopener" target="_blank">{{ bm.icon("github") }}<span>GitHub</span></a>
+      <a class="head-btn" href="/services"><span>Start a project</span></a>
     </div>
   </div>
 </header>
@@ -53,8 +85,8 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="brand" href="/"><span class="mark">&gt;_</span><span class="name"><b>SPENCERLAB</b><small>SECURITY · INFRASTRUCTURE</small></span></a>
-        <p>Build logs, security write-ups and videos from a working homelab — the commands, the wrong turns, and why each fix mattered.</p>
+        <a class="brand" href="/"><span class="mark">&gt;_</span><span class="name"><b>SPENCERLAB</b><small>WEBSITES · HOME SERVERS · SECURITY</small></span></a>
+        <p>Websites for Haitian businesses and the diaspora, home servers in Montréal — and the build logs that prove the work. English · français · kreyòl.</p>
       </div>
       <div>
         <h4>Read</h4>
@@ -64,6 +96,7 @@
           <li><a href="/topics">Topics</a></li>
           <li><a href="/projects">Projects</a></li>
           <li><a href="/services">Services</a></li>
+          <li><a href="/creation-site-web-haiti" lang="fr">Création de site web — Haïti</a></li>
           <li><a href="/lab">Live lab</a></li>
           <li><a href="/search">Search</a></li>
         </ul>

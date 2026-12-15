@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}Création de site web en Haïti et pour la diaspora | SpencerLab{% endblock %}
+{% block description %}Création de site web pour entreprises haïtiennes et la diaspora : site vitrine ou boutique, en français, anglais ou kreyòl. Prix fixe en dollars canadiens, convenu avant de commencer.{% endblock %}
+{% block head_extra %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr","mainEntity":[
+{"@type":"Question","name":"Combien coûte la création d'un site web ?","acceptedAnswer":{"@type":"Answer","text":"Une page de présentation commence à 1 000 $ CAD et un site d'entreprise complet va jusqu'à 5 000 $ CAD. Le prix exact est fixe et convenu par courriel avant le début des travaux."}},
+{"@type":"Question","name":"Le site peut-il être en français, en anglais ou en kreyòl ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Les sites peuvent être livrés en français, en anglais ou en créole haïtien, ou en plusieurs langues."}},
+{"@type":"Question","name":"Travaillez-vous avec des entreprises en Haïti ?","acceptedAnswer":{"@type":"Answer","text":"Oui, à distance, ainsi qu'avec la diaspora haïtienne à Montréal et ailleurs. Kay Ayiti et ShipItAyiti sont des produits en ligne construits pour Haïti."}}]}
+</script>
+{% endblock %}
+{% block content %}
+
+<section class="wrap about-hero">
+  <div>
+    <p class="kicker">Création de site web — Haïti &amp; diaspora</p>
+    <h1>Un site web pour votre entreprise haïtienne, dans la langue de vos clients.</h1>
+    <p>Je construis des sites rapides et adaptés au mobile pour des entreprises en Haïti et pour la diaspora haïtienne — à Montréal et ailleurs. En <b>français, anglais ou kreyòl</b>, avec un prix fixe en dollars canadiens convenu avant de commencer.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:{{ email }}?subject={{ 'Création de site web — Haïti' | urlencode }}">Demander un prix fixe</a>
+      <a class="btn" href="/projects">Voir les projets</a>
+    </div>
+  </div>
+  <div class="card-side hud">
+    <dl>
+      <div><dt>Page de présentation</dt><dd>à partir de 1 000 $ CAD</dd></div>
+      <div><dt>Site d'entreprise</dt><dd>jusqu'à 5 000 $ CAD</dd></div>
+      <div><dt>Langues</dt><dd>Français · English · Kreyòl</dd></div>
+      <div><dt>Contact</dt><dd><a href="mailto:{{ email }}">{{ email }}</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="h-preuve">
+  <div class="sec-head"><div><h2 id="h-preuve">Déjà en ligne, pour Haïti</h2>
+  <p>Pas des maquettes : des produits réels, construits et exploités par la personne que vous engagez.</p></div></div>
+  <div class="skills">
+    <div class="skill"><h3>Kay Ayiti</h3><p>Plateforme de logement pour Haïti, en français d'abord, pensée pour le mobile. <a href="https://kayayiti.app" rel="noopener">kayayiti.app ↗</a></p></div>
+    <div class="skill"><h3>ShipItAyiti</h3><p>Expédition de colis Montréal–Haïti avec réservation et suivi en ligne. <a href="https://shipitayiti.com" rel="noopener">shipitayiti.com ↗</a></p></div>
+    <div class="skill"><h3>Road to CISSP</h3><p>Plateforme de formation en cybersécurité avec abonnements. <a href="https://road2cissp.com" rel="noopener">road2cissp.com ↗</a></p></div>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="h-inclus">
+  <div class="sec-head"><div><h2 id="h-inclus">Ce qui est inclus</h2></div></div>
+  <div class="skills">
+    <div class="skill"><h3>Design mobile d'abord</h3><p>Rapide sur téléphone, lisible sur petit écran, sans défilement horizontal.</p></div>
+    <div class="skill"><h3>Contact facile</h3><p>Formulaire de contact et chemins WhatsApp pensés pour vos clients, en Haïti ou dans la diaspora.</p></div>
+    <div class="skill"><h3>SEO de base</h3><p>Titres, descriptions, sitemap et données structurées pour être trouvé sur Google.</p></div>
+    <div class="skill"><h3>Mise en ligne</h3><p>Hébergement, nom de domaine et site en ligne — pas seulement des fichiers livrés.</p></div>
+    <div class="skill"><h3>Prix fixe d'abord</h3><p>Portée et prix convenus par courriel avant tout travail. Aucun compteur horaire.</p></div>
+    <div class="skill"><h3>30 jours de corrections</h3><p>Sur le forfait site d'entreprise, les corrections sont incluses pendant 30 jours.</p></div>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="h-faq">
+  <div class="sec-head"><div><h2 id="h-faq">Questions fréquentes</h2></div></div>
+  <div class="skills">
+    <div class="skill"><h3>Combien coûte la création d'un site web ?</h3><p>Une page de présentation commence à 1 000 $ CAD et un site d'entreprise complet va jusqu'à 5 000 $ CAD. Le prix exact est fixe et convenu par courriel avant le début des travaux.</p></div>
+    <div class="skill"><h3>Le site peut-il être en français, en anglais ou en kreyòl ?</h3><p>Oui. Les sites peuvent être livrés en français, en anglais ou en créole haïtien, ou en plusieurs langues.</p></div>
+    <div class="skill"><h3>Travaillez-vous avec des entreprises en Haïti ?</h3><p>Oui, à distance, ainsi qu'avec la diaspora haïtienne à Montréal et ailleurs. Kay Ayiti et ShipItAyiti sont des produits en ligne construits pour Haïti.</p></div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="contact-band">
+    <div>
+      <h2>Prêt à commencer ?</h2>
+      <p>Un courriel suffit : dites-moi ce que fait votre entreprise et ce que le site doit accomplir.</p>
+    </div>
+    <a class="btn" href="mailto:{{ email }}?subject={{ 'Création de site web — Haïti' | urlencode }}">Écrire à {{ email }}</a>
+  </div>
+</section>
+{% endblock %}

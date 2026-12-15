@@ -2,9 +2,8 @@
 {% import "macros.html" as m %}
 {% block title %}{{ entry.title }} · SpencerLab{% endblock %}
 {% block description %}{{ entry.summary }}{% endblock %}
+{% block og_type %}article{% endblock %}
 {% block head_extra %}
-<link rel="canonical" href="{{ canonical }}">
-<meta property="og:type" content="article">
 <meta property="og:title" content="{{ entry.title }}">
 <meta property="og:description" content="{{ entry.summary }}">
 <meta property="og:url" content="{{ canonical }}">
