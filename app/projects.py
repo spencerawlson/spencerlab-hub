@@ -42,6 +42,9 @@ PROJECTS = [
      "post": "farelune", "status": "in-progress"},
     {"slug": "project-zero", "name": "Project Zero", "kind": "Game · In development",
      "logo": "project-zero.svg",
+     "image": "/media/project-zero/key-art.jpg",
+     "image_alt": "Project Zero key art: a white robot stands on a rain-slick neon street "
+                  "in the robot city of NEXUS-01 at night",
      "blurb": "A free-to-play open-world Roblox game set in a robot city: jobs, missions, "
               "driving, a rescue loop and a goals system. Built with Rojo and Luau under "
               "automated tests; in private playtest, no public link yet.",

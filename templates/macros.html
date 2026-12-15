@@ -33,7 +33,7 @@
 {% macro thumb(e) -%}
 {% set img = e.poster_url if e.type == "video" else e.cover_url %}
 {% if img %}
-<div class="thumb"><img src="{{ img }}" alt="" loading="lazy">
+<div class="thumb"><img src="{{ img }}" alt="{{ e.cover_alt or '' }}" loading="lazy">
 {% else %}
 <div class="thumb gen" data-cat="{{ e.category }}"><span class="word">{{ e.category_name }}</span>
 {% if e.logo_urls %}<span class="logos" data-n="{{ e.logo_urls | length }}">{% for u in e.logo_urls %}<span class="plate"><img src="{{ u }}" alt="" loading="lazy"></span>{% endfor %}</span>

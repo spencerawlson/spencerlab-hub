@@ -15,6 +15,8 @@
   "logos": [
     "project-zero.svg"
   ],
+  "cover": "key-art.jpg",
+  "cover_alt": "Project Zero key art: a white robot stands on a rain-slick neon street in the robot city of NEXUS-01 at night",
   "status": "in-progress",
   "updates": [
     {

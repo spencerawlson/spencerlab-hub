@@ -375,7 +375,8 @@ code,kbd,pre,.mono{font-family:var(--mono)}
 .prose .small{font-size:14px; color:var(--ink-2)}
 .prose :not(pre) > code{font-size:.84em; color:var(--accent-ink); background:var(--surface-2); border:1px solid var(--line-2); padding:.1em .4em; border-radius:4px; word-break:break-word}
 .prose pre{background:var(--term-bg); color:var(--term-ink); border:1px solid var(--term-line); border-radius:8px; padding:16px 18px; overflow-x:auto; font-size:13px; line-height:1.7; margin:1.5em 0}
-.prose img{border-radius:8px; border:1px solid var(--line); height:auto}
+.prose img{border-radius:8px; border:1px solid var(--line); height:auto; max-width:100%}
+.prose figure img{display:block; width:100%}
 .prose figure{margin:2em 0}
 .prose figure svg{display:block; width:100%; height:auto; background:var(--void); color:var(--ink-2); border:1px solid var(--line); border-radius:var(--r); padding:12px}
 .prose figcaption{font-family:var(--mono); font-size:12px; color:var(--ink-3); text-align:center; margin-top:10px}
@@ -453,6 +454,8 @@ code,kbd,pre,.mono{font-family:var(--mono)}
 .project{display:flex; flex-direction:column; overflow:hidden; transition:.2s}
 a.project:hover{transform:translateY(-2px); border-color:rgba(37,99,235,.5)}
 .project .logo{height:190px; display:grid; place-items:center; border-bottom:1px solid var(--line); background:radial-gradient(60% 80% at 50% 40%, rgba(37,99,235,.18), transparent 70%), var(--void)}
+.project .cover{height:190px; border-bottom:1px solid var(--line); overflow:hidden; background:var(--void)}
+.project .cover img{width:100%; height:100%; object-fit:cover; display:block}
 .project .logo img{width:150px; height:150px; object-fit:contain; padding:14px; border-radius:26px; background:#F8FAFC; box-shadow:0 0 0 1px rgba(14,165,233,.35), 0 0 28px rgba(37,99,235,.3)}
 .project .logo.lab{color:var(--accent)}
 .project .logo.lab svg{width:120px; height:120px; fill:none; stroke:currentColor; stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round}

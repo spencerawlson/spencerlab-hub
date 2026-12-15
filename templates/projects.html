@@ -30,7 +30,8 @@
   <div class="projects">
     {% for p in projects %}
     <article class="project">
-      <div class="logo"><img src="/static/logos/{{ p.logo }}" alt="" loading="lazy"></div>
+      {% if p.image %}<div class="cover"><img src="{{ p.image }}" alt="{{ p.image_alt or '' }}" loading="lazy"></div>
+      {% else %}<div class="logo"><img src="/static/logos/{{ p.logo }}" alt="" loading="lazy"></div>{% endif %}
       <div class="pb">
         <div class="top">
           <span class="chip">{{ p.kind }}</span>
