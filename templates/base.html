@@ -45,7 +45,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/static/site.css?v=29">
+<link rel="stylesheet" href="/static/site.css?v=30">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='%232563EB'/><stop offset='1' stop-color='%230EA5E9'/></linearGradient></defs><rect width='32' height='32' rx='7' fill='url(%23g)'/><text x='16' y='21' font-family='monospace' font-weight='700' font-size='14' text-anchor='middle' fill='white'>&gt;_</text></svg>">
 </head>
 <body>
@@ -73,6 +73,19 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       </a>
       <a class="lang-switch" href="{{ switch_url }}" hreflang="{{ 'en' if lang == 'fr' else 'fr' }}" aria-label="{{ t.switch_aria }}">{{ t.switch_label }}</a>
+      <details class="mobile-menu">
+        <summary aria-label="{{ t.nav_menu or 'Menu' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <nav class="mobile-nav" aria-label="Main">
+          <a href="{{ pfx }}/posts">{{ t.nav_posts }}</a>
+          <a href="{{ pfx }}/videos">{{ t.nav_videos }}</a>
+          <a href="{{ pfx }}/topics">{{ t.nav_topics }}</a>
+          <a href="{{ pfx }}/projects">{{ t.nav_projects }}</a>
+          <a href="{{ pfx }}/services">{{ t.nav_services }}</a>
+          <a href="{{ pfx }}/lab">{{ t.nav_lab }}</a>
+          <a href="{{ pfx }}/about">{{ t.nav_about }}</a>
+          <a class="mobile-cta" href="{{ pfx }}/services">{{ t.start_project }}</a>
+        </nav>
+      </details>
       <a class="head-btn" href="{{ pfx }}/services"><span>{{ t.start_project }}</span></a>
     </div>
   </div>
