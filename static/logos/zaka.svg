@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
-  <title id="t">IKO 3D</title>
+  <title id="t">Zaka 3D</title>
   <defs>
     <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1c1d30"/>
@@ -48,17 +48,6 @@
     <path d="M134 226 L 110 236" stroke="url(#body)" stroke-width="8" stroke-linecap="round"/>
   </g>
 
-  <!-- IKO -->
-  <g stroke="#ffffff" stroke-width="34" fill="none" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M140 292 V 372"/>
-    <path d="M196 292 V 372"/>
-    <path d="M266 292 L 214 332 L 268 372"/>
-    <ellipse cx="350" cy="332" rx="40" ry="40"/>
-  </g>
-
-  <!-- 3D -->
-  <g stroke="url(#three-d)" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M306 416 H 340 L 323 434 C 344 432 353 446 347 459 C 341 472 318 474 307 465"/>
-    <path d="M372 414 V 472 H 382 C 416 472 422 414 382 414 Z"/>
-  </g>
+  <!-- ZAKA 3D wordmark -->
+  <text x="256" y="408" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="86" font-weight="800" letter-spacing="2"><tspan fill="#ffffff">ZAKA</tspan><tspan fill="url(#three-d)"> 3D</tspan></text>
 </svg>

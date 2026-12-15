@@ -3,7 +3,7 @@
   "title": "Zaka 3D — the AI Creative Workspace: a 3D character studio in the browser",
   "category": "built",
   "date": "2026-12-15",
-  "summary": "Zaka 3D is the AI Creative Workspace (the app is IKO 3D): a browser-based 3D character studio — light a mannequin like a studio photographer, pose it joint by joint or from a photo, import GLB/VRM characters, set faces and expressions, animate on a timeline, and export stills, video, GLB and STL. No accounts, no backend; pose-from-photo runs on-device.",
+  "summary": "Zaka 3D is the AI Creative Workspace: a browser-based 3D character studio — light a mannequin like a studio photographer, pose it joint by joint or from a photo, import GLB/VRM characters, set faces and expressions, animate on a timeline, and export stills, video, GLB and STL. No accounts, no backend; pose-from-photo runs on-device.",
   "tags": [
     "3D",
     "Three.js",
@@ -12,7 +12,7 @@
   ],
   "source": "hand",
   "cover": "logo.png",
-  "cover_alt": "IKO 3D logo",
+  "cover_alt": "Zaka 3D logo",
   "logos": [
     "zaka.svg"
   ],

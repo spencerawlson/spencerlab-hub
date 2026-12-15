@@ -48,8 +48,8 @@ PROJECTS = [
      "post": "farelune", "status": "in-progress"},
     {"slug": "zaka-3d", "name": "Zaka 3D", "kind": "AI Creative Workspace · 3D studio",
      "logo": "zaka.svg",
-     "image": "/media/zaka-3d/logo.png", "image_alt": "IKO 3D logo", "image_fit": "contain",
-     "blurb": "The AI Creative Workspace (app: IKO 3D) — a 3D character studio in the "
+     "image": "/media/zaka-3d/logo.png", "image_alt": "Zaka 3D logo", "image_fit": "contain",
+     "blurb": "The AI Creative Workspace — a 3D character studio in the "
               "browser: studio lighting, joint-by-joint posing or pose-from-photo "
               "(MediaPipe, on-device), GLB/VRM character import, faces and expressions, "
               "keyframe animation, and still/video/GLB/STL export. No accounts, no backend.",
