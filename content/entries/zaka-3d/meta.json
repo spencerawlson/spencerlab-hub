@@ -1,0 +1,20 @@
+{
+  "slug": "zaka-3d",
+  "title": "Zaka 3D — Zaka Atelier, rebuilt: gallery, prints and a 3D panel",
+  "category": "built",
+  "date": "2026-12-15",
+  "summary": "Zaka Atelier is my brother Miglie's art and print studio. I rebuilt its site as a clean gallery with a prints shop, cart and contact pages, and a dedicated 3D animation panel — the artwork slots are placeholders until his real pieces go in. The domain isn't serving the new site yet, so no live link.",
+  "tags": [
+    "Gallery",
+    "Prints",
+    "3D",
+    "Family"
+  ],
+  "source": "hand",
+  "cover": "logo.png",
+  "cover_alt": "ZAKA wordmark",
+  "logos": [
+    "zaka.svg"
+  ],
+  "status": "in-progress"
+}

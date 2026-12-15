@@ -46,6 +46,15 @@ PROJECTS = [
      "tags": ["EN · FR", "Flights", "Destination guides"],
      "link": "https://farelune.com", "link_text": "farelune.com",
      "post": "farelune", "status": "in-progress"},
+    {"slug": "zaka-3d", "name": "Zaka 3D", "kind": "Art studio · Gallery & 3D",
+     "logo": "zaka.svg",
+     "image": "/media/zaka-3d/logo.png", "image_alt": "ZAKA wordmark", "image_fit": "contain",
+     "blurb": "Zaka Atelier — my brother Miglie's art and print studio, rebuilt as a clean "
+              "gallery site with a prints shop, cart and a dedicated 3D animation panel. "
+              "Artwork slots are labelled placeholders until his real pieces go in; the "
+              "domain isn't serving the new build yet.",
+     "tags": ["Gallery", "Prints", "3D"],
+     "post": "zaka-3d", "status": "in-progress"},
     {"slug": "project-zero", "name": "Project Zero", "kind": "Game · In development",
      "logo": "project-zero.svg",
      "image": "/media/project-zero/key-art.jpg",
