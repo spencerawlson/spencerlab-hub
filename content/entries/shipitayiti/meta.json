@@ -22,5 +22,7 @@
       "date": "2026-12-13",
       "note": "ShipItAyiti live: portal booking, public tracking and the logistics back office (receiving, consolidation, scan-gated release) deployed."
     }
-  ]
+  ],
+  "cover": "logo.png",
+  "cover_alt": "ShipItAyiti logo: the ShipItAyiti wordmark with a parcel"
 }

@@ -11,6 +11,9 @@ from __future__ import annotations
 PROJECTS = [
     {"slug": "shipitayiti", "name": "ShipItAyiti", "kind": "Logistics · Platform",
      "logo": "shipitayiti.svg",
+     "image": "/media/shipitayiti/logo.png",
+     "image_alt": "ShipItAyiti logo: the ShipItAyiti wordmark with a parcel",
+     "image_fit": "contain",
      "blurb": "Montréal → Haiti shipping for boxes and barrels, in English, French and Haitian "
               "Creole: portal booking, pickup and public tracking for customers, and a "
               "logistics back office — receiving, consolidation, scan-gated release — behind "
