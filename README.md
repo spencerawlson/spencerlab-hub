@@ -16,10 +16,13 @@ spencerlab-hub/
   app/minecraft.py     live status for the Minecraft card (Server List Ping over the LAN)
   templates/           base · home · list · post · topics · search · projects · services ·
                        lab · stats · about · 404 · feed.xml (+ partials/)
-  static/site.css      the design system (liquid glass × cyberpunk: black, neon green, Chakra Petch)
+  app/i18n.py          EN/FR strings, services, project + entry translations
+  static/site.css      the design system (light, minimal; the console is a dark hacker terminal)
   content/entries/
     <slug>/meta.json   {title, category, date, summary, tags, cover?, video?, poster?, ...}
     <slug>/body.html   the entry body, using the shared component classes
+    <slug>/body_fr.html  optional French body (flagship entries); others show a French
+                       title/summary with a note that the full text is in English
     <slug>/*.png|mp4   media the entry uses, served at /media/<slug>/<file>
   tests/               pytest suite (pip install -r requirements-dev.txt; pytest)
 ```
@@ -27,6 +30,12 @@ spencerlab-hub/
 Pages: `/` (live lab panel, featured, now building, recent, videos, activity, topics), `/posts`, `/videos`, `/topics`, `/projects`, `/services`, `/lab`,
 `/<category>`, `/<category>/<slug>`, `/tags/<tag>`, `/search?q=`, `/about`, plus
 `/feed.xml` (RSS), `/sitemap.xml`, `/robots.txt`, `/healthz`, `/api/lab`, `/api/minecraft`, `/api/visitors` (token), `/stats` (private dashboard). Listings paginate at 9.
+
+The site is bilingual: English at the root, French under `/fr` (same paths,
+`/fr/services`, `/fr/built/<slug>`, …), with a header language switcher and
+hreflang pairs on every page. The French Haiti landing lives at
+`/fr/creation-site-web-haiti`; the old `/creation-site-web-haiti` 301-redirects
+there. Light theme only; the home-page console is a dark hacker terminal.
 
 `/services` is the paid-work page (mini home servers in Montréal, website builds
 remote; offers and prices live in `SERVICES` in `app/main.py`). `/projects` is

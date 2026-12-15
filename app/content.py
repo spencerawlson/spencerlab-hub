@@ -145,6 +145,15 @@ def build_entry(entry_dir: Path) -> dict | None:
         body = body[m.end():]
 
     body, toc = _add_heading_ids(body)
+    # Optional French body (body_fr.html next to body.html): same treatment.
+    body_fr, toc_fr = "", []
+    body_fr_f = entry_dir / "body_fr.html"
+    if body_fr_f.exists():
+        raw_fr = body_fr_f.read_text(encoding="utf-8")
+        m_fr = _MASTHEAD.match(raw_fr)
+        if m_fr:
+            raw_fr = raw_fr[m_fr.end():]
+        body_fr, toc_fr = _add_heading_ids(raw_fr)
     text = plain_text(body)
     minutes = max(1, math.ceil(len(text.split()) / _WORDS_PER_MIN))
 
@@ -154,6 +163,8 @@ def build_entry(entry_dir: Path) -> dict | None:
         "category_name": CAT_BY_SLUG[cat]["name"],
         "url": f"/{cat}/{slug}",
         "body": body,
+        "body_fr": body_fr,
+        "toc_fr": toc_fr if len(toc_fr) >= 3 else [],
         "byline": byline,
         "toc": toc if len(toc) >= 3 else [],
         "reading_time": meta.get("reading_time") or f"{minutes} min",

@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+{% block title %}À propos de Spencer Spady — développeur web et ingénieur labo maison | SpencerLab{% endblock %}
+{% block description %}Qui écrit SpencerLab, ce qui s'y construit, et les projets et outils derrière.{% endblock %}
+{% block content %}
+
+<section class="wrap about-hero">
+  <div>
+    <p class="kicker">À propos</p>
+    <h1>Un registre de travail, pas un CV.</h1>
+    <p>SpencerLab est un journal technique auto-hébergé. On y monte de l'infrastructure, on diagnostique des pannes, on teste et évalue des systèmes de laboratoire — et chaque travail est raconté honnêtement : les commandes, les fausses pistes et pourquoi chaque correction comptait.</p>
+    <p>Les articles sont publiés directement depuis deux outils maison — <b>AuditForge</b> pour les rapports d'évaluation et <b>Fieldnote</b> pour les notes de construction — via une API de publication protégée par jeton et balayée contre les secrets.</p>
+  </div>
+  <div class="card-side hud">
+    <dl>
+      <div><dt>Domaines</dt><dd>Cybersécurité · réseaux · infonuagique · SaaS</dd></div>
+      <div><dt>Publié</dt><dd>{{ total }} article{{ "" if total == 1 else "s" }} dans {{ topics | selectattr("count") | list | length }} sujets</dd></div>
+      <div><dt>Hébergement</dt><dd>VM du labo maison · FastAPI · Cloudflare Tunnel · 0 port entrant</dd></div>
+      <div><dt>Statistiques</dt><dd>{% if visits_on %}Journal de visites maison sur la même machine · aucun témoin · <a href="#privacy">détails</a>{% else %}Aucune{% endif %}</dd></div>
+      <div><dt>Ailleurs</dt><dd><a href="https://github.com/spencerawlson" rel="noopener" style="color:var(--accent-ink)">github.com/spencerawlson</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="h-exp">
+  <div class="sec-head"><h2 id="h-exp">Mes domaines de travail</h2></div>
+  <div class="skills">
+    <div class="skill">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <h3>Cybersécurité</h3>
+      <p>Tests d'intrusion, évaluation de vulnérabilités et analyse de sécurité sur périmètres de laboratoire autorisés — avec preuves, constats et remédiation.</p>
+    </div>
+    <div class="skill">
+      <span class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7.6 7.6L11 15M16.4 7.6L13 15M8 6h8"/></svg></span>
+      <h3>Réseaux</h3>
+      <p>Conception de réseaux, routage et commutation, VLAN, VPN et pare-feu — plus les réseaux définis par logiciel avec GNS3, Open vSwitch et la segmentation.</p>
+    </div>
+    <div class="skill">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97A5 5 0 0 1 16 9.5a3.5 3.5 0 0 1 .5 6.97"/><path d="M6.5 18H17"/></svg></span>
+      <h3>Infonuagique</h3>
+      <p>AWS, Azure et GCP — infrastructure en code, conteneurs, sans serveur et architecture multicompte résiliente.</p>
+    </div>
+    <div class="skill">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg></span>
+      <h3>Développement SaaS</h3>
+      <p>Plateformes SaaS complètes — FastAPI et React, API REST, microservices et fonctions IA, du modèle de données au produit livré.</p>
+    </div>
+    <div class="skill">
+      <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>
+      <h3>IA et automatisation</h3>
+      <p>Infrastructure en code, CI/CD, scripts et surveillance — et des agents qui raisonnent sur de vrais signaux et agissent par des pipelines consentis.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="h-proj">
+  <div class="sec-head"><h2 id="h-proj">Projets</h2><a href="/fr/projects">Tous les projets →</a></div>
+  <div class="projects">
+    <a class="project" href="https://shipitayiti.com" target="_blank" rel="noopener noreferrer">
+      <div class="logo"><img src="/static/logos/shipitayiti.svg" alt="" loading="lazy"></div>
+      <div class="pb">
+        <span class="chip" style="align-self:start">Logistique · Plateforme</span>
+        <h3>ShipItAyiti</h3>
+        <p>Expédition Montréal → Haïti pour boîtes et barils en français, en anglais et en créole haïtien — réservation par portail, cueillette, suivi public et arrière-boutique d'entrepôt avec remise contrôlée par balayage.</p>
+        <div class="tags"><span>EN · FR · HT</span><span>Booking</span><span>Tracking</span></div>
+        <span class="go">shipitayiti.com ↗</span>
+      </div>
+    </a>
+    <a class="project" href="https://road2cissp.com" target="_blank" rel="noopener noreferrer">
+      <div class="logo"><img src="/static/logos/road-to-cissp.svg" alt="" loading="lazy"></div>
+      <div class="pb">
+        <span class="chip" style="align-self:start">Plateforme d'apprentissage</span>
+        <h3>Road to CISSP</h3>
+        <p>Une plateforme d'étude des fondamentaux des TI jusqu'au CISSP — parcours guidés, tuteur IA et laboratoires interactifs dans les leçons. Refonte en décembre 2026, style académie épuré.</p>
+        <div class="tags"><span>React</span><span>FastAPI</span><span>PostgreSQL</span></div>
+        <span class="go">road2cissp.com ↗</span>
+      </div>
+    </a>
+    <a class="project" href="https://kayayiti.app" target="_blank" rel="noopener noreferrer">
+      <div class="logo"><img src="/static/logos/kayayiti.svg" alt="" loading="lazy"></div>
+      <div class="pb">
+        <span class="chip" style="align-self:start">Logement · Place de marché</span>
+        <h3>Kay Ayiti</h3>
+        <p>Annonces de logement gratuites pour Haïti en créole haïtien, en français et en anglais — français par défaut, gratuit pour tout le monde, financé par la publicité.</p>
+        <div class="tags"><span>HT · FR · EN</span><span>Housing</span><span>Free</span></div>
+        <span class="go">kayayiti.app ↗</span>
+      </div>
+    </a>
+    <a class="project" href="https://farelune.com" target="_blank" rel="noopener noreferrer">
+      <div class="logo"><img src="/static/logos/farelune.svg" alt="" loading="lazy"></div>
+      <div class="pb">
+        <span class="chip" style="align-self:start">Voyage · Affiliation</span>
+        <h3>Farelune</h3>
+        <p>Comparaison de vols en français et en anglais avec guides de destinations et recherche affiliée.</p>
+        <div class="tags"><span>EN · FR</span><span>Flights</span><span>Guides</span></div>
+        <span class="go">farelune.com ↗</span>
+      </div>
+    </a>
+    <a class="project" href="/fr/built/project-zero">
+      <div class="logo"><img src="/static/logos/project-zero.svg" alt="" loading="lazy"></div>
+      <div class="pb">
+        <span class="chip" style="align-self:start">Jeu · En développement</span>
+        <h3>Project Zero</h3>
+        <p>Un jeu Roblox gratuit en monde ouvert, ville de robots — emplois, missions, conduite et boucle de secours. Rojo + Luau, tests automatisés, test privé.</p>
+        <div class="tags"><span>Roblox</span><span>Luau</span><span>Rojo</span></div>
+        <span class="go">Lire l'article →</span>
+      </div>
+    </a>
+    <a class="project" href="/fr/built/anima">
+      <div class="logo"><img src="/static/logos/anima.svg" alt="" loading="lazy"></div>
+      <div class="pb">
+        <span class="chip" style="align-self:start">Jeu · En développement</span>
+        <h3>Anima</h3>
+        <p>Un jeu narratif en monde ouvert construit autour du trait distinctif du Témoin, par une petite équipe travaillant avec des agents IA.</p>
+        <div class="tags"><span>Narrative</span><span>Open world</span></div>
+        <span class="go">Lire l'article →</span>
+      </div>
+    </a>
+    <a class="project" href="/fr/built/ventoryn">
+      <div class="logo"><img src="/static/logos/ventoryn.svg" alt="" loading="lazy"></div>
+      <div class="pb">
+        <span class="chip" style="align-self:start">Agents IA · En développement</span>
+        <h3>Ventoryn</h3>
+        <p>Des agents IA qui rédigent des corrections et du contenu de sites web pour approbation humaine — les agents proposent, les gens décident.</p>
+        <div class="tags"><span>AI agents</span><span>Human-in-the-loop</span></div>
+        <span class="go">Lire l'article →</span>
+      </div>
+    </a>
+    <a class="project" href="/fr/built/s-r-spady">
+      <div class="logo"><img src="/static/logos/srspady.svg" alt="" loading="lazy"></div>
+      <div class="pb">
+        <span class="chip" style="align-self:start">Site personnel</span>
+        <h3>S. R. Spady</h3>
+        <p>Un site personnel à vie, construit comme un musée numérique. Construit en novembre 2026; pas encore public.</p>
+        <div class="tags"><span>Archive</span><span>Digital museum</span></div>
+        <span class="go">Lire l'article →</span>
+      </div>
+    </a>
+    <a class="project" href="/fr/built/proofflow">
+      <div class="logo"><img src="/static/logos/proofflow.svg" alt="" loading="lazy"></div>
+      <div class="pb">
+        <span class="chip" style="align-self:start">Logistique · En développement</span>
+        <h3>ProofFlow</h3>
+        <p>Preuve de livraison et suivi de flotte — preuves à la remise, vue de la flotte en direct. En développement.</p>
+        <div class="tags"><span>Proof of delivery</span><span>Fleet</span></div>
+        <span class="go">Lire l'article →</span>
+      </div>
+    </a>
+    <a class="project" href="https://aegiscloudops.io" target="_blank" rel="noopener noreferrer">
+      <div class="logo"><img src="/static/logos/aegis.png" alt="" loading="lazy"></div>
+      <div class="pb">
+        <span class="chip" style="align-self:start">Nuage · SaaS</span>
+        <h3>Aegis CloudOps</h3>
+        <p>Surveillance et remédiation infonuagiques assistées par IA — santé en direct, anomalies de coûts et constats de sécurité, avec corrections automatiques consenties, plus une évaluation de préparation à la migration. Son backend de production est auto-hébergé dans ce labo.</p>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>PostgreSQL</span><span>Docker</span></div>
+        <span class="go">aegiscloudops.io ↗</span>
+      </div>
+    </a>
+    <a class="project" href="https://fishingrodterminal.io" target="_blank" rel="noopener noreferrer">
+      <div class="logo"><img src="/static/logos/fishingrod.png" alt="" loading="lazy"></div>
+      <div class="pb">
+        <span class="chip" style="align-self:start">SaaS · Data</span>
+        <h3>Fishing Rod Terminal</h3>
+        <p>Un terminal d'intelligence de marché en temps réel — signaux en direct, biais par actif, notation de cycles macro et analytique de scénarios, rendus par un moteur de calcul.</p>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>WebSockets</span><span>Postgres</span></div>
+        <span class="go">fishingrodterminal.io ↗</span>
+      </div>
+    </a>
+    <a class="project" href="https://domainfolio.site" target="_blank" rel="noopener noreferrer">
+      <div class="logo"><img src="/static/logos/domainfolio.svg" alt="" loading="lazy"></div>
+      <div class="pb">
+        <span class="chip" style="align-self:start">Projet parallèle</span>
+        <h3>Domainfolio</h3>
+        <p>Un portfolio de domaines auto-hébergé — une application qui sert une page « à vendre » pour chaque domaine, routée sur l'en-tête Host, avec boîte d'offres et statistiques par domaine. Une place de marché est en développement.</p>
+        <div class="tags"><span>Next.js</span><span>TypeScript</span><span>SQLite</span><span>Docker</span></div>
+        <span class="go">domainfolio.site ↗</span>
+      </div>
+    </a>
+    <a class="project" href="/fr/pentested">
+      <div class="logo lab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>
+      <div class="pb">
+        <span class="chip" style="align-self:start">Le Labo</span>
+        <h3>Champ de tir SpencerLab</h3>
+        <p>Le labo auto-hébergé derrière ce site — un poste Kali contre des cibles Windows et Linux sur un segment isolé, énumérées, exploitées et rapportées avec remédiation. Un cyberdeck Raspberry Pi pour le terrain est en cours.</p>
+        <div class="tags"><span>Kali</span><span>Nmap</span><span>Metasploit</span><span>Burp</span><span>GVM</span></div>
+        <span class="go">Lire les rapports de test →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="h-stack">
+  <div class="sec-head"><h2 id="h-stack">Outils et plateforme</h2></div>
+  {% set stack = [
+    ["amazonwebservices","AWS","https://aws.amazon.com"],
+    ["azure","Azure","https://azure.microsoft.com"],
+    ["googlecloud","GCP","https://cloud.google.com"],
+    ["terraform","Terraform","https://www.terraform.io"],
+    ["kubernetes","Kubernetes","https://kubernetes.io"],
+    ["docker","Docker","https://www.docker.com"],
+    ["linux","Linux","https://www.kernel.org"],
+    ["ubuntu","Ubuntu","https://ubuntu.com"],
+    ["python","Python","https://www.python.org"],
+    ["go","Go","https://go.dev"],
+    ["typescript","TypeScript","https://www.typescriptlang.org"],
+    ["react","React","https://react.dev"],
+    ["nodejs","Node.js","https://nodejs.org"],
+    ["postgresql","PostgreSQL","https://www.postgresql.org"],
+    ["mongodb","MongoDB","https://www.mongodb.com"],
+    ["fastapi","FastAPI","https://fastapi.tiangolo.com"],
+    ["nginx","Nginx","https://nginx.org"],
+    ["cloudflare","Cloudflare","https://www.cloudflare.com"],
+    ["systemd","systemd","https://systemd.io"],
+    ["letsencrypt","Let's Encrypt","https://letsencrypt.org"],
+    ["zerotier","ZeroTier","https://www.zerotier.com"]
+  ] %}
+  <div class="stack">
+    {% for s in stack %}
+    <a href="{{ s[2] }}" target="_blank" rel="noopener noreferrer"><span class="lg"><img src="/static/logos/{{ s[0] }}.svg" alt="" loading="lazy" width="58" height="58"></span>{{ s[1] }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap section" id="hosting" aria-labelledby="h-host">
+  <div class="sec-head"><div><h2 id="h-host">Comment ce site fonctionne</h2>
+    <p>Tout ici est servi depuis une VM du labo maison. Rien sur le réseau domestique n'accepte de connexion depuis Internet.</p></div>
+    <a href="/fr/lab">Labo en direct →</a></div>
+  <ol class="flow" aria-label="Le chemin d'une requête">
+    <li><b>Votre navigateur</b><span>Demande spencerlab.tech en HTTPS.</span></li>
+    <li><b>Périphérie Cloudflare</b><span>Termine TLS et masque l'adresse IP du domicile.</span></li>
+    <li><b>Tunnel sortant</b><span>Le serveur compose <em>vers l'extérieur</em> vers Cloudflare : 0 port entrant à ouvrir.</span></li>
+    <li><b>VM du labo maison</b><span>Une petite application FastAPI rend les pages depuis des fichiers plats.</span></li>
+  </ol>
+  <div class="skills host-grid">
+    <div class="skill">
+      <h3>Télémétrie en direct</h3>
+      <p>Le serveur échantillonne son processeur, sa mémoire, son disque, son temps aller-retour et la santé de ses services toutes les 30 secondes, et des agents HA les examinent toutes les cinq minutes. Ça alimente le <a href="/fr/lab">labo en direct</a> et la page d'accueil. Seuls des chiffres grossiers sont publiés : aucune adresse, aucun nom d'hôte, aucune version.</p>
+    </div>
+    <div class="skill">
+      <h3>Pipeline de publication</h3>
+      <p>Les articles arrivent d'AuditForge et de Fieldnote par une API protégée par jeton. Chacun doit passer la revue de sensibilité de son outil source et un balayage automatisé contre les secrets avant sa mise en ligne.</p>
+    </div>
+    <div class="skill">
+      <h3>Statistiques auto-hébergées</h3>
+      <p>{% if visits_on %}Les pages vues sont journalisées sur la même VM qui les sert, dans une base locale, sans service d'analytique, sans script de suivi et sans témoins. Le propriétaire les lit sur un tableau de bord privé protégé par jeton.{% else %}La journalisation des visites est désactivée sur ce serveur.{% endif %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="privacy" aria-labelledby="h-privacy">
+  <div class="sec-head"><div><h2 id="h-privacy">Confidentialité : ce qui est enregistré lors de votre visite</h2>
+    <p>En termes simples, parce que c'est un site de sécurité et que vous devriez pouvoir vérifier.</p></div></div>
+  {% if visits_on %}
+  <div class="privacy">
+    <div>
+      <h3>Enregistré, pour chaque page ouverte</h3>
+      <ul>
+        <li>L'heure, la page, et si elle a chargé.</li>
+        <li>Votre adresse IP, et la localisation approximative que Cloudflare en dérive (pays, et lorsque disponible région et ville).</li>
+        <li>La page qui vous a mené ici, et toute étiquette <code>utm_source</code> du lien.</li>
+        <li>Votre navigateur, système d'exploitation et type d'appareil, tirés de l'en-tête user-agent, et s'il ressemble à un robot.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Ce qui n'est pas fait</h3>
+      <ul>
+        <li>Aucun témoin, aucune empreinte, aucun script de suivi. Rien n'est stocké dans votre navigateur.</li>
+        <li>Aucun service d'analytique ou de publicité. Le journal ne quitte jamais ce serveur; il n'est ni vendu ni partagé.</li>
+        <li>Feuilles de style, images, vidéos et appels d'API ne sont pas journalisés, seulement les pages vues.</li>
+        <li>Les enregistrements sont supprimés automatiquement après {{ retain_days }} jours.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="privacy-note">Deux tiers interviennent dans chaque visite : <b>Cloudflare</b>, qui transporte tout le trafic vers ce site, et <b>Google Fonts</b>, qui sert les polices. Leurs propres politiques s'appliquent à ce qu'ils voient. Pour faire supprimer vos enregistrements plus tôt, contactez-moi via <a href="https://github.com/spencerawlson" rel="noopener">GitHub</a>.</p>
+  {% else %}
+  <div class="empty" style="text-align:left">La journalisation des visites est désactivée sur ce serveur : rien de votre visite n'est enregistré par ce site. Cloudflare, qui transporte tout le trafic ici, et Google Fonts, qui sert les polices, voient les requêtes selon leurs propres politiques.</div>
+  {% endif %}
+</section>
+
+<section class="wrap section" aria-labelledby="h-certs">
+  <div class="sec-head"><h2 id="h-certs">Certifications</h2></div>
+  <div class="empty" style="text-align:left">Les certifications seront listées ici à mesure qu'elles sont obtenues. D'ici là, les projets, laboratoires et articles de ce site sont la démonstration — la paperasse suit.</div>
+</section>
+
+<section class="wrap section">
+  <div class="contact-band">
+    <div>
+      <h2>Construisons quelque chose.</h2>
+      <p>Ouvert aux nouvelles occasions, aux collaborations et aux projets exigeants.</p>
+    </div>
+    <a class="btn" href="https://github.com/spencerawlson" rel="noopener">GitHub →</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,59 @@
+<div class="readwrap">
+
+<section>
+  <p class="part-tag">Le projet</p>
+  <h2>De quoi il s'agit</h2>
+  <p><a href="https://road2cissp.com" target="_blank" rel="noopener">Road to CISSP</a> est une plateforme d'étude qui commence par les fondements des TI et monte jusqu'au CISSP. Elle est bâtie autour de parcours guidés et de cheminements de carrière, en React avec Three.js pour le laboratoire visuel. Chaque leçon comporte un aperçu, une section <b>Apprendre</b> et un aide-mémoire, en plus de cartes mémoire, d'examens pratiques, de laboratoires pratiques et d'un tuteur IA à qui l'on peut poser des questions pendant qu'on étudie.</p>
+  <p>Le projet a commencé le 2026-07-16 et compte environ 120 commits depuis. La dernière semaine a été la plus chargée.</p>
+  <dl class="facts">
+    <div><dt>Frontend</dt><dd>React · Vite · Tailwind</dd></div>
+    <div><dt>Backend</dt><dd>FastAPI · PostgreSQL</dd></div>
+    <div><dt>Hébergement</dt><dd>Vercel + machine virtuelle de laboratoire maison</dd></div>
+    <div><dt>Connexion</dt><dd>OAuth Google / GitHub</dd></div>
+  </dl>
+</section>
+
+<section>
+  <p class="part-tag">Comment c'est assemblé</p>
+  <h2>Le backend</h2>
+  <p>L'API fonctionne comme un service systemd sur <b>FedServ</b>, une machine virtuelle Fedora Server sur le deuxième nœud Proxmox. Elle est publiée de la même façon que ce site : un tunnel Cloudflare nommé compose vers l'extérieur depuis la machine virtuelle, de sorte qu'aucun port entrant n'est ouvert. Le frontend sur Vercel l'atteint par <code>VITE_API_BASE_URL</code>.</p>
+  <ul class="tight">
+    <li><b>Authentification.</b> Connexion OAuth par le backend, qui définit un témoin de session HttpOnly. Aucun jeton n'atteint jamais <code>localStorage</code> ni le JavaScript du navigateur. La connexion du propriétaire réservée au développement est derrière un indicateur que la production ne définit jamais.</li>
+    <li><b>Tuteur IA.</b> <code>POST /api/ai/tutor</code> diffuse les réponses en SSE. Réservé aux apprenants connectés, avec une limite de débit par utilisateur.</li>
+    <li><b>Laboratoires.</b> Chaque laboratoire fonctionne sur l'un de deux fournisseurs : <code>mock</code>, une simulation utilisée par défaut, ou <code>docker</code>, qui exécute de vrais conteneurs et s'active par laboratoire, une fois l'image de ce laboratoire publiée.</li>
+    <li><b>Synchronisation de la progression.</b> La progression est stockée sur le serveur avec concurrence optimiste (<code>If-Match</code>), de sorte que deux onglets ouverts ne peuvent pas s'écraser l'un l'autre en silence.</li>
+    <li><b>Facturation.</b> Stripe Checkout, webhooks et état d'abonnement, le contenu premium étant réservé aux abonnés.</li>
+  </ul>
+</section>
+
+<section>
+  <p class="part-tag">Travail récent</p>
+  <h2>La poussée de cette semaine</h2>
+  <ul class="tight">
+    <li><b>Security+ (SY0-701).</b> Un examen pratique de 90 questions en 90 minutes, noté selon la pondération des domaines, plus 448 nouvelles cartes mémoire couvrant les cinq domaines.</li>
+    <li><b>Sept nouveaux parcours.</b> Rust, Go, C++, SQL, Docker, Kubernetes et Terraform : 58 leçons au total. Les cheminements de carrière DevOps, Développement logiciel et Données &amp; bases de données les utilisent.</li>
+    <li><b>Quatre laboratoires interactifs.</b> Méthodologie de tests d'intrusion, Docker, Kubernetes et fondements de Terraform : 31 objectifs vérifiés par 153 tests.</li>
+  </ul>
+  <div class="callout fail">
+    <p class="ctag">Une compilation brisée</p>
+    <p>Une fusion a laissé des marqueurs de conflit dans des fichiers commités, et le site a renvoyé des 502 jusqu'à ce qu'ils soient trouvés et retirés.</p>
+  </div>
+</section>
+
+<section>
+  <p class="part-tag">Décembre 2026</p>
+  <h2>La refonte en académie</h2>
+  <p>En décembre 2026, tout le site est passé à un style d'académie épuré — l'allure d'un catalogue de formation plutôt que d'un menu de jeu — tout en gardant les éléments qui rendaient l'étude vivante. Le plus grand changement, c'est l'endroit où vivent les laboratoires : <b>les laboratoires interactifs se trouvent maintenant dans les leçons elles-mêmes</b>, de sorte qu'on met un concept en pratique dans la même séance où on l'apprend, au lieu de terminer la lecture et de partir à la recherche d'un exercice.</p>
+  <div class="pillrow">
+    <span class="pill ok">en ligne</span><span class="pill">refonte en académie · déc. 2026</span>
+    <span class="pill">laboratoires interactifs dans les leçons</span>
+  </div>
+</section>
+
+<section>
+  <p class="part-tag">Ce qui reste ouvert</p>
+  <h2>La suite</h2>
+  <p>Un audit automatisé du site, le 2026-10-06, a révélé que chaque URL sert la même coquille rendue côté client. Pour un moteur de recherche, les 15 pages du plan du site ressemblent à une seule page sans texte. La solution consiste à prérendre les routes publiques et à donner à chacune son propre titre, sa propre description et sa propre URL canonique. Les statistiques et les images d'aperçu de liens viendront ensuite.</p>
+</section>
+
+</div>

@@ -1,19 +1,19 @@
 {% extends "base.html" %}
-{% import "macros.html" as m %}
-{% block title %}{% if q %}“{{ q }}” · {% endif %}Search · SpencerLab{% endblock %}
+{% import "macros.html" as m with context %}
+{% block title %}{% if q %}“{{ q }}” · {% endif %}{{ t.search }} · SpencerLab{% endblock %}
 {% block content %}
 <header class="wrap pagehead searchpage">
-  <p class="kicker">Search</p>
-  <h1>{% if q %}Results for “{{ q }}”{% else %}Search the journal{% endif %}</h1>
-  <form action="/search" role="search">
-    <label class="sr-only" for="sq">Search posts</label>
-    <input id="sq" name="q" type="search" value="{{ q }}" placeholder="Try “nmap”, “tunnel” or “active directory”" autofocus>
-    <button class="btn primary" type="submit">Search</button>
+  <p class="kicker">{{ t.search }}</p>
+  <h1>{% if q %}{{ t.results_for }} “{{ q }}”{% else %}{{ t.search_h1 }}{% endif %}</h1>
+  <form action="{{ pfx }}/search" role="search">
+    <label class="sr-only" for="sq">{{ t.search_posts }}</label>
+    <input id="sq" name="q" type="search" value="{{ q }}" placeholder="{{ t.search_ph2 }}" autofocus>
+    <button class="btn primary" type="submit">{{ t.search }}</button>
   </form>
 </header>
 <section class="wrap">
   {% if q %}
-    <p class="meta">{{ results | length }} result{{ "" if results | length == 1 else "s" }}</p>
+    <p class="meta">{{ results | length }} {{ t.result_n if results | length == 1 else t.results_n }}</p>
     {% if results %}
     <div class="results">
       {% for e in results %}
@@ -24,7 +24,7 @@
       {% endfor %}
     </div>
     {% else %}
-    <div class="empty" style="margin-top:20px">Nothing matched <b>{{ q }}</b>. Try fewer or different words, or <a href="/topics" style="color:var(--accent-ink)">browse by topic</a>.</div>
+    <div class="empty" style="margin-top:20px">{{ t.no_match_a }} <b>{{ q }}</b>. {{ t.no_match_b }} <a href="{{ pfx }}/topics" style="color:var(--accent-ink)">{{ t.browse_topic }}</a>.</div>
     {% endif %}
   {% endif %}
 </section>

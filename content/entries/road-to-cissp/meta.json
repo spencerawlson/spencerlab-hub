@@ -37,5 +37,7 @@
       "date": "2026-10-07",
       "note": "Road to CISSP: Security+ SY0-701 exam simulator and 448 new flashcards."
     }
-  ]
+  ],
+  "cover": "logo.png",
+  "cover_alt": "Road to CISSP logo"
 }

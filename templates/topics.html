@@ -1,20 +1,20 @@
 {% extends "base.html" %}
-{% import "macros.html" as m %}
-{% block title %}Topics · SpencerLab{% endblock %}
+{% import "macros.html" as m with context %}
+{% block title %}{{ t.nav_topics }} · SpencerLab{% endblock %}
 {% block content %}
 <header class="wrap pagehead">
-  <p class="kicker">Topics</p>
-  <h1>Build it, fix it, break it, judge it, run it.</h1>
-  <p>Every post sits in one of five disciplines — the full lifecycle of a real system.</p>
+  <p class="kicker">{{ t.nav_topics }}</p>
+  <h1>{{ t.topics_h1 }}</h1>
+  <p>{{ t.topics_sub }}</p>
 </header>
 <section class="wrap">
   <div class="topic-grid">
-    {% for t in topics %}
-    <a class="topic" href="/{{ t.slug }}" data-cat="{{ t.slug }}">
-      <span class="ic">{{ m.glyph(t.slug) }}</span>
-      <h3>{{ t.name }}</h3>
-      <p>{{ t.blurb }}</p>
-      <span class="n">{{ t.count }} post{{ "" if t.count == 1 else "s" }}</span>
+    {% for tp in topics %}
+    <a class="topic" href="{{ pfx }}/{{ tp.slug }}" data-cat="{{ tp.slug }}">
+      <span class="ic">{{ m.glyph(tp.slug) }}</span>
+      <h3>{{ tp.name }}</h3>
+      <p>{{ tp.blurb }}</p>
+      <span class="n">{{ tp.count }} {{ t.post_n if tp.count == 1 else t.posts_n }}</span>
     </a>
     {% endfor %}
   </div>

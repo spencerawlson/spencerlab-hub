@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% import "macros.html" as m %}
+{% import "macros.html" as m with context %}
 {% block title %}Création de site web en Haïti et pour la diaspora | SpencerLab{% endblock %}
 {% block description %}Création de site web pour entreprises haïtiennes et la diaspora : site vitrine ou boutique, en français, anglais ou kreyòl. Prix fixe en dollars canadiens, convenu avant de commencer.{% endblock %}
 {% block head_extra %}
@@ -19,7 +19,7 @@
     <p>Je construis des sites rapides et adaptés au mobile pour des entreprises en Haïti et pour la diaspora haïtienne — à Montréal et ailleurs. En <b>français, anglais ou kreyòl</b>, avec un prix fixe en dollars canadiens convenu avant de commencer.</p>
     <div class="actions">
       <a class="btn primary" href="mailto:{{ email }}?subject={{ 'Création de site web — Haïti' | urlencode }}">Demander un prix fixe</a>
-      <a class="btn" href="/projects">Voir les projets</a>
+      <a class="btn" href="/fr/projects">Voir les projets</a>
     </div>
   </div>
   <div class="card-side hud">

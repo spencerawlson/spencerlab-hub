@@ -20,5 +20,7 @@
       "date": "2026-12-11",
       "note": "Kay Ayiti live at kayayiti.app — free housing listings for Haiti, French by default, Creole and English alongside."
     }
-  ]
+  ],
+  "cover": "logo.png",
+  "cover_alt": "Kay Ayiti logo"
 }

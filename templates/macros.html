@@ -1,4 +1,4 @@
-{# Shared building blocks. Import with: {% import "macros.html" as m %} #}
+{# Shared building blocks. Import with: {% import "macros.html" as m with context %} #}
 
 {% set GLYPHS = {
   "built":        '<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5L12 21l9-4.5"/>',
@@ -44,12 +44,12 @@
 {%- endmacro %}
 
 {% macro chips(e) -%}
-<div class="top">{% if e.type == "video" %}<span class="chip video">Video</span>{% endif %}<span class="chip">{{ e.category_name }}</span>{% if e.status in ("in-progress", "planned") %}<span class="chip status {{ e.status }}">{{ e.status | replace("-", " ") }}</span>{% endif %}</div>
+<div class="top">{% if e.type == "video" %}<span class="chip video">{{ t.video }}</span>{% endif %}<span class="chip">{{ e.category_name }}</span>{% if e.status in ("in-progress", "planned") %}<span class="chip status {{ e.status }}">{{ {"in-progress": "en cours", "planned": "planifié", "complete": "terminé"}.get(e.status, e.status | replace("-", " ")) if t.lang == "fr" else e.status | replace("-", " ") }}</span>{% endif %}</div>
 {%- endmacro %}
 
 {% macro meta(e) -%}
-<div class="meta"><time datetime="{{ e.date }}">{{ e.date | pretty_date }}</time><span class="sep"></span>
-<span>{% if e.type == "video" %}{{ e.duration ~ " watch" if e.duration else "Video" }}{% else %}{{ e.reading_time }} read{% endif %}</span></div>
+<div class="meta"><time datetime="{{ e.date }}">{{ e.date_label or e.date | pretty_date }}</time><span class="sep"></span>
+<span>{% if e.type == "video" %}{{ e.duration ~ " " ~ t.watch if e.duration else t.video }}{% else %}{{ e.reading_time }} {{ t.read_min }}{% endif %}</span></div>
 {%- endmacro %}
 
 {% macro card(e) -%}
@@ -65,11 +65,11 @@
 {% macro pager(p, base) -%}
 {% if p.pages > 1 %}
 <nav class="pager" aria-label="Pagination">
-  {% if p.page > 1 %}<a href="{{ base }}{% if p.page > 2 %}?page={{ p.page - 1 }}{% endif %}" aria-label="Newer posts">←</a>{% else %}<span class="off">←</span>{% endif %}
+  {% if p.page > 1 %}<a href="{{ base }}{% if p.page > 2 %}?page={{ p.page - 1 }}{% endif %}" aria-label="{{ 'Articles plus récents' if t.lang == 'fr' else 'Newer posts' }}">←</a>{% else %}<span class="off">←</span>{% endif %}
   {% for n in range(1, p.pages + 1) %}
     {% if n == p.page %}<span aria-current="page">{{ n }}</span>{% else %}<a href="{{ base }}{% if n > 1 %}?page={{ n }}{% endif %}">{{ n }}</a>{% endif %}
   {% endfor %}
-  {% if p.page < p.pages %}<a href="{{ base }}?page={{ p.page + 1 }}" aria-label="Older posts">→</a>{% else %}<span class="off">→</span>{% endif %}
+  {% if p.page < p.pages %}<a href="{{ base }}?page={{ p.page + 1 }}" aria-label="{{ 'Articles plus anciens' if t.lang == 'fr' else 'Older posts' }}">→</a>{% else %}<span class="off">→</span>{% endif %}
 </nav>
 {% endif %}
 {%- endmacro %}

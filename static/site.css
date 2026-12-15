@@ -901,3 +901,424 @@ img{height:auto}
   .sec-head a{white-space:normal}
   .contact-band .btn{width:100%; justify-content:center; white-space:normal; text-align:center}
 }
+
+/* ============================================================
+   LIGHT PROFESSIONAL THEME — override layer (appended last, wins)
+   Light mode only: white / off-white ground, dark slate text, one blue
+   accent, flat light surfaces with hairline borders and soft shadows.
+   The navy/glass/drift/glow system above is neutralised, not deleted, so
+   this layer can be lifted off in one piece. The ONE deliberate dark
+   surface left is the hacker terminal (.console / .term), styled at the
+   very end of this layer. Everything else — header, footer, cards,
+   buttons, chips, forms, prose, code, tables, lab panels, stats — is
+   light. Artwork (Project Zero key art, logos) keeps its own colours;
+   contain-fit logos sit on white.
+   ============================================================ */
+:root{
+  --void:#EEF2F7; --bg:#F7F9FC; --bg-2:#EEF2F7;
+  --surface:#FFFFFF; --surface-2:#F1F5F9; --surface-3:#E2E8F0;
+  --glass-fx:none; --glass-fx-sm:none;
+  --glass-tint:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,0));
+  --glass-sheen:0 0 0 rgba(0,0,0,0);
+  --glass-lift:0 1px 2px rgba(15,23,42,.05), 0 10px 28px -20px rgba(15,23,42,.28);
+  --glass-in:#FFFFFF; --glass-in-shadow:inset 0 1px 2px rgba(15,23,42,.04);
+  --glass-ov:rgba(255,255,255,.94); --glass-ov-edge:#E2E8F0;
+  --glass-plate:#FFFFFF; --glass-hover:#FFFFFF; --glass-hover-edge:#93C5FD;
+  --ink:#1E293B; --ink-hi:#0F172A; --ink-2:#475569; --ink-3:#64748B;
+  --line:#E2E8F0; --line-2:#CBD5E1;
+  --blue:#2563EB; --blue-hi:#1D4ED8;
+  --accent:#2563EB; --accent-ink:#1D4ED8; --accent-soft:rgba(37,99,235,.09); --on-accent:#fff;
+  --ok:#047857; --warn:#B45309; --fail:#BE123C; --info:#2563EB;
+  --ok-soft:rgba(4,120,87,.09); --warn-soft:rgba(180,83,9,.10);
+  --fail-soft:rgba(190,18,60,.08); --info-soft:rgba(37,99,235,.09);
+  --glow:none; --glow-blue:none; --shadow:var(--glass-lift);
+  /* terminal tokens stay dark-green; only .console/.term consume them now */
+  --term-bg:#050807; --term-ink:#33FF66; --term-dim:#6FBF87; --term-line:#1C3324;
+  color-scheme:light;
+}
+
+/* ---- ground: flat off-white, no gradients, no drift, no vignette ---- */
+html{background:var(--bg)}
+body{background:var(--bg); background-attachment:scroll; color:var(--ink)}
+body::before,body::after{display:none; content:none; animation:none}
+::selection{background:var(--blue); color:#fff}
+:focus-visible{outline-color:var(--blue)}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#CBD5E1}
+::-webkit-scrollbar-thumb:hover{background:#94A3B8}
+
+/* ---- surfaces: flat white cards, hairline border, soft shadow, no glass ---- */
+.card,.topic,.skill,.project,.adjacent a,.empty,.callout,.facts,.rung,.tablewrap,
+.about-hero .card-side,.feature,.result,.toc,.agent,.buildlog,.stat,.tier,
+.activity,.flow li,.privacy > div,.lp-m,.lp-svc,.live,.lp-agents,.stack a,
+.pager a,.pager span,.st-gate,.st-top,.st-chart,.st-tablewrap,.st-visits,
+.st-locrow,.wm,.facts > div{
+  background:var(--surface); border-color:var(--line);
+  -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:var(--glass-lift)}
+.card:hover,.feature:hover,.result:hover,.topic:hover,.skill:hover,.project:hover,
+.adjacent a:hover,.stack a:hover,.lp-agents:hover,.st-locrow:hover,.tier:hover,
+.skills a.skill:hover{
+  background:var(--surface); border-color:var(--glass-hover-edge);
+  box-shadow:0 2px 4px rgba(15,23,42,.05), 0 16px 36px -22px rgba(15,23,42,.35)}
+.card:hover h3,.feature:hover h2,.result:hover h3,.adjacent a:hover b{color:var(--accent-ink)}
+.empty{border-style:dashed; border-color:var(--line-2)}
+
+/* ---- header / footer ---- */
+.site-head{background:rgba(255,255,255,.94); border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.brand .mark{background:var(--blue); color:#fff; box-shadow:none}
+.mainnav a{color:#334155}
+.mainnav a:hover{color:var(--accent-ink); background:var(--surface-2)}
+.mainnav a[aria-current="page"]{color:var(--accent-ink); background:var(--accent-soft)}
+.status-pill,.st-live{background:var(--surface); border-color:#A7D8C5; box-shadow:none;
+  -webkit-backdrop-filter:none; backdrop-filter:none}
+.site-foot{background:#FFFFFF; border-top:1px solid var(--line); box-shadow:none}
+
+/* ---- buttons, chips, tags, labels ---- */
+.btn,.iconbtn{background:var(--surface); color:var(--ink); border-color:var(--line-2); box-shadow:none;
+  -webkit-backdrop-filter:none; backdrop-filter:none}
+.btn:hover,.iconbtn:hover{background:var(--surface-2); border-color:#94A3B8}
+.btn.primary,.head-btn,.contact-band .btn,.playframe .btn{
+  background:var(--blue); color:#fff; border-color:var(--blue); box-shadow:none}
+.btn.primary:hover,.head-btn:hover,.contact-band .btn:hover,.playframe .btn:hover{
+  background:var(--blue-hi); border-color:var(--blue-hi)}
+.chip,.kicker,.ev-k{background:#EFF6FF; color:var(--accent-ink); border:1px solid #DBEAFE; box-shadow:none;
+  -webkit-backdrop-filter:none; backdrop-filter:none}
+.chip.video,.ev.video .ev-k{color:var(--fail); background:var(--fail-soft); border-color:#FECDD3}
+.chip.status{color:var(--warn); background:var(--warn-soft); border-color:#FDE68A}
+.chip.status.planned{color:var(--info); background:var(--info-soft); border-color:#DBEAFE}
+.chip.status.complete{color:var(--ok); background:var(--ok-soft); border-color:#A7D8C5}
+.tags a,.tech span,.pill,.project .tags span{background:var(--surface-2); color:#334155;
+  border:1px solid var(--line); box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none}
+.tags a:hover{border-color:var(--glass-hover-edge); color:var(--accent-ink)}
+.pill.ok{color:var(--ok); background:var(--ok-soft); border-color:#A7D8C5}
+.skill .ic{background:#EFF6FF; color:var(--accent-ink)}
+.sec-head a,.svc-scope{background:var(--surface); color:var(--ink-2); border-color:var(--line); box-shadow:none}
+.sec-head a:hover{color:var(--accent-ink); border-color:var(--line-2)}
+.hero h1 em{background:none; color:var(--blue); -webkit-text-fill-color:var(--blue)}
+.stat b.c-cyan{color:var(--blue)} .stat b.c-ok{color:var(--ok)}
+.filterbar a{color:var(--ink-2)}
+.filterbar a:hover{color:var(--ink-hi); background:var(--surface-2)}
+.filterbar a[aria-current="page"]{background:var(--blue); color:#fff}
+.pager a:hover{color:var(--ink-hi); border-color:var(--line-2); background:var(--surface-2)}
+.pager [aria-current="page"]{background:var(--blue); color:#fff; border-color:var(--blue)}
+.stack a:hover{color:var(--ink-hi)}
+
+/* ---- forms ---- */
+.searchbox{background:var(--surface); border-color:var(--line-2); box-shadow:none;
+  -webkit-backdrop-filter:none; backdrop-filter:none}
+.searchbox:focus-within,.searchpage input:focus,.st-gate input:focus{
+  border-color:var(--blue); box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+.searchbox input{color:var(--ink)} .searchbox input::placeholder{color:var(--ink-3)}
+.searchpage input,.st-gate input{background:var(--surface); color:var(--ink);
+  border-color:var(--line-2); box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none}
+.st-range{background:var(--surface-2); border-color:var(--line); box-shadow:none}
+.st-range button{color:var(--ink-2)} .st-range button:hover{color:var(--ink-hi)}
+.st-range button[aria-pressed="true"]{background:var(--blue); color:#fff}
+.st-link{background:var(--surface); color:var(--ink-2); border-color:var(--line); box-shadow:none}
+.st-link:hover{color:var(--accent-ink); border-color:var(--line-2)}
+
+/* ---- thumbnails & project art: light frames, artwork untouched ---- */
+.thumb{background:#EEF2F7; border-color:var(--line); box-shadow:none}
+.thumb.gen{background:linear-gradient(160deg,#EFF6FF,#F8FAFC)}
+.thumb.gen::before{background-image:linear-gradient(rgba(100,116,139,.10) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(100,116,139,.10) 1px,transparent 1px)}
+.thumb.gen .word{background:rgba(255,255,255,.88); color:var(--c)}
+.thumb[data-cat="built"],.topic[data-cat="built"]{--c:#2563EB}
+.thumb[data-cat="repaired"],.topic[data-cat="repaired"]{--c:#B45309}
+.thumb[data-cat="pentested"],.topic[data-cat="pentested"]{--c:#BE123C}
+.thumb[data-cat="assessed"],.topic[data-cat="assessed"]{--c:#047857}
+.thumb[data-cat="administered"],.topic[data-cat="administered"]{--c:#0369A1}
+.topic .ic{background:color-mix(in srgb,var(--c) 10%,#fff); color:var(--c)}
+.thumb .plate{background:#FFFFFF; box-shadow:0 0 0 1px var(--line), 0 8px 20px -14px rgba(15,23,42,.35)}
+.thumb .play span{background:rgba(255,255,255,.94); border:1px solid var(--line);
+  -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:0 6px 18px -10px rgba(15,23,42,.45)}
+.thumb .play svg{fill:var(--blue)}
+.thumb .dur{color:#fff; background:rgba(15,23,42,.85)} /* caption chip over artwork: stays legible on any poster */
+.project .logo{background:linear-gradient(180deg,#F8FAFC,#EFF6FF); box-shadow:none}
+.project .cover{background:#EEF2F7}
+.project .cover.contain{background:#FFFFFF} /* ShipItAyiti etc.: contain on white */
+.project .cover.contain img{object-fit:contain}
+.project .logo img{background:#FFFFFF; box-shadow:0 0 0 1px var(--line), 0 8px 20px -14px rgba(15,23,42,.35)}
+.project .logo.lab{color:var(--accent-ink)}
+.stack .lg{background:#FFFFFF; border:1px solid var(--line)}
+.contact-band{background:#EFF6FF; border:1px solid #DBEAFE; box-shadow:none;
+  -webkit-backdrop-filter:none; backdrop-filter:none}
+.playframe{background:#EEF2F7; border-color:var(--line); box-shadow:var(--glass-lift);
+  -webkit-backdrop-filter:none; backdrop-filter:none}
+.playframe img{filter:none} /* key art at full brightness on a light letterbox */
+.playframe iframe{background:#FFFFFF}
+.post-media video{background:#EEF2F7; border-color:var(--line)}
+
+/* ---- prose, code, tables (light; .term below is the dark exception) ---- */
+.prose{color:#334155}
+.prose a{color:var(--accent-ink); text-decoration-color:rgba(37,99,235,.35)}
+.prose a:hover{color:var(--blue-hi); text-decoration-color:var(--blue)}
+.prose :not(pre) > code{color:var(--accent-ink); background:#EFF6FF; border-color:#DBEAFE}
+.prose pre{background:#F8FAFC; color:#1E293B; border:1px solid var(--line); box-shadow:none;
+  -webkit-backdrop-filter:none; backdrop-filter:none}
+.prose figure svg{background:#FFFFFF; color:var(--ink-2); border-color:var(--line); box-shadow:none}
+.prose thead th,.st-table th{background:#F1F5F9; color:var(--ink-2); box-shadow:none}
+.prose tbody tr:hover td{background:#F8FAFC}
+.callout{background:var(--surface)}
+.callout.win,.callout.recommendation{background:linear-gradient(90deg,var(--ok-soft),transparent 70%),var(--surface)}
+.callout.gotcha{background:linear-gradient(90deg,var(--warn-soft),transparent 70%),var(--surface)}
+.callout.fail{background:linear-gradient(90deg,var(--fail-soft),transparent 70%),var(--surface)}
+.callout.inference{background:linear-gradient(90deg,var(--info-soft),transparent 70%),var(--surface)}
+.facts{background:var(--line)} .facts > div{background:var(--surface); box-shadow:none}
+.facts dd{color:var(--accent-ink)}
+.privacy code{color:var(--accent-ink)}
+
+/* ---- lab panels, agents, activity, build logs ---- */
+.live{background:var(--surface); color:var(--ok); box-shadow:none}
+.lp-m:nth-child(1){--c:#047857} .lp-m:nth-child(2){--c:#2563EB}
+.lp-m:nth-child(3){--c:#0369A1} .lp-m:nth-child(4){--c:#B45309}
+.meter{background:#E2E8F0; border-color:var(--line); box-shadow:none}
+.meter i{background:var(--blue); box-shadow:none}
+.lp-m .meter i{background:var(--c); box-shadow:none}
+.lp-svc b{color:var(--ink-hi)}
+.lp-agents .st{color:var(--ink-hi)} .lp-agents .st.ok{color:var(--ok)}
+.lp-agents .st.warn{color:var(--warn)} .lp-agents .st.off{color:var(--ink-3)}
+.mc-live{background:#F8FAFC; border-color:var(--line); box-shadow:none; color:var(--ink-2)}
+.a-top b{color:var(--ink-hi)}
+.a-st{color:var(--ok); background:var(--ok-soft)}
+.agent.attention .a-st{color:var(--warn); background:var(--warn-soft)}
+.agent.error .a-st{color:var(--fail); background:var(--fail-soft)}
+.a-rec code{color:var(--warn); background:var(--warn-soft)}
+.ev.update .ev-k{color:var(--info); background:var(--info-soft); border-color:#DBEAFE}
+.ev.deploy .ev-k{color:var(--ink-2); background:var(--surface-2); border-color:var(--line)}
+.ev.agents .ev-k{color:var(--warn); background:var(--warn-soft); border-color:#FDE68A}
+.bl-pct{color:var(--accent-ink)}
+
+/* ---- stats dashboard & world map ---- */
+.wm{background:radial-gradient(120% 130% at 50% -10%,rgba(37,99,235,.07),transparent 55%),#F8FAFC; box-shadow:none}
+.wm-land{fill:#D7E3F4; fill-opacity:1; stroke:#A9BEDD}
+.wm-grid line{stroke:#E2E8F0; opacity:1}
+.wm-dot{background:var(--blue); border-color:#fff; color:#fff; box-shadow:0 2px 8px -2px rgba(37,99,235,.55)}
+.wm-dot.on{box-shadow:0 0 0 3px rgba(37,99,235,.30)}
+.wm-tag{background:rgba(255,255,255,.94); color:var(--ink); border:1px solid var(--line);
+  -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+.wm-legend{background:rgba(255,255,255,.94); color:var(--ink-2); border:1px solid var(--line)}
+.wm-legend .lg-live{background:#047857} .wm-legend .lg-views{background:var(--blue)}
+.wm-ping{border-color:#047857; background:rgba(4,120,87,.22)}
+.wm-live{background:#047857; border-color:#fff; box-shadow:0 0 0 1px #047857, 0 2px 8px -2px rgba(4,120,87,.6)}
+.wm-live-ring{border-color:#047857}
+.wm-live b{color:#fff; background:#047857; box-shadow:0 0 0 2px #fff}
+.st-locrow:hover{border-color:var(--glass-hover-edge)}
+.st-locrow.on{border-color:var(--blue); background:#EFF6FF}
+.st-tip{background:#FFFFFF; color:var(--ink); border-color:var(--line-2); box-shadow:var(--glass-lift);
+  -webkit-backdrop-filter:none; backdrop-filter:none}
+.st-tip b{color:var(--ink-hi)}
+.st-barmark{fill:var(--blue)}
+.st-hit:hover{fill:rgba(37,99,235,.07)}
+.st-row .b{background:#E2E8F0} .st-row .b i{background:var(--blue); box-shadow:none}
+.st-table tr.new td{animation-name:rownew-light}
+@keyframes rownew-light{0%,30%{background:rgba(4,120,87,.12)} 100%{background:transparent}}
+
+/* reduced-transparency / no-backdrop-filter fallbacks above redefined the
+   palette dark; re-assert light there too (this layer is already flat). */
+@media (prefers-reduced-transparency:reduce){
+  :root{--surface:#FFFFFF; --surface-2:#F1F5F9; --surface-3:#E2E8F0;
+    --glass-in:#FFFFFF; --glass-ov:#FFFFFF; --glass-hover:#FFFFFF;
+    --glass-plate:#FFFFFF; --term-bg:#050807; --line:#E2E8F0; --line-2:#CBD5E1}
+  body{background:var(--bg)} body::before,body::after{display:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--surface:#FFFFFF; --surface-2:#F1F5F9; --surface-3:#E2E8F0;
+    --glass-tint:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,0));
+    --glass-in:#FFFFFF; --glass-ov:#FFFFFF; --glass-hover:#FFFFFF;
+    --glass-plate:#FFFFFF; --term-bg:#050807}
+  .site-head{background:#FFFFFF}
+}
+
+/* ============================================================
+   HACKER TERMINAL — the one deliberate dark surface on the light site.
+   .console (home shell) and .term (in-article transcripts): near-black
+   ground, phosphor green monospace, scanlines, subtle glow, blinking
+   block cursor. Green on near-black clears WCAG AA by a wide margin;
+   dim green is kept bright enough to read, red/amber carry bad/warn.
+   The global prefers-reduced-motion rule above kills every animation
+   here (cursor blink included); re-stated below for clarity.
+   ============================================================ */
+.console,.term{
+  --term-green:#33FF66; --term-bright:#8DFFB0; --term-pale:#D8FFE2;
+  --term-dim:#6FBF87; --term-bad:#FF7B72; --term-warn:#FFCC66;
+  background:#050807; color:var(--term-green); color-scheme:dark;
+  border:1px solid #1C3324; border-radius:var(--r);
+  -webkit-backdrop-filter:none; backdrop-filter:none;
+  box-shadow:0 18px 42px -20px rgba(2,24,10,.55), 0 0 24px rgba(51,255,102,.10),
+    inset 0 0 60px rgba(51,255,102,.04)}
+.console{position:relative}
+.term{position:relative; overflow:hidden}
+/* scanlines: paint only, never intercepts clicks or selection */
+.console::after,.term::after{content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.20) 0 1px,transparent 1px 3px); opacity:.5}
+.console-bar,.term-bar{background:#0A0F0C; border-bottom:1px solid #1C3324;
+  -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none}
+.console-bar .who,.term-bar .who{color:#9BE8B2}
+.console-bar .tls{color:var(--term-dim)} .console-bar .tls .i{color:var(--term-green)}
+.console-body{background:radial-gradient(90% 60% at 50% 0%,rgba(51,255,102,.06),transparent 70%),#050807;
+  color:var(--term-green); text-shadow:0 0 6px rgba(51,255,102,.32)}
+.console-intro{color:var(--term-dim)}
+.console-intro b,.console .hl{color:var(--term-bright); font-weight:700}
+.console .echo .cmd{color:var(--term-pale)}
+.console .out{border-left-color:rgba(51,255,102,.35)}
+.console .out a{color:var(--term-bright); text-decoration-color:rgba(141,255,176,.45)}
+.console .out a:hover{color:var(--term-pale); text-decoration-color:var(--term-bright)}
+.console .dim{color:var(--term-dim)} .console .good{color:var(--term-green)}
+.console .bad{color:var(--term-bad)} .console .warnc{color:var(--term-warn)}
+.console .prompt{color:var(--term-green); font-weight:700; text-shadow:0 0 8px rgba(51,255,102,.55)}
+.console-line input{color:var(--term-bright); caret-color:var(--term-green); caret-shape:block}
+.console-line input::placeholder{color:#5DA873}
+/* blinking block cursor while the line is idle; once focused, the real
+   (block-shaped where supported) caret takes over */
+.console-line:not(:focus-within)::after{content:"█"; color:var(--term-green);
+  text-shadow:0 0 8px rgba(51,255,102,.6); animation:term-blink 1.06s step-end infinite}
+@keyframes term-blink{0%,55%{opacity:1} 56%,100%{opacity:0}}
+.console-foot{background:#0A0F0C; border-top:1px solid #1C3324; color:var(--term-dim); box-shadow:none;
+  -webkit-backdrop-filter:none; backdrop-filter:none}
+.console-foot .dim{color:#5DA873}
+.console-foot button{color:var(--term-green)}
+.console-foot button:hover{color:var(--term-pale); text-decoration:underline}
+.console ::selection,.term ::selection{background:var(--term-green); color:#031007; text-shadow:none}
+.console :focus-visible{outline-color:var(--term-green)}
+/* in-article transcript */
+.prose .term pre,.term pre{background:transparent; color:var(--term-green); border:0; box-shadow:none;
+  text-shadow:0 0 6px rgba(51,255,102,.30)}
+.term pre .p,.term pre .cmd{color:var(--term-bright); font-weight:700}
+.term pre .c{color:var(--term-dim)} .term pre .v{color:var(--term-pale)}
+.term pre .g,.term pre .good{color:var(--term-green)}
+.term pre .k{color:var(--term-warn)}
+.term a{color:var(--term-bright)}
+@media (prefers-reduced-motion:reduce){
+  .console-line:not(:focus-within)::after{animation:none; opacity:1}
+}
+
+/* ============================================================
+   SIMPLIFICATION PASS (same light override layer, appended after it)
+   ShipItAyiti-simple: flat white, 1px light borders, minimal/no shadows,
+   generous whitespace, pill buttons, quiet header, larger readable type,
+   comfortable measure. Decoration (glass, glow, HUD marks, hover lifts)
+   is removed; whitespace does the work. The hacker terminal above stays
+   the one dark contrast block — nothing below touches .console/.term
+   except re-asserting its frame at the end.
+   ============================================================ */
+:root{--maxw:1140px; --readw:760px; --pad:32px; --r:16px;
+  --glass-lift:0 1px 2px rgba(15,23,42,.04); --shadow:var(--glass-lift)}
+body{font-size:17px; line-height:1.65}
+.wrap{max-width:var(--maxw)}
+
+/* flat surfaces, no shadow, no hover lift/scale */
+.card,.topic,.skill,.project,.adjacent a,.empty,.callout,.facts,.rung,.tablewrap,
+.about-hero .card-side,.feature,.result,.toc,.agent,.buildlog,.stat,.tier,
+.activity,.flow li,.privacy > div,.lp-m,.lp-svc,.live,.lp-agents,.stack a,
+.pager a,.pager span,.st-gate,.st-top,.st-chart,.st-tablewrap,.st-visits,
+.st-locrow,.wm,.thumb,.playframe,.contact-band{box-shadow:none}
+.card:hover,.feature:hover,.result:hover,.topic:hover,.skill:hover,.project:hover,
+.adjacent a:hover,.stack a:hover,.lp-agents:hover,.st-locrow:hover,.tier:hover,
+a.project:hover{box-shadow:none; transform:none; border-color:#BFDBFE}
+.card:hover .thumb img,.feature:hover .thumb img,.card:hover .thumb .play span{transform:none}
+.thumb img{transition:none}
+.prose h2::before{content:none} /* retire the "# " HUD mark */
+
+/* whitespace & readable type */
+.section{padding-top:56px; padding-bottom:56px}
+.hero{padding-top:72px; padding-bottom:56px; gap:48px}
+.hero h1{font-size:clamp(36px,4.4vw,54px); line-height:1.08}
+.hero p.sub{font-size:18px; line-height:1.65}
+.hero-lead{gap:24px} .hero .actions{gap:12px}
+.pagehead{padding-top:64px; padding-bottom:36px}
+.about-hero{padding-top:64px; padding-bottom:40px; gap:48px}
+.post-head{padding-top:56px; padding-bottom:36px}
+.sec-head{margin-bottom:32px; padding-bottom:20px}
+.sec-head h2{font-size:26px} .sec-head p{font-size:15px}
+.grid{gap:28px} .topic-grid{gap:20px} .projects{gap:24px} .skills{gap:20px}
+.stat-grid{gap:16px} .agents{gap:20px} .adjacent{gap:16px}
+.card{padding:18px 18px 24px; gap:14px}
+.card h3{font-size:18px} .card p{font-size:15px; line-height:1.6}
+.topic,.skill{padding:24px} .topic p,.skill p{font-size:14.5px; line-height:1.6}
+.feature{padding:18px 36px 18px 18px; gap:40px}
+.stat{padding:18px} .stat b{font-size:22px} .stat span{font-size:13px}
+.tier{padding:28px; gap:14px} .project .pb{padding:24px; gap:12px}
+.project p{font-size:15px; line-height:1.6}
+.result{padding:16px} .agent{padding:20px} .buildlog{padding:20px 22px}
+.toc{padding:20px} .adjacent a{padding:20px 22px}
+.about-hero .card-side{padding:24px}
+.prose{font-size:17px; line-height:1.75}
+.site-foot{margin-top:80px}
+.site-foot .cols{padding:48px 0 32px; gap:40px}
+@media(max-width:860px){.feature{padding:14px 14px 24px; gap:20px}}
+@media(max-width:620px){
+  :root{--pad:20px}
+  .section{padding-top:40px; padding-bottom:40px}
+  .hero{padding-top:44px; padding-bottom:40px; gap:32px}
+  .pagehead,.about-hero{padding-top:44px}
+  .grid{gap:20px}
+}
+
+/* quiet header */
+.site-head{background:rgba(255,255,255,.97); box-shadow:none}
+.site-head .bar{height:64px; gap:24px}
+.mainnav{gap:6px}
+.mainnav a{padding:8px 14px; border-radius:999px; font-size:15px}
+@media(max-width:900px){.site-head .bar{height:auto}}
+
+/* simple pill buttons & chips, thumb-friendly */
+.btn{height:44px; padding:0 22px; border-radius:999px; font-size:15px}
+.head-btn{height:40px; padding:0 18px; border-radius:999px; font-size:13.5px}
+.iconbtn{width:40px; height:40px; border-radius:999px}
+.searchbox{height:40px; padding:0 14px; border-radius:999px}
+.chip,.kicker{border-radius:999px; padding:4px 12px}
+.tags a,.tech span,.pill,.project .tags span{border-radius:999px; padding:5px 12px}
+.filterbar a{border-radius:999px; padding:9px 16px}
+.pager a,.pager span{min-width:40px; height:40px; border-radius:999px}
+.sec-head a,.svc-scope{border-radius:999px; padding:8px 16px}
+.share .btn{height:38px; padding:0 16px}
+.searchpage input,.st-gate input{height:48px; border-radius:12px; padding:0 16px}
+.st-range{border-radius:999px} .st-range button{border-radius:999px; padding:8px 14px}
+.st-link{border-radius:999px; padding:8px 16px}
+.thumb{border-radius:12px}
+
+/* language switch: simple bordered pill, EN/FR, thumb-friendly.
+   Works as a single link or as a container of EN/FR links/buttons. */
+.lang-switch{display:inline-flex; align-items:center; justify-content:center; gap:2px;
+  min-height:40px; padding:4px 14px; border:1px solid var(--line-2); border-radius:999px;
+  background:#FFFFFF; color:var(--ink-2); font-family:var(--sans); font-size:14px; font-weight:600;
+  line-height:1; white-space:nowrap; cursor:pointer; transition:color .15s,border-color .15s,background .15s}
+.lang-switch:hover{color:var(--ink-hi); border-color:#94A3B8; background:var(--surface-2)}
+.lang-switch a,.lang-switch button{display:inline-flex; align-items:center; justify-content:center;
+  min-width:40px; min-height:32px; padding:6px 10px; border:0; border-radius:999px;
+  background:transparent; color:inherit; font:inherit; cursor:pointer}
+.lang-switch a:hover,.lang-switch button:hover{color:var(--ink-hi); background:var(--surface-2)}
+.lang-switch a[aria-current="true"],.lang-switch a[aria-current="page"],
+.lang-switch button[aria-pressed="true"],.lang-switch .on,.lang-switch .active{
+  background:var(--blue); color:#fff}
+.lang-switch:focus-visible,.lang-switch a:focus-visible,.lang-switch button:focus-visible{
+  outline:2px solid var(--blue); outline-offset:2px}
+
+/* French-availability / language notice */
+.fr-note{margin:16px 0; padding:14px 18px; background:#EFF6FF; border:1px solid #DBEAFE;
+  border-radius:12px; color:var(--ink-2); font-size:14.5px; line-height:1.6}
+.fr-note strong,.fr-note b{color:var(--ink-hi)}
+.fr-note a{color:var(--accent-ink); text-decoration:underline; text-underline-offset:3px}
+.fr-note a:hover{color:var(--blue-hi)}
+.fr-note p{margin:0} .fr-note p + p{margin-top:8px}
+
+/* project covers on white: key art fills (cover), logos sit inside (contain) */
+.project .cover{background:#FFFFFF}
+.project .cover img{width:100%; height:100%; object-fit:cover; padding:0}
+.project .cover.contain{background:#FFFFFF; display:grid; place-items:center}
+.project .cover.contain img{object-fit:contain; padding:24px; box-sizing:border-box}
+.project .logo{background:#FFFFFF}
+.thumb img{object-fit:cover} .thumb .plate img{object-fit:contain}
+
+/* terminal frame re-asserted: still the one dark block */
+.console,.term{border:1px solid #1C3324; border-radius:var(--r);
+  box-shadow:0 18px 42px -20px rgba(2,24,10,.55), 0 0 24px rgba(51,255,102,.10),
+    inset 0 0 60px rgba(51,255,102,.04)}
+
+/* header fit with language switcher: drop decoration before controls */
+@media(max-width:1320px){.status-pill{display:none}}
+@media(max-width:1120px){.searchbox{display:none}}
+@media(max-width:760px){.head-btn{display:none} .brand .name small{display:none}}

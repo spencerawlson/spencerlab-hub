@@ -20,5 +20,7 @@
       "date": "2026-12-10",
       "note": "Anima in development — open-world narrative game built around the Witness differentiator."
     }
-  ]
+  ],
+  "cover": "logo.png",
+  "cover_alt": "Anima logo"
 }

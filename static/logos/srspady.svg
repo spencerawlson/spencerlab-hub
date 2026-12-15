@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0a0f0d"/><rect x="3" y="3" width="58" height="58" rx="10" fill="none" stroke="#e8e8e8" stroke-width="2"/><text x="32" y="41" font-family="monospace" font-size="20" font-weight="bold" fill="#e8e8e8" text-anchor="middle">SR</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 90" role="img" aria-label="S. R. Spady">
+  <rect x="4" y="10" width="70" height="70" rx="8" fill="#e85d04"/>
+  <text x="39" y="60" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">SR</text>
+  <text x="90" y="46" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="30" font-weight="700" letter-spacing="1.5" fill="#1a1a1e">S. R. SPADY</text>
+  <text x="91" y="70" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" letter-spacing="3" fill="#6b655a">A LIFE IN PROGRESS</text>
+</svg>

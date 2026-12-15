@@ -32,5 +32,7 @@
       "date": "2026-10-16",
       "note": "Domainfolio: lease-to-own terms per domain, Afternic listings, admin redirect fix."
     }
-  ]
+  ],
+  "cover": "logo.png",
+  "cover_alt": "Domainfolio logo"
 }

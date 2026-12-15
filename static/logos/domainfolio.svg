@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 90" role="img" aria-label="Domainfolio">
+  <g transform="translate(-14 -14) scale(0.98)"><g transform="rotate(-24 60 60)">
+    <path fill="#1e293b" d="M16 34a10 10 0 0 1 10-10h46l34 36-34 36H26a10 10 0 0 1-10-10z"/>
+    <circle cx="93" cy="60" r="6.5" fill="#f59e0b"/>
+    <g transform="translate(23.5 36.6) scale(0.45)"><path fill="#fff" d="M14 8h44c30 0 48 22 48 52s-18 52-48 52H14zm16 16v72h26c19 0 32-14 32-36s-13-36-32-36z"/></g>
+  </g></g>
+  <text x="106" y="58" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-1" fill="#0f172a">Domainfolio</text>
+</svg>

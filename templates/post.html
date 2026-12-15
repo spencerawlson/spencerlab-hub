@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% import "macros.html" as m %}
+{% import "macros.html" as m with context %}
 {% block title %}{{ entry.title }} · SpencerLab{% endblock %}
 {% block description %}{{ entry.summary }}{% endblock %}
 {% block og_type %}article{% endblock %}
@@ -15,8 +15,8 @@
 {% block content %}
 <article>
   <header class="wrap post-head">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/posts">Posts</a><span aria-hidden="true">/</span><a href="/{{ entry.category }}">{{ entry.category_name }}</a>
+    <nav class="crumbs" aria-label="{{ 'Fil d\u2019Ariane' if t.lang == 'fr' else 'Breadcrumb' }}">
+      <a href="{{ pfx }}/posts">{{ t.nav_posts }}</a><span aria-hidden="true">/</span><a href="{{ pfx }}/{{ entry.category }}">{{ entry.category_name }}</a>
     </nav>
     {{ m.chips(entry) }}
     <h1>{{ entry.title }}</h1>
@@ -26,14 +26,14 @@
     {% if entry.status or entry.updates %}
     <div class="buildlog">
       <div class="bl-top">
-        <span class="k">Build log</span>
-        {% if entry.status %}<span class="chip status {{ entry.status }}">{{ entry.status | replace("-", " ") }}</span>{% endif %}
+        <span class="k">{{ t.build_log }}</span>
+        {% if entry.status %}<span class="chip status {{ entry.status }}">{{ {"in-progress": "en cours", "planned": "planifié", "complete": "terminé"}.get(entry.status, entry.status) if t.lang == "fr" else entry.status | replace("-", " ") }}</span>{% endif %}
         {% if entry.progress is defined %}<span class="bl-pct">{{ entry.progress }}%</span>{% endif %}
       </div>
       {% if entry.progress is defined %}<div class="meter" role="progressbar" aria-valuenow="{{ entry.progress }}" aria-valuemin="0" aria-valuemax="100"><i style="width:{{ entry.progress }}%"></i></div>{% endif %}
       {% if entry.updates %}
       <ol class="bl-updates">
-        {% for u in entry.updates %}<li><time datetime="{{ u.date }}">{{ u.date | pretty_date }}</time><span>{{ u.note }}</span></li>{% endfor %}
+        {% for u in entry.updates %}<li><time datetime="{{ u.date }}">{{ u.date_label or u.date | pretty_date }}</time><span>{{ u.note }}</span></li>{% endfor %}
       </ol>
       {% endif %}
     </div>
@@ -46,7 +46,7 @@
       <video controls preload="metadata" playsinline {% if entry.poster_url %}poster="{{ entry.poster_url }}"{% endif %}>
         <source src="{{ entry.video_url }}" type="{{ 'video/webm' if entry.video_url.endswith('.webm') else 'video/mp4' }}">
         {% if entry.captions_url %}<track kind="captions" src="{{ entry.captions_url }}" srclang="en" label="English" default>{% endif %}
-        Your browser can't play this video. <a href="{{ entry.video_url }}">Download it</a> instead.
+        {{ t.video_fallback }} <a href="{{ entry.video_url }}">{{ t.download_it }}</a> {{ t.instead }}
       </video>
     </div>
     {% elif entry.logo_urls %}
@@ -54,12 +54,13 @@
     {% endif %}
 
     <div class="post-body{% if not entry.toc %} no-toc{% endif %}">
-      <div class="prose">
+      {% if t.lang == "fr" and entry.body_lang == "en" %}<p class="fr-note">{{ t.fr_body_note }}</p>{% endif %}
+      <div class="prose"{% if t.lang == "fr" and entry.body_lang == "en" %} lang="en"{% endif %}>
         {{ entry.body | safe }}
       </div>
       {% if entry.toc %}
-      <aside class="toc" aria-label="On this page">
-        <h4>On this page</h4>
+      <aside class="toc" aria-label="{{ t.on_this_page }}">
+        <h4>{{ t.on_this_page }}</h4>
         <ol>{% for h in entry.toc %}<li><a href="#{{ h.id }}">{{ h.text }}</a></li>{% endfor %}</ol>
       </aside>
       {% endif %}
@@ -67,18 +68,18 @@
 
     <footer class="post-foot">
       {% if entry.tags %}
-      <div class="tags">{% for t in entry.tags %}<a href="/tags/{{ t | urlencode }}">#{{ t }}</a>{% endfor %}</div>
+      <div class="tags">{% for tag in entry.tags %}<a href="{{ pfx }}/tags/{{ tag | urlencode }}">#{{ tag }}</a>{% endfor %}</div>
       {% else %}<span></span>{% endif %}
       <div class="share">
-        <button class="btn" type="button" id="copyLink" data-url="{{ canonical }}">Copy link</button>
-        <a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ canonical | urlencode }}" rel="noopener" target="_blank">Share</a>
+        <button class="btn" type="button" id="copyLink" data-url="{{ canonical }}">{{ t.copy_link }}</button>
+        <a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ canonical | urlencode }}" rel="noopener" target="_blank">{{ t.share }}</a>
       </div>
     </footer>
 
     {% if newer or older %}
-    <nav class="adjacent" aria-label="More posts" style="max-width:var(--readw)">
-      {% if older %}<a class="prev" href="{{ older.url }}"><small>← Previous</small><b>{{ older.title }}</b></a>{% endif %}
-      {% if newer %}<a class="next" href="{{ newer.url }}"><small>Next →</small><b>{{ newer.title }}</b></a>{% endif %}
+    <nav class="adjacent" aria-label="{{ t.more_posts }}" style="max-width:var(--readw)">
+      {% if older %}<a class="prev" href="{{ older.url }}"><small>{{ t.prev }}</small><b>{{ older.title }}</b></a>{% endif %}
+      {% if newer %}<a class="next" href="{{ newer.url }}"><small>{{ t.next }}</small><b>{{ newer.title }}</b></a>{% endif %}
     </nav>
     {% endif %}
   </div>
@@ -86,7 +87,7 @@
 
 {% if related %}
 <section class="wrap section" aria-labelledby="h-related" style="margin-top:28px">
-  <div class="sec-head"><h2 id="h-related">Keep reading</h2><a href="/{{ entry.category }}">More in {{ entry.category_name }} →</a></div>
+  <div class="sec-head"><h2 id="h-related">{{ t.keep_reading }}</h2><a href="{{ pfx }}/{{ entry.category }}">{{ t.more_in }} {{ entry.category_name }} →</a></div>
   <div class="grid">{% for e in related %}{{ m.card(e) }}{% endfor %}</div>
 </section>
 {% endif %}
@@ -97,7 +98,7 @@
   (function(){
     var b = document.getElementById('copyLink');
     if (b) b.addEventListener('click', function(){
-      var done = function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy link'; }, 1600); };
+      var done = function(){ b.textContent = '{{ t.copied }}'; setTimeout(function(){ b.textContent = '{{ t.copy_link }}'; }, 1600); };
       if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.url).then(done, function(){});
     });
     /* Click-to-launch embeds: heavy demos (a WebAssembly game) load only when asked for. */

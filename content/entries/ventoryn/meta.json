@@ -20,5 +20,7 @@
       "date": "2026-12-08",
       "note": "Ventoryn in development — AI agents drafting website fixes and content for human approval."
     }
-  ]
+  ],
+  "cover": "logo.png",
+  "cover_alt": "Ventoryn logo"
 }

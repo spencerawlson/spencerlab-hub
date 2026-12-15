@@ -28,7 +28,8 @@ from pathlib import Path
 from urllib.parse import quote
 
 from fastapi import Body, FastAPI, Header, HTTPException, Request
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
+from fastapi.responses import (FileResponse, HTMLResponse, JSONResponse, PlainTextResponse,
+                               RedirectResponse, Response)
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -38,6 +39,7 @@ from app.content import (CAT_BY_SLUG, CATEGORIES, MEDIA_TYPES, extract_inline_im
                          load_entries, media_path, search)
 from app.lab import Lab
 from app.minecraft import Minecraft
+from app import i18n
 from app.projects import PROJECTS
 from app.security import scan_secrets
 from app.visitors import Visitors
@@ -210,15 +212,41 @@ def _duration(seconds: int) -> str:
 templates.env.filters["duration"] = _duration
 
 
-def _topics() -> list[dict]:
-    return [dict(c, count=sum(e["category"] == c["slug"] for e in _ENTRIES)) for c in CATEGORIES]
+def _topics(lang: str = "en") -> list[dict]:
+    base = [dict(c, count=sum(e["category"] == c["slug"] for e in _ENTRIES)) for c in CATEGORIES]
+    return i18n.localize_topics(base, lang)
+
+
+def _lang_of(path: str) -> str:
+    return "fr" if path == "/fr" or path.startswith("/fr/") else "en"
+
+
+def _alternates(path: str) -> tuple[str, str]:
+    """(en_path, fr_path) for a page path. The Haiti landing is French-only;
+    its English counterpart is /services."""
+    clean = "/" if path == "/" else path.rstrip("/")
+    if clean in ("/fr/creation-site-web-haiti", "/creation-site-web-haiti"):
+        return "/services", "/fr/creation-site-web-haiti"
+    if clean == "/fr":
+        return "/", "/fr"
+    if clean.startswith("/fr/"):
+        return clean[3:], clean
+    return clean, "/fr" if clean == "/" else "/fr" + clean
 
 
 def _render(request: Request, name: str, ctx: dict, status_code: int = 200) -> HTMLResponse:
     path = request.url.path
+    lang = ctx.get("lang") or _lang_of(path)
+    en_path, fr_path = _alternates(path)
+    ctx.setdefault("lang", lang)
+    ctx.setdefault("t", i18n.strings(lang))
+    ctx.setdefault("pfx", "/fr" if lang == "fr" else "")
+    ctx.setdefault("alt_en", BASE_URL + en_path)
+    ctx.setdefault("alt_fr", BASE_URL + fr_path)
+    ctx.setdefault("switch_url", en_path if lang == "fr" else fr_path)
     ctx.setdefault("canonical_url", BASE_URL + ("/" if path == "/" else path.rstrip("/")))
     ctx.setdefault("og_image", f"{BASE_URL}/media/project-zero/key-art.jpg")
-    ctx.setdefault("topics", _topics())
+    ctx.setdefault("topics", _topics(lang))
     ctx.setdefault("year", date.today().year)   # per request, so the footer turns over on Jan 1
     ctx.setdefault("nav", None)
     return templates.TemplateResponse(request, name, ctx, status_code=status_code)
@@ -240,103 +268,248 @@ def _listing(request: Request, items: list[dict], page: int, **ctx) -> HTMLRespo
 @app.exception_handler(StarletteHTTPException)
 async def _http_error(request: Request, exc: StarletteHTTPException):
     if exc.status_code == 404 and not request.url.path.startswith(("/api/", "/media/", "/static/")):
-        return _render(request, "404.html", {"recent": _ENTRIES[:3]}, status_code=404)
+        lang = _lang_of(request.url.path)
+        return _render(request, "404.html",
+                       {"recent": i18n.localize_entries(_ENTRIES[:3], lang), "lang": lang},
+                       status_code=404)
     return JSONResponse({"detail": exc.detail}, status_code=exc.status_code)
 
 
-# --- Pages -----------------------------------------------------------------------
+# --- Pages (English at the root, French under /fr) --------------------------------
+
+_SEO = {
+    "en": {
+        "home_t": "SpencerLab — Website builds & home servers in Montréal, for Haiti & remote",
+        "home_d": "Website development for Haitian businesses and the diaspora, mini home servers built in person in Montréal, and build logs from a working homelab. English, français, kreyòl.",
+        "projects_t": "Projects — ShipItAyiti, Kay Ayiti, Road to CISSP & more | SpencerLab",
+        "projects_d": "Live products built by SpencerLab: ShipItAyiti and Kay Ayiti for Haiti, Road to CISSP, Farelune, Project Zero — each with its build write-up.",
+        "services_t": "Website Development & Home Server Builds — Montréal, Haiti & Remote | SpencerLab",
+        "services_d": "Création de site web pour entreprises haïtiennes et la diaspora, website builds $1,000–$5,000 CAD remote, mini home servers $500–$1,500 CAD in Montréal. Fixed price agreed first.",
+    },
+    "fr": {
+        "home_t": "SpencerLab — Création de sites web et serveurs maison à Montréal, pour Haïti et à distance",
+        "home_d": "Création de site web pour entreprises haïtiennes et la diaspora, mini serveurs maison construits en personne à Montréal, et journaux de construction d'un labo maison en activité. Français, English, kreyòl.",
+        "projects_t": "Projets — ShipItAyiti, Kay Ayiti, Road to CISSP et plus | SpencerLab",
+        "projects_d": "Produits en ligne construits par SpencerLab : ShipItAyiti et Kay Ayiti pour Haïti, Road to CISSP, Farelune, Project Zero — chacun avec son article de construction.",
+        "services_t": "Création de sites web et serveurs maison — Montréal, Haïti et à distance | SpencerLab",
+        "services_d": "Création de site web pour entreprises haïtiennes et la diaspora, sites web de 1 000 $ à 5 000 $ CAD à distance, mini serveurs maison de 500 $ à 1 500 $ CAD à Montréal. Prix fixe convenu d'abord.",
+    },
+}
+
+_LISTING = {
+    "en": {"posts_k": "Archive", "posts_h": "All posts",
+           "posts_i": "Every write-up and video, newest first.",
+           "videos_k": "Vlog", "videos_h": "Videos",
+           "videos_i": "Build logs and walkthroughs on camera — recorded in the lab, hosted here.",
+           "videos_e": "No videos yet. The first build log is being recorded.",
+           "tag_k": "Tag", "tag_i": "{n} post{s} tagged {tag}.",
+           "cat_e": "Nothing in {name} yet — it lands here when it's written up."},
+    "fr": {"posts_k": "Archives", "posts_h": "Tous les articles",
+           "posts_i": "Chaque article et vidéo, du plus récent au plus ancien.",
+           "videos_k": "Vlog", "videos_h": "Vidéos",
+           "videos_i": "Journaux de construction et visites guidées en vidéo — enregistrés dans le labo, hébergés ici.",
+           "videos_e": "Pas encore de vidéos. Le premier journal vidéo est en enregistrement.",
+           "tag_k": "Étiquette", "tag_i": "{n} article{s} avec l'étiquette {tag}.",
+           "cat_e": "Rien dans {name} pour l'instant — ça arrivera ici une fois écrit."},
+}
+
+
+def _home(request: Request, lang: str):
+    entries = i18n.localize_entries(_ENTRIES, lang)
+    posts = [e for e in entries if e["type"] == "post"]
+    return _render(request, "home.html", {
+        "lang": lang,
+        "featured": entries[0] if entries else None,
+        "latest": entries[1:7],
+        "videos": [e for e in entries if e["type"] == "video"][:3],
+        "total_posts": len(posts), "total": len(entries),
+        "lab": LAB.status(), "activity": ACTIVITY.feed(_ENTRIES, limit=8),
+        "building": [e for e in entries if e.get("status") in ("in-progress", "planned")][:3],
+        "services": i18n.services_for(lang, SERVICES),
+        "seo_title": _SEO[lang]["home_t"], "seo_desc": _SEO[lang]["home_d"],
+    })
+
 
 @app.get("/", response_class=HTMLResponse)
 def home(request: Request):
-    posts = [e for e in _ENTRIES if e["type"] == "post"]
-    return _render(request, "home.html", {
-        "featured": _ENTRIES[0] if _ENTRIES else None,
-        "latest": _ENTRIES[1:7],
-        "videos": [e for e in _ENTRIES if e["type"] == "video"][:3],
-        "total_posts": len(posts), "total": len(_ENTRIES),
-        "lab": LAB.status(), "activity": ACTIVITY.feed(_ENTRIES, limit=8),
-        "building": [e for e in _ENTRIES if e.get("status") in ("in-progress", "planned")][:3],
-        "services": SERVICES,
-        "seo_title": "SpencerLab — Website builds & home servers in Montréal, for Haiti & remote",
-        "seo_desc": "Website development for Haitian businesses and the diaspora, mini home servers built in person in Montréal, and build logs from a working homelab. English, français, kreyòl.",
-    })
+    return _home(request, "en")
+
+
+@app.get("/fr", response_class=HTMLResponse)
+def home_fr(request: Request):
+    return _home(request, "fr")
+
+
+def _all_posts(request: Request, lang: str, page: int):
+    L = _LISTING[lang]
+    return _listing(request, i18n.localize_entries(_ENTRIES, lang), page, nav="posts",
+                    kicker=L["posts_k"], heading=L["posts_h"], intro=L["posts_i"],
+                    base=("/fr" if lang == "fr" else "") + "/posts", lang=lang)
 
 
 @app.get("/posts", response_class=HTMLResponse)
 def all_posts(request: Request, page: int = 1):
-    return _listing(request, _ENTRIES, page, nav="posts", kicker="Archive",
-                    heading="All posts", intro="Every write-up and video, newest first.",
-                    base="/posts")
+    return _all_posts(request, "en", page)
+
+
+@app.get("/fr/posts", response_class=HTMLResponse)
+def all_posts_fr(request: Request, page: int = 1):
+    return _all_posts(request, "fr", page)
+
+
+def _videos(request: Request, lang: str, page: int):
+    L = _LISTING[lang]
+    vids = [e for e in i18n.localize_entries(_ENTRIES, lang) if e["type"] == "video"]
+    return _listing(request, vids, page, nav="videos", kicker=L["videos_k"],
+                    heading=L["videos_h"], intro=L["videos_i"],
+                    base=("/fr" if lang == "fr" else "") + "/videos",
+                    empty=L["videos_e"], lang=lang)
 
 
 @app.get("/videos", response_class=HTMLResponse)
 def videos(request: Request, page: int = 1):
-    vids = [e for e in _ENTRIES if e["type"] == "video"]
-    return _listing(request, vids, page, nav="videos", kicker="Vlog", heading="Videos",
-                    intro="Build logs and walkthroughs on camera — recorded in the lab, hosted here.",
-                    base="/videos",
-                    empty="No videos yet. The first build log is being recorded.")
+    return _videos(request, "en", page)
+
+
+@app.get("/fr/videos", response_class=HTMLResponse)
+def videos_fr(request: Request, page: int = 1):
+    return _videos(request, "fr", page)
 
 
 @app.get("/topics", response_class=HTMLResponse)
 def topics(request: Request):
-    return _render(request, "topics.html", {"nav": "topics"})
+    return _render(request, "topics.html", {"nav": "topics", "lang": "en"})
+
+
+@app.get("/fr/topics", response_class=HTMLResponse)
+def topics_fr(request: Request):
+    return _render(request, "topics.html", {"nav": "topics", "lang": "fr"})
+
+
+def _by_tag(request: Request, lang: str, tag: str, page: int):
+    tagged = [e for e in _ENTRIES if tag.lower() in (t.lower() for t in e["tags"])]
+    if not tagged:
+        raise HTTPException(404)
+    L = _LISTING[lang]
+    return _listing(request, i18n.localize_entries(tagged, lang), page, kicker=L["tag_k"],
+                    heading=f"#{tag}",
+                    intro=L["tag_i"].format(n=len(tagged),
+                                            s="s" if len(tagged) != 1 else "", tag=tag),
+                    base=f"{'/fr' if lang == 'fr' else ''}/tags/{quote(tag)}", lang=lang)
 
 
 @app.get("/tags/{tag:path}", response_class=HTMLResponse)   # :path — some tags contain "/"
 def by_tag(request: Request, tag: str, page: int = 1):
-    tagged = [e for e in _ENTRIES if tag.lower() in (t.lower() for t in e["tags"])]
-    if not tagged:
-        raise HTTPException(404)
-    return _listing(request, tagged, page, kicker="Tag", heading=f"#{tag}",
-                    intro=f"{len(tagged)} post{'s' if len(tagged) != 1 else ''} tagged {tag}.",
-                    base=f"/tags/{quote(tag)}")
+    return _by_tag(request, "en", tag, page)
+
+
+@app.get("/fr/tags/{tag:path}", response_class=HTMLResponse)
+def by_tag_fr(request: Request, tag: str, page: int = 1):
+    return _by_tag(request, "fr", tag, page)
+
+
+def _search_page(request: Request, lang: str, q: str):
+    q = q.strip()[:120]
+    results = i18n.localize_entries(search(_ENTRIES, q), lang) if q else []
+    return _render(request, "search.html",
+                   {"q": q, "results": results, "robots": "noindex,follow", "lang": lang})
 
 
 @app.get("/search", response_class=HTMLResponse)
 def search_page(request: Request, q: str = ""):
-    q = q.strip()[:120]
-    results = search(_ENTRIES, q) if q else []
-    return _render(request, "search.html", {"q": q, "results": results, "robots": "noindex,follow"})
+    return _search_page(request, "en", q)
+
+
+@app.get("/fr/search", response_class=HTMLResponse)
+def search_page_fr(request: Request, q: str = ""):
+    return _search_page(request, "fr", q)
+
+
+def _about(request: Request, lang: str):
+    return _render(request, "about_fr.html" if lang == "fr" else "about.html",
+                   {"nav": "about", "lang": lang, "total": len(_ENTRIES),
+                    "visits_on": not os.environ.get("HUB_VISITS_DISABLED"),
+                    "retain_days": VISITS.retain_days})
 
 
 @app.get("/about", response_class=HTMLResponse)
 def about(request: Request):
-    return _render(request, "about.html", {"nav": "about", "total": len(_ENTRIES),
-                                           "visits_on": not os.environ.get("HUB_VISITS_DISABLED"),
-                                           "retain_days": VISITS.retain_days})
+    return _about(request, "en")
+
+
+@app.get("/fr/about", response_class=HTMLResponse)
+def about_fr(request: Request):
+    return _about(request, "fr")
+
+
+def _lab_page(request: Request, lang: str):
+    return _render(request, "lab.html",
+                   {"nav": "lab", "lang": lang, "lab": LAB.status(),
+                    "activity": ACTIVITY.feed(_ENTRIES, limit=30)})
 
 
 @app.get("/lab", response_class=HTMLResponse)
 def lab_page(request: Request):
-    return _render(request, "lab.html", {"nav": "lab", "lab": LAB.status(),
-                                         "activity": ACTIVITY.feed(_ENTRIES, limit=30)})
+    return _lab_page(request, "en")
+
+
+@app.get("/fr/lab", response_class=HTMLResponse)
+def lab_page_fr(request: Request):
+    return _lab_page(request, "fr")
+
+
+def _projects_page(request: Request, lang: str):
+    by_slug = {e["slug"]: i18n.localize_entry(e, lang) for e in _ENTRIES}
+    projects = [dict(i18n.localize_project(p, lang), entry=by_slug.get(p.get("post")))
+                for p in PROJECTS]
+    return _render(request, "projects.html",
+                   {"nav": "projects", "lang": lang, "projects": projects,
+                    "minecraft": MINECRAFT.status(),
+                    "seo_title": _SEO[lang]["projects_t"],
+                    "seo_desc": _SEO[lang]["projects_d"]})
 
 
 @app.get("/projects", response_class=HTMLResponse)
 def projects_page(request: Request):
-    by_slug = {e["slug"]: e for e in _ENTRIES}
-    projects = [dict(p, entry=by_slug.get(p.get("post"))) for p in PROJECTS]
-    return _render(request, "projects.html", {"nav": "projects", "projects": projects,
-                                              "minecraft": MINECRAFT.status(),
-                                              "seo_title": "Projects — ShipItAyiti, Kay Ayiti, Road to CISSP & more | SpencerLab",
-                                              "seo_desc": "Live products built by SpencerLab: ShipItAyiti and Kay Ayiti for Haiti, Road to CISSP, Farelune, Project Zero — each with its build write-up."})
+    return _projects_page(request, "en")
+
+
+@app.get("/fr/projects", response_class=HTMLResponse)
+def projects_page_fr(request: Request):
+    return _projects_page(request, "fr")
+
+
+def _services_page(request: Request, lang: str):
+    return _render(request, "services.html",
+                   {"nav": "services", "lang": lang,
+                    "services": i18n.services_for(lang, SERVICES), "email": CONTACT_EMAIL,
+                    "seo_title": _SEO[lang]["services_t"],
+                    "seo_desc": _SEO[lang]["services_d"]})
 
 
 @app.get("/services", response_class=HTMLResponse)
 def services_page(request: Request):
-    return _render(request, "services.html", {"nav": "services", "services": SERVICES,
-                                              "email": CONTACT_EMAIL,
-                                              "seo_title": "Website Development & Home Server Builds — Montréal, Haiti & Remote | SpencerLab",
-                                              "seo_desc": "Création de site web pour entreprises haïtiennes et la diaspora, website builds $1,000–$5,000 CAD remote, mini home servers $500–$1,500 CAD in Montréal. Fixed price agreed first."})
+    return _services_page(request, "en")
 
 
-@app.get("/creation-site-web-haiti", response_class=HTMLResponse)
+@app.get("/fr/services", response_class=HTMLResponse)
+def services_page_fr(request: Request):
+    return _services_page(request, "fr")
+
+
+@app.get("/fr/creation-site-web-haiti", response_class=HTMLResponse)
 def haiti_page(request: Request):
-    return _render(request, "haiti.html", {"nav": "services", "services": SERVICES,
-                                           "email": CONTACT_EMAIL, "lang": "fr",
-                                           "seo_title": "Création de site web en Haïti et pour la diaspora | SpencerLab",
-                                           "seo_desc": "Création de site web pour entreprises haïtiennes et la diaspora : site vitrine ou boutique, en français, anglais ou kreyòl. Prix fixe en dollars canadiens, convenu avant de commencer."})
+    return _render(request, "haiti.html",
+                   {"nav": "services", "services": i18n.services_for("fr", SERVICES),
+                    "email": CONTACT_EMAIL, "lang": "fr",
+                    "seo_title": "Création de site web en Haïti et pour la diaspora | SpencerLab",
+                    "seo_desc": "Création de site web pour entreprises haïtiennes et la diaspora : site vitrine ou boutique, en français, anglais ou kreyòl. Prix fixe en dollars canadiens, convenu avant de commencer."})
+
+
+@app.get("/creation-site-web-haiti")
+def haiti_page_legacy():
+    # The French landing moved under /fr with the bilingual site; keep the old URL alive.
+    return RedirectResponse("/fr/creation-site-web-haiti", status_code=301)
 
 
 @app.get("/api/minecraft")
@@ -407,19 +580,45 @@ def _rfc822(d: str) -> str:
 
 @app.get("/feed.xml")
 def feed(request: Request):
+    return _feed("en")
+
+
+@app.get("/fr/feed.xml")
+def feed_fr(request: Request):
+    return _feed("fr")
+
+
+def _feed(lang: str):
+    entries = i18n.localize_entries(_ENTRIES[:30], lang)
     body = templates.get_template("feed.xml").render(
-        entries=_ENTRIES[:30], base=BASE_URL, rfc822=_rfc822,
+        entries=entries, base=BASE_URL, rfc822=_rfc822, lang=lang,
         built=_rfc822(_ENTRIES[0]["date"]) if _ENTRIES else _rfc822(""))
     return Response(body, media_type="application/rss+xml")
 
 
 @app.get("/sitemap.xml")
 def sitemap():
-    urls = ["/", "/posts", "/videos", "/topics", "/projects", "/services", "/creation-site-web-haiti", "/lab", "/about"]
-    urls += [f"/{c['slug']}" for c in CATEGORIES] + [e["url"] for e in _ENTRIES]
-    xml = "".join(f"<url><loc>{BASE_URL}{u}</loc></url>" for u in urls)
+    paths = ["/", "/posts", "/videos", "/topics", "/projects", "/services", "/lab", "/about"]
+    paths += [f"/{c['slug']}" for c in CATEGORIES] + [e["url"] for e in _ENTRIES]
+    out = []
+    for p in paths:
+        en, fr = _alternates(p)
+        for loc in (en, fr):
+            out.append(
+                f"<url><loc>{BASE_URL}{loc}</loc>"
+                f'<xhtml:link rel="alternate" hreflang="en" href="{BASE_URL}{en}"/>'
+                f'<xhtml:link rel="alternate" hreflang="fr" href="{BASE_URL}{fr}"/>'
+                f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE_URL}{en}"/></url>')
+    # French-only Haiti landing (English counterpart is /services).
+    out.append(
+        f"<url><loc>{BASE_URL}/fr/creation-site-web-haiti</loc>"
+        f'<xhtml:link rel="alternate" hreflang="fr" href="{BASE_URL}/fr/creation-site-web-haiti"/>'
+        f'<xhtml:link rel="alternate" hreflang="en" href="{BASE_URL}/services"/>'
+        f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE_URL}/services"/></url>')
     return Response('<?xml version="1.0" encoding="UTF-8"?>'
-                    f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{xml}</urlset>',
+                    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                    'xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+                    + "".join(out) + "</urlset>",
                     media_type="application/xml")
 
 
@@ -430,32 +629,54 @@ def robots():
 
 # --- Topic + post pages (catch-all shapes, so they come after the fixed routes) ----
 
-@app.get("/{cat}", response_class=HTMLResponse)
-def category(request: Request, cat: str, page: int = 1):
+def _category(request: Request, lang: str, cat: str, page: int):
     if cat not in CAT_BY_SLUG:
         raise HTTPException(404)
-    c = CAT_BY_SLUG[cat]
-    return _listing(request, [e for e in _ENTRIES if e["category"] == cat], page,
-                    nav="topics", kicker="Topic", heading=c["name"], intro=c["blurb"],
-                    base=f"/{cat}", current_cat=cat,
-                    empty=f"Nothing in {c['name']} yet — it lands here when it's written up.")
+    c = i18n.localize_topics([CAT_BY_SLUG[cat]], lang)[0]
+    L = _LISTING[lang]
+    return _listing(request,
+                    i18n.localize_entries([e for e in _ENTRIES if e["category"] == cat], lang),
+                    page, nav="topics", kicker=i18n.strings(lang)["nav_topics"],
+                    heading=c["name"], intro=c["blurb"],
+                    base=f"{'/fr' if lang == 'fr' else ''}/{cat}", current_cat=cat, lang=lang,
+                    empty=L["cat_e"].format(name=c["name"]))
 
 
-@app.get("/{cat}/{slug}", response_class=HTMLResponse)
-def entry(request: Request, cat: str, slug: str):
+@app.get("/{cat}", response_class=HTMLResponse)
+def category(request: Request, cat: str, page: int = 1):
+    return _category(request, "en", cat, page)
+
+
+@app.get("/fr/{cat}", response_class=HTMLResponse)
+def category_fr(request: Request, cat: str, page: int = 1):
+    return _category(request, "fr", cat, page)
+
+
+def _entry_page(request: Request, lang: str, cat: str, slug: str):
     idx = next((i for i, e in enumerate(_ENTRIES)
                 if e["slug"] == slug and e["category"] == cat), None)
     if idx is None:
         raise HTTPException(404)
-    post = _ENTRIES[idx]
-    related = [e for e in _ENTRIES if e is not post and
-               (e["category"] == cat or set(e["tags"]) & set(post["tags"]))][:3]
+    post = i18n.localize_entry(_ENTRIES[idx], lang)
+    related = [i18n.localize_entry(e, lang) for e in _ENTRIES if e is not _ENTRIES[idx] and
+               (e["category"] == cat or set(e["tags"]) & set(_ENTRIES[idx]["tags"]))][:3]
     return _render(request, "post.html", {
-        "entry": post, "nav": "posts", "related": related,
-        "newer": _ENTRIES[idx - 1] if idx > 0 else None,
-        "older": _ENTRIES[idx + 1] if idx + 1 < len(_ENTRIES) else None,
-        "canonical": f"{BASE_URL}{post['url']}", "seo_title": f"{post['title']} | SpencerLab", "seo_desc": post["summary"],
+        "entry": post, "nav": "posts", "lang": lang, "related": related,
+        "newer": i18n.localize_entry(_ENTRIES[idx - 1], lang) if idx > 0 else None,
+        "older": i18n.localize_entry(_ENTRIES[idx + 1], lang) if idx + 1 < len(_ENTRIES) else None,
+        "canonical": f"{BASE_URL}{post['url']}",
+        "seo_title": f"{post['title']} | SpencerLab", "seo_desc": post["summary"],
     })
+
+
+@app.get("/{cat}/{slug}", response_class=HTMLResponse)
+def entry(request: Request, cat: str, slug: str):
+    return _entry_page(request, "en", cat, slug)
+
+
+@app.get("/fr/{cat}/{slug}", response_class=HTMLResponse)
+def entry_fr(request: Request, cat: str, slug: str):
+    return _entry_page(request, "fr", cat, slug)
 
 
 # --- The publish pipeline ----------------------------------------------------------

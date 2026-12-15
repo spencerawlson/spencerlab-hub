@@ -20,5 +20,7 @@
       "date": "2026-12-05",
       "note": "ProofFlow in development — proof of delivery plus fleet tracking."
     }
-  ]
+  ],
+  "cover": "logo.png",
+  "cover_alt": "ProofFlow logo"
 }

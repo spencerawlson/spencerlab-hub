@@ -4,25 +4,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}{{ seo_title or "SpencerLab — Website builds & home servers | Montréal, Haiti & remote" }}{% endblock %}</title>
-<meta name="description" content="{% block description %}{{ seo_desc or "Website development for Haitian businesses and the diaspora, mini home servers built in Montréal, and build logs from a working homelab." }}{% endblock %}">
+<title>{% block title %}{{ seo_title or t.seo_title_default }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ seo_desc or t.seo_desc_default }}{% endblock %}">
 <meta name="author" content="Spencer Spady">
 {% if robots %}<meta name="robots" content="{{ robots }}">{% endif %}
 <link rel="canonical" href="{{ canonical or canonical_url }}">
-<link rel="alternate" hreflang="en" href="{{ base_url }}/services">
-<link rel="alternate" hreflang="fr" href="{{ base_url }}/creation-site-web-haiti">
-<link rel="alternate" hreflang="x-default" href="{{ base_url }}/services">
+<link rel="alternate" hreflang="en" href="{{ alt_en }}">
+<link rel="alternate" hreflang="fr" href="{{ alt_fr }}">
+<link rel="alternate" hreflang="x-default" href="{{ alt_en }}">
 <meta property="og:site_name" content="SpencerLab">
 <meta property="og:locale" content="{{ 'fr_CA' if lang == 'fr' else 'en_CA' }}">
 <meta property="og:type" content="{% block og_type %}website{% endblock %}">
-<meta property="og:title" content="{{ seo_title or 'SpencerLab — Website builds & home servers' }}">
-<meta property="og:description" content="{{ seo_desc or 'Website development for Haitian businesses and the diaspora; mini home servers in Montréal.' }}">
+<meta property="og:title" content="{{ seo_title or t.seo_title_default }}">
+<meta property="og:description" content="{{ seo_desc or t.og_desc_default }}">
 <meta property="og:url" content="{{ canonical or canonical_url }}">
 <meta property="og:image" content="{{ og_image }}">
 <meta property="og:image:alt" content="Project Zero key art by SpencerLab">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ seo_title or 'SpencerLab — Website builds & home servers' }}">
-<meta name="twitter:description" content="{{ seo_desc or 'Website development for Haitian businesses and the diaspora; mini home servers in Montréal.' }}">
+<meta name="twitter:title" content="{{ seo_title or t.seo_title_default }}">
+<meta name="twitter:description" content="{{ seo_desc or t.og_desc_default }}">
 <meta name="twitter:image" content="{{ og_image }}">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -39,40 +39,41 @@
 ]}
 </script>
 {% block head_extra %}{% endblock %}
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#070C18">
-<link rel="alternate" type="application/rss+xml" title="SpencerLab" href="/feed.xml">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" type="application/rss+xml" title="SpencerLab" href="{{ pfx }}/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/static/site.css?v=28">
+<link rel="stylesheet" href="/static/site.css?v=29">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='%232563EB'/><stop offset='1' stop-color='%230EA5E9'/></linearGradient></defs><rect width='32' height='32' rx='7' fill='url(%23g)'/><text x='16' y='21' font-family='monospace' font-weight='700' font-size='14' text-anchor='middle' fill='white'>&gt;_</text></svg>">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{{ t.skip }}</a>
 <header class="site-head">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="SpencerLab home"><span class="mark">&gt;_</span><span class="name"><b>SPENCERLAB</b><small>WEBSITES · HOME SERVERS · SECURITY</small></span></a>
-    <span class="status-pill"><span class="ping" aria-hidden="true"></span><span class="ok">SERVING FROM THE HOMELAB</span><span class="sep">|</span><span class="dim">0 INBOUND PORTS</span></span>
+    <a class="brand" href="{{ pfx }}/" aria-label="{{ t.brand_home }}"><span class="mark">&gt;_</span><span class="name"><b>SPENCERLAB</b><small>{{ t.brand_sub }}</small></span></a>
+    <span class="status-pill"><span class="ping" aria-hidden="true"></span><span class="ok">{{ t.serving }}</span><span class="sep">|</span><span class="dim">{{ t.ports }}</span></span>
     <nav class="mainnav" aria-label="Main">
-      <a href="/posts" {% if nav == 'posts' %}aria-current="page"{% endif %}>Posts</a>
-      <a href="/videos" {% if nav == 'videos' %}aria-current="page"{% endif %}>Videos</a>
-      <a href="/topics" {% if nav == 'topics' %}aria-current="page"{% endif %}>Topics</a>
-      <a href="/projects" {% if nav == 'projects' %}aria-current="page"{% endif %}>Projects</a>
-      <a href="/services" {% if nav == 'services' %}aria-current="page"{% endif %}>Services</a>
-      <a href="/lab" {% if nav == 'lab' %}aria-current="page"{% endif %}>Lab</a>
-      <a href="/about" {% if nav == 'about' %}aria-current="page"{% endif %}>About</a>
+      <a href="{{ pfx }}/posts" {% if nav == 'posts' %}aria-current="page"{% endif %}>{{ t.nav_posts }}</a>
+      <a href="{{ pfx }}/videos" {% if nav == 'videos' %}aria-current="page"{% endif %}>{{ t.nav_videos }}</a>
+      <a href="{{ pfx }}/topics" {% if nav == 'topics' %}aria-current="page"{% endif %}>{{ t.nav_topics }}</a>
+      <a href="{{ pfx }}/projects" {% if nav == 'projects' %}aria-current="page"{% endif %}>{{ t.nav_projects }}</a>
+      <a href="{{ pfx }}/services" {% if nav == 'services' %}aria-current="page"{% endif %}>{{ t.nav_services }}</a>
+      <a href="{{ pfx }}/lab" {% if nav == 'lab' %}aria-current="page"{% endif %}>{{ t.nav_lab }}</a>
+      <a href="{{ pfx }}/about" {% if nav == 'about' %}aria-current="page"{% endif %}>{{ t.nav_about }}</a>
     </nav>
     <div class="head-tools">
-      <form class="searchbox" action="/search" role="search">
+      <form class="searchbox" action="{{ pfx }}/search" role="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <label class="sr-only" for="hq">Search posts</label>
-        <input id="hq" name="q" type="search" placeholder="Search posts…" autocomplete="off">
+        <label class="sr-only" for="hq">{{ t.search_posts }}</label>
+        <input id="hq" name="q" type="search" placeholder="{{ t.search_ph }}" autocomplete="off">
       </form>
-      <a class="iconbtn only-mobile" href="/search" aria-label="Search">
+      <a class="iconbtn only-mobile" href="{{ pfx }}/search" aria-label="{{ t.search }}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       </a>
-      <a class="head-btn" href="/services"><span>Start a project</span></a>
+      <a class="lang-switch" href="{{ switch_url }}" hreflang="{{ 'en' if lang == 'fr' else 'fr' }}" aria-label="{{ t.switch_aria }}">{{ t.switch_label }}</a>
+      <a class="head-btn" href="{{ pfx }}/services"><span>{{ t.start_project }}</span></a>
     </div>
   </div>
 </header>
@@ -85,41 +86,41 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="brand" href="/"><span class="mark">&gt;_</span><span class="name"><b>SPENCERLAB</b><small>WEBSITES · HOME SERVERS · SECURITY</small></span></a>
-        <p>Websites for Haitian businesses and the diaspora, home servers in Montréal — and the build logs that prove the work. English · français · kreyòl.</p>
+        <a class="brand" href="{{ pfx }}/"><span class="mark">&gt;_</span><span class="name"><b>SPENCERLAB</b><small>{{ t.brand_sub }}</small></span></a>
+        <p>{{ t.foot_blurb }}</p>
       </div>
       <div>
-        <h4>Read</h4>
+        <h4>{{ t.foot_read }}</h4>
         <ul>
-          <li><a href="/posts">All posts</a></li>
-          <li><a href="/videos">Videos</a></li>
-          <li><a href="/topics">Topics</a></li>
-          <li><a href="/projects">Projects</a></li>
-          <li><a href="/services">Services</a></li>
-          <li><a href="/creation-site-web-haiti" lang="fr">Création de site web — Haïti</a></li>
-          <li><a href="/lab">Live lab</a></li>
-          <li><a href="/search">Search</a></li>
+          <li><a href="{{ pfx }}/posts">{{ t.all_posts }}</a></li>
+          <li><a href="{{ pfx }}/videos">{{ t.nav_videos }}</a></li>
+          <li><a href="{{ pfx }}/topics">{{ t.nav_topics }}</a></li>
+          <li><a href="{{ pfx }}/projects">{{ t.nav_projects }}</a></li>
+          <li><a href="{{ pfx }}/services">{{ t.nav_services }}</a></li>
+          <li><a href="/fr/creation-site-web-haiti" lang="fr">{{ t.haiti_link }}</a></li>
+          <li><a href="{{ pfx }}/lab">{{ t.live_lab }}</a></li>
+          <li><a href="{{ pfx }}/search">{{ t.search }}</a></li>
         </ul>
       </div>
       <div>
-        <h4>Topics</h4>
+        <h4>{{ t.foot_topics }}</h4>
         <ul>
-          {% for t in topics %}<li><a href="/{{ t.slug }}">{{ t.name }}</a></li>{% endfor %}
+          {% for tp in topics %}<li><a href="{{ pfx }}/{{ tp.slug }}">{{ tp.name }}</a></li>{% endfor %}
         </ul>
       </div>
       <div>
-        <h4>Follow</h4>
+        <h4>{{ t.foot_follow }}</h4>
         <ul>
           <li><a href="https://github.com/spencerawlson" rel="noopener">GitHub</a></li>
-          <li><a href="mailto:spencerawlson.spad@gmail.com">Hire me</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/about#privacy">Privacy</a></li>
+          <li><a href="mailto:spencerawlson.spad@gmail.com">{{ t.hire_me }}</a></li>
+          <li><a href="{{ pfx }}/about">{{ t.nav_about }}</a></li>
+          <li><a href="{{ pfx }}/about#privacy">{{ t.privacy }}</a></li>
         </ul>
       </div>
     </div>
     <div class="fine">
-      <span>© {{ year }} SpencerLab. A working record, not a résumé.</span>
-      <span class="badges"><span>Self-hosted</span><span>•</span><span>Cloudflare Tunnel</span><span>•</span><span class="ok">{{ bm.icon("shield") }}0 inbound ports</span></span>
+      <span>© {{ year }} SpencerLab. {{ t.fine }}</span>
+      <span class="badges"><span>{{ t.self_hosted }}</span><span>•</span><span>Cloudflare Tunnel</span><span>•</span><span class="ok">{{ bm.icon("shield") }}{{ t.ports_lower }}</span></span>
     </div>
   </div>
 </footer>

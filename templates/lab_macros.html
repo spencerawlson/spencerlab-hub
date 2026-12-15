@@ -25,25 +25,25 @@
 {% macro panel(lab, full=false) -%}
 {% set n = lab.now %}
 {% set sweep = lab.agents.sweep %}
-<section class="labpanel hud{% if full %} full{% endif %}" data-lab aria-label="Live lab telemetry">
+<section class="labpanel hud{% if full %} full{% endif %}" data-lab aria-label="{{ t.sec_telemetry }}">
   <header class="lp-head">
-    <span class="live"><span class="pulse"></span>Live · homelab node</span>
-    <span class="lp-at">updated <time data-k="at" datetime="{{ lab.at or '' }}">{{ "waiting for first sample" if not lab.at else "just now" }}</time></span>
+    <span class="live"><span class="pulse"></span>{{ t.lab_live }}</span>
+    <span class="lp-at">{{ t.lab_updated }} <time data-k="at" datetime="{{ lab.at or '' }}">{{ t.lab_waiting if not lab.at else t.lab_justnow }}</time></span>
   </header>
   <div class="lp-grid">
     <div class="lp-m"><span class="k">CPU</span><b data-k="cpu">{{ pct(n.cpu) }}</b><svg class="spark" data-spark="cpu" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg></div>
-    <div class="lp-m"><span class="k">Memory</span><b data-k="memory">{{ pct(n.memory) }}</b><svg class="spark" data-spark="memory" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+    <div class="lp-m"><span class="k">{{ t.lab_memory }}</span><b data-k="memory">{{ pct(n.memory) }}</b><svg class="spark" data-spark="memory" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg></div>
     <div class="lp-m"><span class="k">Edge RTT</span><b data-k="latency_ms">{{ ms(n.latency_ms) }}</b><svg class="spark" data-spark="latency_ms" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg></div>
-    <div class="lp-m"><span class="k">Disk</span><b data-k="disk">{{ pct(n.disk) }}</b><span class="meter"><i data-bar="disk" style="width:{{ n.disk or 0 }}%"></i></span></div>
+    <div class="lp-m"><span class="k">{{ t.lab_disk }}</span><b data-k="disk">{{ pct(n.disk) }}</b><span class="meter"><i data-bar="disk" style="width:{{ n.disk or 0 }}%"></i></span></div>
   </div>
   <div class="lp-svc">
     <span>{{ dot(n.edge_ok) }}HTTPS edge <b data-k="edge_ok">{{ updown(n.edge_ok) }}</b></span>
     <span>{{ dot(n.tunnel) }}Tunnel <b data-k="tunnel">{{ updown(n.tunnel) }}</b></span>
     <span>{{ dot(n.site) }}Site <b data-k="site">{{ updown(n.site) }}</b></span>
-    <span class="lp-up">Uptime <b data-k="uptime">{{ lab.uptime.host_s | duration if lab.uptime.host_s else "—" }}</b></span>
+    <span class="lp-up">{{ t.lab_uptime }} <b data-k="uptime">{{ lab.uptime.host_s | duration if lab.uptime.host_s else "—" }}</b></span>
   </div>
-  <a class="lp-agents" href="/lab" data-agents>
-    <span class="k">HA agents</span>
+  <a class="lp-agents" href="{{ pfx }}/lab" data-agents>
+    <span class="k">{{ t.lab_ha }}</span>
     {% if not lab.agents.online %}
       <span class="st off">offline</span><span class="why">the Aegis agent layer isn't loaded on this host</span>
     {% elif not sweep %}

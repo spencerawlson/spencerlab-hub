@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% import "macros.html" as m %}
+{% import "macros.html" as m with context %}
 {% block title %}{{ heading }}{% if pager.page > 1 %} · page {{ pager.page }}{% endif %} · SpencerLab{% endblock %}
 {% block description %}{{ intro }}{% endblock %}
 {% block content %}
@@ -11,10 +11,10 @@
 
 <section class="wrap">
   {% if nav in ("posts", "topics") %}
-  <nav class="filterbar" aria-label="Filter by topic">
-    <a href="/posts" {% if nav == "posts" %}aria-current="page"{% endif %}>All</a>
-    {% for t in topics %}
-    <a href="/{{ t.slug }}" {% if current_cat == t.slug %}aria-current="page"{% endif %}>{{ t.name }}<span class="n">{{ t.count }}</span></a>
+  <nav class="filterbar" aria-label="{{ t.filter_topic }}">
+    <a href="{{ pfx }}/posts" {% if nav == "posts" %}aria-current="page"{% endif %}>{{ t.all }}</a>
+    {% for tp in topics %}
+    <a href="{{ pfx }}/{{ tp.slug }}" {% if current_cat == tp.slug %}aria-current="page"{% endif %}>{{ tp.name }}<span class="n">{{ tp.count }}</span></a>
     {% endfor %}
   </nav>
   {% endif %}
@@ -25,7 +25,7 @@
   </div>
   {{ m.pager(pager, base) }}
   {% else %}
-  <div class="empty">{{ empty or "Nothing here yet." }}</div>
+  <div class="empty">{{ empty or t.nothing_yet }}</div>
   {% endif %}
 </section>
 {% endblock %}

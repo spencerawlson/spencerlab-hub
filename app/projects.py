@@ -22,7 +22,8 @@ PROJECTS = [
      "link": "https://shipitayiti.com", "link_text": "shipitayiti.com",
      "post": "shipitayiti", "status": "in-progress"},
     {"slug": "road-to-cissp", "name": "Road to CISSP", "kind": "Learning platform",
-     "logo": "react.svg",
+     "logo": "road-to-cissp.svg",
+     "image": "/media/road-to-cissp/logo.png", "image_alt": "Road to CISSP logo", "image_fit": "contain",
      "blurb": "A study platform from IT fundamentals up to CISSP: guided tracks, career paths, "
               "an AI tutor and interactive labs inside the lessons, with progress synced to "
               "your account. Redesigned December 2026 in a clean academy style.",
@@ -31,6 +32,7 @@ PROJECTS = [
      "post": "road-to-cissp", "status": "in-progress"},
     {"slug": "kay-ayiti", "name": "Kay Ayiti", "kind": "Housing · Marketplace",
      "logo": "kayayiti.svg",
+     "image": "/media/kay-ayiti/logo.png", "image_alt": "Kay Ayiti logo", "image_fit": "contain",
      "blurb": "Free housing listings for Haiti in Haitian Creole, French and English — French "
               "by default, free for everyone, supported by ads instead of listing fees.",
      "tags": ["HT · FR · EN", "Housing", "Free", "Ad-supported"],
@@ -38,6 +40,7 @@ PROJECTS = [
      "post": "kay-ayiti", "status": "in-progress"},
     {"slug": "farelune", "name": "Farelune", "kind": "Travel · Affiliate",
      "logo": "farelune.svg",
+     "image": "/media/farelune/logo.png", "image_alt": "Farelune logo", "image_fit": "contain",
      "blurb": "Flight comparison in English and French with destination guides: compare "
               "routes and prices through affiliate search, then book with the provider.",
      "tags": ["EN · FR", "Flights", "Destination guides"],
@@ -55,6 +58,7 @@ PROJECTS = [
      "post": "project-zero", "status": "in-progress"},
     {"slug": "anima", "name": "Anima", "kind": "Game · In development",
      "logo": "anima.svg",
+     "image": "/media/anima/logo.png", "image_alt": "Anima logo", "image_fit": "contain",
      "blurb": "An open-world narrative game whose differentiator is the Witness: the world "
               "notices what you do and the story answers. Built by a small team working "
               "alongside AI agents.",
@@ -62,12 +66,14 @@ PROJECTS = [
      "post": "anima", "status": "in-progress"},
     {"slug": "ventoryn", "name": "Ventoryn", "kind": "AI agents · In development",
      "logo": "ventoryn.svg",
+     "image": "/media/ventoryn/logo.png", "image_alt": "Ventoryn logo", "image_fit": "contain",
      "blurb": "An AI-agent platform that drafts website fixes and content for human approval: "
               "agents propose, people decide, nothing ships unapproved. Rebrand pending.",
      "tags": ["AI agents", "Human-in-the-loop", "Websites"],
      "post": "ventoryn", "status": "in-progress"},
     {"slug": "s-r-spady", "name": "S. R. Spady", "kind": "Personal site",
      "logo": "srspady.svg",
+     "image": "/media/s-r-spady/logo.png", "image_alt": "S. R. Spady logo", "image_fit": "contain",
      "blurb": "A lifelong personal site built as a digital museum — rooms and exhibits for a "
               "life's work, designed to accumulate for decades. Built November 2026; not "
               "public yet.",
@@ -75,6 +81,7 @@ PROJECTS = [
      "post": "s-r-spady", "status": "in-progress"},
     {"slug": "proofflow", "name": "ProofFlow", "kind": "Logistics · In development",
      "logo": "proofflow.svg",
+     "image": "/media/proofflow/logo.png", "image_alt": "ProofFlow logo", "image_fit": "contain",
      "blurb": "Proof of delivery and fleet tracking: evidence captured at handover, attached "
               "to the shipment, with a live picture of the fleet. In development.",
      "tags": ["Proof of delivery", "Fleet tracking", "Logistics"],
@@ -95,7 +102,8 @@ PROJECTS = [
      "link": "https://fishingrodterminal.io", "link_text": "fishingrodterminal.io",
      "post": "aegis-market-readiness-review"},
     {"slug": "domainfolio", "name": "Domainfolio", "kind": "Side project",
-     "logo": "typescript.svg",
+     "logo": "domainfolio.svg",
+     "image": "/media/domainfolio/logo.png", "image_alt": "Domainfolio logo", "image_fit": "contain",
      "blurb": "One self-hosted app that serves a for-sale page for every domain I own, routed on "
               "the Host header, with an offers inbox and per-domain visit stats — and a "
               "marketplace in development.",
@@ -110,7 +118,7 @@ PROJECTS = [
      "tags": ["Proxmox VE", "KVM", "vzdump"],
      "post": "proxmox-third-host", "status": "in-progress"},
     {"slug": "minecraft", "name": "Minecraft server", "kind": "Self-hosted",
-     "logo": "linux.svg",
+     "logo": "minecraft.svg",
      "blurb": "A Paper server on its own VM, managed through Crafty Controller. Geyser lets "
               "phones and consoles (Bedrock) join the same world as Java players.",
      "tags": ["Paper", "Geyser", "Crafty Controller"],

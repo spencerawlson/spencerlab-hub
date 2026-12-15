@@ -1,21 +1,21 @@
 {% extends "base.html" %}
-{% import "macros.html" as m %}
-{% block title %}Website Development & Home Server Builds — Montréal, Haiti & Remote | SpencerLab{% endblock %}
-{% block description %}Hire the lab: mini home servers built in person in Montréal ($500–$1,500 CAD) and website builds done remotely ($1,000–$5,000 CAD).{% endblock %}
+{% import "macros.html" as m with context %}
+{% block title %}{{ seo_title }}{% endblock %}
+{% block description %}{{ seo_desc }}{% endblock %}
 {% block content %}
 
 <section class="wrap about-hero">
   <div>
-    <p class="kicker">Services</p>
-    <h1>Website development &amp; home servers — built in the lab, yours to keep.</h1>
-    <p>Two things I build for clients, both proven on this site first: mini home servers on the same Proxmox setup that runs the lab, and websites like the ones I've already shipped. Prices are in Canadian dollars, and every job starts with an email — scope and a fixed price are agreed before any work starts.</p>
+    <p class="kicker">{{ t.svc_kicker }}</p>
+    <h1>{{ t.svc_h1 }}</h1>
+    <p>{{ t.svc_intro }}</p>
   </div>
   <div class="card-side hud">
     <dl>
-      <div><dt>Contact</dt><dd><a href="mailto:{{ email }}" style="color:var(--accent-ink)">{{ email }}</a></dd></div>
-      <div><dt>Home servers</dt><dd>Montréal, in person</dd></div>
-      <div><dt>Websites</dt><dd>Remote</dd></div>
-      <div><dt>Hardware</dt><dd>At cost, on top of the build price</dd></div>
+      <div><dt>{{ t.svc_contact }}</dt><dd><a href="mailto:{{ email }}" style="color:var(--accent-ink)">{{ email }}</a></dd></div>
+      <div><dt>{{ t.svc_home }}</dt><dd>{{ t.svc_home_v }}</dd></div>
+      <div><dt>{{ t.svc_web }}</dt><dd>{{ t.svc_web_v }}</dd></div>
+      <div><dt>{{ t.svc_hw }}</dt><dd>{{ t.svc_hw_v }}</dd></div>
     </dl>
   </div>
 </section>
@@ -41,42 +41,42 @@
   <p class="svc-note">{{ s.note }}</p>
   <div class="svc-foot">
     <div class="svc-proof">
-      <span>Proof — built &amp; written up</span>
+      <span>{{ t.svc_proof }}</span>
       {% for p in s.proof %}<a href="{{ p.u }}"{% if p.u.startswith("http") %} target="_blank" rel="noopener"{% endif %}>{{ p.t }}</a>{% if not loop.last %}·{% endif %}{% endfor %}
     </div>
-    <a class="btn primary" href="mailto:{{ email }}?subject={{ s.subject | urlencode }}">Hire me — {{ s.name | lower }}</a>
+    <a class="btn primary" href="mailto:{{ email }}?subject={{ s.subject | urlencode }}">{{ t.svc_hire }} {{ s.name | lower }}</a>
   </div>
 </section>
 {% endfor %}
 
 <section class="wrap section" aria-labelledby="h-haiti">
-  <div class="sec-head"><div><h2 id="h-haiti">For Haitian businesses &amp; the diaspora</h2>
-  <p>Websites in English, French or Haitian Creole for businesses in Haiti and Haitian-owned businesses abroad — the same stack behind Kay Ayiti and ShipItAyiti.</p></div>
-  <a href="/creation-site-web-haiti" lang="fr">Création de site web — Haïti →</a></div>
+  <div class="sec-head"><div><h2 id="h-haiti">{{ t.svc_haiti_h }}</h2>
+  <p>{{ t.svc_haiti_sub }}</p></div>
+  <a href="/fr/creation-site-web-haiti" lang="fr">{{ t.haiti_link }} →</a></div>
   <div class="skills">
-    <div class="skill"><h3>Built for your customers</h3><p>Fast on mobile, clear in your customers' language, with contact and WhatsApp paths that work from Haiti or the diaspora.</p></div>
-    <div class="skill"><h3>Proof, not promises</h3><p>Kay Ayiti (housing, French-first) and ShipItAyiti (Montréal–Haiti shipping) are live products built and run by the same person you'd hire.</p></div>
-    <div class="skill"><h3>Fixed price first</h3><p>Scope and a fixed price in Canadian dollars are agreed by email before any work starts — no hourly meter running.</p></div>
+    <div class="skill"><h3>{{ t.svc_haiti_1h }}</h3><p>{{ t.svc_haiti_1 }}</p></div>
+    <div class="skill"><h3>{{ t.svc_haiti_2h }}</h3><p>{{ t.svc_haiti_2 }}</p></div>
+    <div class="skill"><h3>{{ t.svc_haiti_3h }}</h3><p>{{ t.svc_haiti_3 }}</p></div>
   </div>
 </section>
 
 <section class="wrap section" aria-labelledby="h-how">
-  <div class="sec-head"><h2 id="h-how">How hiring works</h2></div>
+  <div class="sec-head"><h2 id="h-how">{{ t.svc_how_h }}</h2></div>
   <div class="skills">
     <div class="skill">
       <span class="ic">{{ m.icon("file") }}</span>
-      <h3>1 · Email me</h3>
-      <p>Tell me what you need — a home server, a website, or both — and what it's for.</p>
+      <h3>{{ t.svc_how_1h }}</h3>
+      <p>{{ t.svc_how_1 }}</p>
     </div>
     <div class="skill">
       <span class="ic">{{ m.icon("grid") }}</span>
-      <h3>2 · Agree scope &amp; price</h3>
-      <p>I'll confirm what's included and a fixed price in CAD before any work starts. Nothing is built until we both agree.</p>
+      <h3>{{ t.svc_how_2h }}</h3>
+      <p>{{ t.svc_how_2 }}</p>
     </div>
     <div class="skill">
       <span class="ic">{{ m.icon("hammer") }}</span>
-      <h3>3 · Build &amp; handover</h3>
-      <p>The build, installed or shipped live, with a walkthrough — and 30 days of follow-up on the Pro and Business tiers.</p>
+      <h3>{{ t.svc_how_3h }}</h3>
+      <p>{{ t.svc_how_3 }}</p>
     </div>
   </div>
 </section>
@@ -84,10 +84,10 @@
 <section class="wrap section">
   <div class="contact-band">
     <div>
-      <h2>Ready to start?</h2>
-      <p>One email is the whole first step — tell me what you need and I'll take it from there.</p>
+      <h2>{{ t.svc_ready_h }}</h2>
+      <p>{{ t.svc_ready_p }}</p>
     </div>
-    <a class="btn" href="mailto:{{ email }}?subject=SpencerLab%20services">Email {{ email }}</a>
+    <a class="btn" href="mailto:{{ email }}?subject=SpencerLab%20services">{{ t.svc_email_btn }} {{ email }}</a>
   </div>
 </section>
 {% endblock %}

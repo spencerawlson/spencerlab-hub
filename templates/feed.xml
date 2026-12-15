@@ -2,11 +2,11 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>SpencerLab</title>
-  <link>{{ base }}/</link>
-  <description>Build logs, security write-ups and videos from a working homelab.</description>
-  <language>en</language>
+  <link>{{ base }}{{ "/fr" if lang == "fr" else "/" }}</link>
+  <description>{{ "Journaux de construction, articles de sécurité et vidéos d'un labo maison en activité." if lang == "fr" else "Build logs, security write-ups and videos from a working homelab." }}</description>
+  <language>{{ lang or "en" }}</language>
   <lastBuildDate>{{ built }}</lastBuildDate>
-  <atom:link href="{{ base }}/feed.xml" rel="self" type="application/rss+xml"/>
+  <atom:link href="{{ base }}{{ "/fr" if lang == "fr" else "" }}/feed.xml" rel="self" type="application/rss+xml"/>
   {% for e in entries %}
   <item>
     <title>{{ e.title }}</title>

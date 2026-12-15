@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0a0f0d"/><rect x="3" y="3" width="58" height="58" rx="10" fill="none" stroke="#ff8fab" stroke-width="2"/><text x="32" y="41" font-family="monospace" font-size="20" font-weight="bold" fill="#ff8fab" text-anchor="middle">AN</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 90" role="img" aria-label="Anima">
+  <g fill="none" stroke="#0f2e2a" stroke-width="5"><ellipse cx="45" cy="45" rx="38" ry="24"/></g>
+  <circle cx="45" cy="45" r="13" fill="none" stroke="#10b981" stroke-width="5"/>
+  <circle cx="45" cy="45" r="4.5" fill="#10b981"/>
+  <text x="100" y="60" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="7" fill="#101820">ANIMA</text>
+</svg>

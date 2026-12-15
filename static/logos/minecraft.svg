@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 90" role="img" aria-label="Minecraft server">
+  <g shape-rendering="crispEdges">
+    <rect x="10" y="10" width="70" height="70" fill="#8a5a33"/>
+    <rect x="10" y="10" width="70" height="24" fill="#5fae3f"/>
+    <rect x="10" y="30" width="14" height="12" fill="#5fae3f"/><rect x="38" y="30" width="14" height="8" fill="#5fae3f"/><rect x="62" y="30" width="18" height="14" fill="#5fae3f"/>
+    <rect x="24" y="52" width="12" height="10" fill="#6e4525"/><rect x="52" y="64" width="12" height="10" fill="#6e4525"/><rect x="58" y="44" width="10" height="8" fill="#a06a3c"/>
+  </g>
+  <text x="96" y="46" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="30" font-weight="700" fill="#1c2b1a">Minecraft</text>
+  <text x="97" y="72" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16" letter-spacing="2" fill="#5fae3f">SERVER</text>
+</svg>

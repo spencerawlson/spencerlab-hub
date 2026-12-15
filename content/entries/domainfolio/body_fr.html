@@ -1,0 +1,80 @@
+<header class="masthead">
+  <div class="readwrap">
+    <p class="eyebrow"><span class="dot"></span> Construit · projet parallèle</p>
+    <h1 class="title">Domainfolio : une application, une page de vente pour chaque domaine</h1>
+    <p class="lede">Un domaine stationné affiche habituellement une page publicitaire du registraire, et le registraire garde à la fois le trafic et les prospects. Domainfolio remplace cela par une seule application auto-hébergée qui sert une vraie page de vente pour chaque domaine que je possède, reçoit les offres dans ma propre boîte de courriel et compte les visites de chaque nom.</p>
+    <div class="byline">
+      <span><b>Construit</b> 2026-10-15 → 10-16</span>
+      <span><b>En ligne</b> <a href="https://domainfolio.site" rel="noopener">domainfolio.site</a></span>
+      <span><b>Pile</b> Next.js · SQLite · Docker</span>
+    </div>
+  </div>
+</header>
+
+<div class="readwrap">
+
+<section>
+  <p class="part-tag">Conception</p>
+  <h2>Routage selon l'en-tête Host</h2>
+  <p>Chaque domaine du portefeuille pointe vers la même application. L'intergiciel normalise l'en-tête <code>Host</code> de la requête (minuscules, sans <code>www.</code>, sans port) et le cherche dans l'inventaire :</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>L'hôte est…</th><th>Affiche</th></tr></thead>
+    <tbody>
+      <tr><td>le domaine propre du portefeuille</td><td>le catalogue : chaque nom à vendre, avec recherche et filtre par catégorie</td></tr>
+      <tr><td>un domaine marqué <code>for_sale</code></td><td>sa page d'atterrissage : prix ou offre minimale, conditions de location avec option d'achat, le formulaire d'offre</td></tr>
+      <tr><td>un domaine marqué <code>sold</code> ou <code>hold</code></td><td>une simple page d'état</td></tr>
+      <tr><td>tout le reste</td><td>« non répertorié »</td></tr>
+    </tbody>
+  </table></div>
+  <p>Ajouter un domaine au portefeuille prend deux étapes : l'ajouter dans le panneau d'administration, et pointer son DNS vers le tunnel. La page d'atterrissage apparaît à la requête suivante. La périphérie de Cloudflare fournit le HTTPS pour chaque domaine, de sorte que l'application ne manipule jamais de certificat.</p>
+</section>
+
+<section>
+  <p class="part-tag">Hébergement</p>
+  <h2>Le même modèle que tout le reste ici</h2>
+  <p>Ça fonctionne dans <code>docker compose</code> en deux conteneurs : l'application, publiée sur la boucle locale seulement, et un conteneur compagnon <code>cloudflared</code> qui compose vers l'extérieur jusqu'à Cloudflare. Comme pour <a href="/built/going-live-cloudflare-tunnel">ce site</a> et l'<a href="/built/the-great-migration">API Aegis</a>, rien sur le réseau domestique n'accepte de connexion entrante. SQLite vit sur un montage lié, pour pouvoir être sauvegardé comme un seul fichier. Le module de données se trouve derrière une petite interface, de sorte qu'il peut passer à Postgres sans toucher aux pages.</p>
+</section>
+
+<section>
+  <p class="part-tag">Sécurité</p>
+  <h2>Petite surface, à dessein</h2>
+  <ul class="tight">
+    <li><b>L'administration n'existe que sur un hôte.</b> <code>/admin</code> et l'API d'administration ne répondent que sur le domaine propre du portefeuille et sur la boucle locale. Sur tout domaine de page d'atterrissage, ils renvoient <code>404</code>, de sorte qu'un nom à vendre n'expose jamais de page de connexion.</li>
+    <li><b>Le formulaire d'offre est le seul chemin d'écriture public.</b> Il valide le courriel et le montant, limite la longueur du message, comporte un champ pot de miel et permet 5 offres par heure par IP.</li>
+    <li><b>Le courriel ne peut pas le briser.</b> Une nouvelle offre est d'abord stockée, puis envoyée par courriel, avec l'acheteur en <code>Reply-To</code>. Si le courriel échoue, l'offre est quand même dans la boîte de réception et l'acheteur reçoit quand même une réponse de succès.</li>
+    <li><b>Les secrets restent hors de l'image.</b> Un <code>.dockerignore</code> garde <code>.env</code> et la base de données hors de la compilation. Le jeton du tunnel vit dans son propre fichier ignoré par git.</li>
+  </ul>
+</section>
+
+<section>
+  <p class="part-tag">Bogues trouvés en production</p>
+  <h2>Redirections vers 0.0.0.0</h2>
+  <p>Après la connexion, l'enregistrement d'un domaine ou la mise à jour d'une offre, le navigateur était envoyé vers <code>https://0.0.0.0:3000/…</code>. Les routes d'administration construisaient leurs redirections à partir de <code>request.url</code>. Derrière le tunnel, c'est l'adresse à laquelle le serveur autonome est lié, et non l'adresse utilisée par le visiteur.</p>
+  <div class="callout lesson"><p class="ctag">◆ Correctif</p><p>Un petit utilitaire <code>seeOther()</code> envoie de manière <em>relative</em> le <code>Location</code>, de sorte que le navigateur le résout par rapport à l'URL qu'il a réellement utilisée. Derrière tout mandataire, l'application ne peut pas connaître son adresse publique à moins qu'on la lui dise, alors elle ne devrait pas construire d'URL absolues à partir de ce qu'elle voit.</p></div>
+  <div class="callout gotcha"><p class="ctag">▲ Et une faute de frappe mise en vente</p><p>Le formulaire d'administration était « ajouter ou mettre à jour » : ressaisir un domaine existant effaçait son prix et son slogan, et une faute de frappe a créé une annonce à vendre parasite pour un nom mal orthographié. Le formulaire est maintenant en ajout seulement. Un domaine existant est rejeté avec un renvoi vers sa page de modification.</p></div>
+</section>
+
+<section>
+  <p class="part-tag">Vente</p>
+  <h2>Rejoindre les acheteurs qui ne cherchent pas encore</h2>
+  <p>Une page d'atterrissage ne rejoint que les gens qui tapent déjà le nom. Pour apparaître quand quelqu'un cherche un domaine chez GoDaddy et ses registraires partenaires, les noms sont aussi répertoriés sur <b>Afternic</b>, avec un guide écrit :</p>
+  <ul class="tight">
+    <li><b>Garder mes propres serveurs de noms</b>, pour que les pages d'atterrissage Domainfolio restent en ligne. Ça coûte une commission de 25 % au lieu de 15 %.</li>
+    <li><b>Boost désactivé</b>, parce qu'il ajoute un autre 5 %.</li>
+    <li><b>Conditions de location avec option d'achat définies par domaine</b> sur chaque page d'atterrissage, pour correspondre aux conditions d'Afternic plutôt qu'à un fractionnement fixe de 12 mois.</li>
+    <li><b>Conclure par séquestre.</b> L'acheteur paie le séquestre, le domaine est transféré dans son compte chez le registraire, le séquestre libère l'argent. Ne jamais accepter de paiements par carte pour un domaine directement.</li>
+  </ul>
+</section>
+
+<section>
+  <p class="part-tag">État</p>
+  <h2>La suite</h2>
+  <div class="pillrow">
+    <span class="pill ok">en ligne</span><span class="pill">0 port entrant</span>
+    <span class="pill">tests : routage · tarification · validation · http</span>
+  </div>
+  <p>Les comptes de visites par domaine commenceront à indiquer quels noms attirent du trafic, et c'est ce que la tarification devrait suivre. Un CAPTCHA a un emplacement prévu sur le formulaire d'offre si le pot de miel et la limite de débit cessent de suffire.</p>
+  <p>Décembre 2026 : un <b>marché</b> est en développement à côté du portefeuille — les pages d'atterrissage prouvent qu'un nom peut se vendre lui-même; le marché est l'endroit où les acheteurs parcourent toute l'étagère. Le portefeuille en ligne reste à <a href="https://domainfolio.site" rel="noopener">domainfolio.site</a> pendant que c'est construit.</p>
+</section>
+
+</div>

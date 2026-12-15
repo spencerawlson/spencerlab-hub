@@ -20,5 +20,7 @@
       "date": "2026-12-09",
       "note": "Farelune live at farelune.com — EN/FR flight comparison with destination guides."
     }
-  ]
+  ],
+  "cover": "logo.png",
+  "cover_alt": "Farelune logo"
 }

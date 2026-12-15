@@ -1,26 +1,26 @@
 {% extends "base.html" %}
-{% import "macros.html" as m %}
-{% import "lab_macros.html" as lab_m %}
+{% import "macros.html" as m with context %}
+{% import "lab_macros.html" as lab_m with context %}
 {% block content %}
 
 <section class="wrap hero" id="console">
   <div class="hero-lead">
-    <p class="kicker">{{ m.icon("shield") }}Montréal · Haiti · remote — English, français, kreyòl</p>
-    <h1>Websites and home servers, <em>built and run by one engineer.</em></h1>
-    <p class="sub">Website development for Haitian businesses and the diaspora, mini home servers built in person in Montréal — proven by live products like Kay Ayiti and ShipItAyiti, and documented in the build logs below.</p>
+    <p class="kicker">{{ m.icon("shield") }}{{ t.home_kicker }}</p>
+    <h1>{{ t.home_h1a }} <em>{{ t.home_h1b }}</em></h1>
+    <p class="sub">{{ t.home_sub }}</p>
     <div class="stat-grid">
-      <div class="stat"><b class="c-cyan">{{ total }}</b><span>Published write-ups</span></div>
-      <div class="stat"><b>{{ topics | selectattr("count") | list | length }}/5</b><span>Topics covered</span></div>
-      <div class="stat"><b>{{ lab.uptime.host_s | duration if lab.uptime.host_s else "—" }}</b><span>Host uptime</span></div>
-      <div class="stat"><b class="c-ok">0</b><span>Inbound ports open</span></div>
+      <div class="stat"><b class="c-cyan">{{ total }}</b><span>{{ t.stat_writeups }}</span></div>
+      <div class="stat"><b>{{ topics | selectattr("count") | list | length }}/5</b><span>{{ t.stat_topics }}</span></div>
+      <div class="stat"><b>{{ lab.uptime.host_s | duration if lab.uptime.host_s else "—" }}</b><span>{{ t.stat_uptime }}</span></div>
+      <div class="stat"><b class="c-ok">0</b><span>{{ t.stat_ports }}</span></div>
     </div>
     <div class="tech">
       <span>Proxmox / GNS3</span><span>Kali Linux</span><span>Active Directory</span><span>Cloudflare Tunnel</span><span>Nginx</span><span>Python</span>
     </div>
     <div class="actions">
-      <a class="btn primary" href="/services">See services &amp; pricing</a>
-      <a class="btn" href="/projects">View the work</a>
-      <a class="btn" href="/videos"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch videos</a>
+      <a class="btn primary" href="{{ pfx }}/services">{{ t.cta_services }}</a>
+      <a class="btn" href="{{ pfx }}/projects">{{ t.cta_work }}</a>
+      <a class="btn" href="{{ pfx }}/videos"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>{{ t.cta_videos }}</a>
     </div>
   </div>
 
@@ -31,16 +31,16 @@
       <span class="tls">{{ m.icon("lock") }}Cloudflare Tunnel</span>
     </div>
     <div class="console-body" data-console-body>
-      <p class="console-intro">SpencerLab shell — a guided tour of this site.<br>Type <b>help</b> to list commands.</p>
+      <p class="console-intro">{{ t.console_intro_a }}<br>{{ t.console_intro_b }} <b>help</b> {{ t.console_intro_c }}</p>
       <div class="console-history" data-console-history aria-live="polite"></div>
       <div class="console-line">
         <label class="prompt" for="console-in">spencer@lab:~$</label>
-        <input id="console-in" data-console-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a command…" enterkeyhint="send">
+        <input id="console-in" data-console-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{{ t.console_ph }}" enterkeyhint="send">
       </div>
-      <noscript><p class="dim">The console needs JavaScript. Everything it shows is also on the pages linked above.</p></noscript>
+      <noscript><p class="dim">{{ t.console_noscript }}</p></noscript>
     </div>
     <div class="console-foot">
-      <span class="dim">Shortcuts:</span>
+      <span class="dim">{{ t.shortcuts }}</span>
       <button type="button" data-cmd="whoami">whoami</button><span aria-hidden="true">•</span>
       <button type="button" data-cmd="posts">posts</button><span aria-hidden="true">•</span>
       <button type="button" data-cmd="lab">lab</button><span aria-hidden="true">•</span>
@@ -53,29 +53,29 @@
 
 <section class="wrap section" aria-labelledby="h-services">
   <div class="sec-head">
-    <div><h2 id="h-services">{{ m.icon("hammer") }}Services</h2>
-    <p>Built in the lab, for you — hire me for a home server or a website.</p></div>
-    <a href="/services">All services →</a>
+    <div><h2 id="h-services">{{ m.icon("hammer") }}{{ t.sec_services }}</h2>
+    <p>{{ t.sec_services_sub }}</p></div>
+    <a href="{{ pfx }}/services">{{ t.all_services }}</a>
   </div>
   <div class="skills">
-    <a class="skill" href="/services#home-servers">
-      <h3>Mini home servers</h3>
-      <span class="price">$500–$1,500 CAD · Montréal, in person</span>
-      <p>Proxmox on a mini PC or mini rack — file storage, media, backups, game servers. Installed, secured, handed over with a walkthrough.</p>
+    <a class="skill" href="{{ pfx }}/services#home-servers">
+      <h3>{{ t.home_svc1_name }}</h3>
+      <span class="price">{{ t.home_svc1_price }}</span>
+      <p>{{ t.home_svc1 }}</p>
     </a>
-    <a class="skill" href="/services#websites">
-      <h3>Website builds</h3>
-      <span class="price">$1,000–$5,000 CAD · Remote</span>
-      <p>Landing pages to full business sites, built remotely for clients in Montréal, Haiti and the diaspora — in English, French or Haitian Creole.</p>
+    <a class="skill" href="{{ pfx }}/services#websites">
+      <h3>{{ t.home_svc2_name }}</h3>
+      <span class="price">{{ t.home_svc2_price }}</span>
+      <p>{{ t.home_svc2 }}</p>
     </a>
   </div>
 </section>
 
 <section class="wrap section" id="telemetry" aria-labelledby="h-telemetry">
   <div class="sec-head">
-    <div><h2 id="h-telemetry">{{ m.icon("pulse") }}Live lab telemetry</h2>
-    <p>Real numbers from the homelab node serving this page, judged by the same HA agents that run in Aegis CloudOps.</p></div>
-    <a href="/lab">Lab status →</a>
+    <div><h2 id="h-telemetry">{{ m.icon("pulse") }}{{ t.sec_telemetry }}</h2>
+    <p>{{ t.sec_telemetry_sub }}</p></div>
+    <a href="{{ pfx }}/lab">{{ t.lab_status }}</a>
   </div>
   {{ lab_m.panel(lab, full=true) }}
 </section>
@@ -83,9 +83,9 @@
 {% if featured %}
 <section class="wrap section" aria-labelledby="h-featured">
   <div class="sec-head">
-    <div><h2 id="h-featured">{{ m.icon("star") }}Latest</h2>
-    <p>The newest write-up off the bench.</p></div>
-    <a href="/posts">View all →</a>
+    <div><h2 id="h-featured">{{ m.icon("star") }}{{ t.sec_latest }}</h2>
+    <p>{{ t.sec_latest_sub }}</p></div>
+    <a href="{{ pfx }}/posts">{{ t.view_all }}</a>
   </div>
   <a class="feature hud" href="{{ featured.url }}">
     {{ m.thumb(featured) }}
@@ -102,9 +102,9 @@
 {% if building %}
 <section class="wrap section" aria-labelledby="h-building">
   <div class="sec-head">
-    <div><h2 id="h-building">{{ m.icon("hammer") }}Now building</h2>
-    <p>Projects in progress, with build logs updated as they move.</p></div>
-    <a href="/lab">Lab status →</a>
+    <div><h2 id="h-building">{{ m.icon("hammer") }}{{ t.sec_building }}</h2>
+    <p>{{ t.sec_building_sub }}</p></div>
+    <a href="{{ pfx }}/lab">{{ t.lab_status }}</a>
   </div>
   <div class="grid">{% for e in building %}{{ m.card(e) }}{% endfor %}</div>
 </section>
@@ -113,9 +113,9 @@
 {% if latest %}
 <section class="wrap section" aria-labelledby="h-recent">
   <div class="sec-head">
-    <div><h2 id="h-recent">{{ m.icon("file") }}Recent posts</h2>
-    <p>Builds, repairs, pentests and assessments, newest first.</p></div>
-    <a href="/posts">Archive →</a>
+    <div><h2 id="h-recent">{{ m.icon("file") }}{{ t.sec_recent }}</h2>
+    <p>{{ t.sec_recent_sub }}</p></div>
+    <a href="{{ pfx }}/posts">{{ t.archive }}</a>
   </div>
   <div class="grid">
     {% for e in latest %}{{ m.card(e) }}{% endfor %}
@@ -125,39 +125,39 @@
 
 <section class="wrap section" aria-labelledby="h-videos">
   <div class="sec-head">
-    <div><h2 id="h-videos">{{ m.icon("play") }}Videos</h2>
-    <p>Build logs and walkthroughs on camera, self-hosted.</p></div>
-    <a href="/videos">All videos →</a>
+    <div><h2 id="h-videos">{{ m.icon("play") }}{{ t.sec_videos }}</h2>
+    <p>{{ t.sec_videos_sub }}</p></div>
+    <a href="{{ pfx }}/videos">{{ t.all_videos }}</a>
   </div>
   {% if videos %}
   <div class="grid">{% for e in videos %}{{ m.card(e) }}{% endfor %}</div>
   {% else %}
-  <div class="empty"><b>The vlog is coming.</b> Build logs and walkthroughs on camera will be posted here as they're recorded.</div>
+  <div class="empty"><b>{{ t.videos_empty_a }}</b> {{ t.videos_empty_b }}</div>
   {% endif %}
 </section>
 
 <section class="wrap section" aria-labelledby="h-activity">
   <div class="sec-head">
-    <div><h2 id="h-activity">{{ m.icon("list") }}Activity</h2>
-    <p>Publishes, build-log updates, deploys and agent verdicts.</p></div>
-    <a href="/lab#activity">Full log →</a>
+    <div><h2 id="h-activity">{{ m.icon("list") }}{{ t.sec_activity }}</h2>
+    <p>{{ t.sec_activity_sub }}</p></div>
+    <a href="{{ pfx }}/lab#activity">{{ t.full_log }}</a>
   </div>
   {{ lab_m.feed(activity) }}
 </section>
 
 <section class="wrap section" aria-labelledby="h-topics">
   <div class="sec-head">
-    <div><h2 id="h-topics">{{ m.icon("grid") }}Browse by topic</h2>
-    <p>Build it, fix it, break it, judge it, run it.</p></div>
-    <a href="/topics">All topics →</a>
+    <div><h2 id="h-topics">{{ m.icon("grid") }}{{ t.sec_topics }}</h2>
+    <p>{{ t.sec_topics_sub }}</p></div>
+    <a href="{{ pfx }}/topics">{{ t.all_topics }}</a>
   </div>
   <div class="topic-grid">
-    {% for t in topics %}
-    <a class="topic" href="/{{ t.slug }}" data-cat="{{ t.slug }}">
-      <span class="ic">{{ m.glyph(t.slug) }}</span>
-      <h3>{{ t.name }}</h3>
-      <p>{{ t.blurb }}</p>
-      <span class="n">{{ t.count }} post{{ "" if t.count == 1 else "s" }}</span>
+    {% for tp in topics %}
+    <a class="topic" href="{{ pfx }}/{{ tp.slug }}" data-cat="{{ tp.slug }}">
+      <span class="ic">{{ m.glyph(tp.slug) }}</span>
+      <h3>{{ tp.name }}</h3>
+      <p>{{ tp.blurb }}</p>
+      <span class="n">{{ tp.count }} {{ t.post_n if tp.count == 1 else t.posts_n }}</span>
     </a>
     {% endfor %}
   </div>
@@ -166,10 +166,10 @@
 <section class="wrap section">
   <div class="contact-band">
     <div>
-      <h2>Who writes this?</h2>
-      <p>A security- and infrastructure-focused engineer documenting a homelab in public.</p>
+      <h2>{{ t.who_h }}</h2>
+      <p>{{ t.who_p }}</p>
     </div>
-    <a class="btn" href="/about">About &amp; projects →</a>
+    <a class="btn" href="{{ pfx }}/about">{{ t.who_btn }}</a>
   </div>
 </section>
 {% endblock %}
@@ -178,9 +178,9 @@
 {% set cposts = [] %}
 {% for e in ([featured] + latest) if e %}{% set _ = cposts.append({"t": e.title, "u": e.url, "c": e.category_name, "d": e.date}) %}{% endfor %}
 {% set ctopics = [] %}
-{% for t in topics %}{% set _ = ctopics.append({"n": t.name, "u": "/" ~ t.slug, "k": t.count}) %}{% endfor %}
+{% for tp in topics %}{% set _ = ctopics.append({"n": tp.name, "u": pfx ~ "/" ~ tp.slug, "k": tp.count}) %}{% endfor %}
 {% set cservices = [] %}
 {% for s in services %}{% set _ = cservices.append({"id": s.id, "name": s.name, "range": s.range, "tag": s.tag, "tiers": s.tiers}) %}{% endfor %}
-<script type="application/json" id="console-data">{{ {"posts": cposts, "topics": ctopics, "total": total, "services": cservices} | tojson }}</script>
-<script src="/static/console.js?v=7" defer></script>
+<script type="application/json" id="console-data">{{ {"posts": cposts, "topics": ctopics, "total": total, "services": cservices, "lang": lang, "prefix": pfx} | tojson }}</script>
+<script src="/static/console.js?v=8" defer></script>
 {% endblock %}
