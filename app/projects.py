@@ -46,14 +46,14 @@ PROJECTS = [
      "tags": ["EN · FR", "Flights", "Destination guides"],
      "link": "https://farelune.com", "link_text": "farelune.com",
      "post": "farelune", "status": "in-progress"},
-    {"slug": "zaka-3d", "name": "Zaka 3D", "kind": "Art studio · Gallery & 3D",
+    {"slug": "zaka-3d", "name": "Zaka 3D", "kind": "AI Creative Workspace · 3D studio",
      "logo": "zaka.svg",
-     "image": "/media/zaka-3d/logo.png", "image_alt": "ZAKA wordmark", "image_fit": "contain",
-     "blurb": "Zaka Atelier — my brother Miglie's art and print studio, rebuilt as a clean "
-              "gallery site with a prints shop, cart and a dedicated 3D animation panel. "
-              "Artwork slots are labelled placeholders until his real pieces go in; the "
-              "domain isn't serving the new build yet.",
-     "tags": ["Gallery", "Prints", "3D"],
+     "image": "/media/zaka-3d/logo.png", "image_alt": "IKO 3D logo", "image_fit": "contain",
+     "blurb": "The AI Creative Workspace (app: IKO 3D) — a 3D character studio in the "
+              "browser: studio lighting, joint-by-joint posing or pose-from-photo "
+              "(MediaPipe, on-device), GLB/VRM character import, faces and expressions, "
+              "keyframe animation, and still/video/GLB/STL export. No accounts, no backend.",
+     "tags": ["3D", "Three.js", "WebGL", "Animation"],
      "post": "zaka-3d", "status": "in-progress"},
     {"slug": "project-zero", "name": "Project Zero", "kind": "Game · In development",
      "logo": "project-zero.svg",
