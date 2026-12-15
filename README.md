@@ -14,7 +14,8 @@ spencerlab-hub/
   app/security.py      the secret-scan backstop for publishing
   app/projects.py      the cards on /projects
   app/minecraft.py     live status for the Minecraft card (Server List Ping over the LAN)
-  templates/           base · home · list · post · topics · search · about · 404 · feed.xml
+  templates/           base · home · list · post · topics · search · projects · services ·
+                       lab · stats · about · 404 · feed.xml (+ partials/)
   static/site.css      the design system (liquid glass × cyberpunk: black, neon green, Chakra Petch)
   content/entries/
     <slug>/meta.json   {title, category, date, summary, tags, cover?, video?, poster?, ...}
@@ -23,9 +24,18 @@ spencerlab-hub/
   tests/               pytest suite (pip install -r requirements-dev.txt; pytest)
 ```
 
-Pages: `/` (live lab panel, featured, now building, recent, videos, activity, topics), `/posts`, `/videos`, `/topics`, `/projects`, `/lab`,
+Pages: `/` (live lab panel, featured, now building, recent, videos, activity, topics), `/posts`, `/videos`, `/topics`, `/projects`, `/services`, `/lab`,
 `/<category>`, `/<category>/<slug>`, `/tags/<tag>`, `/search?q=`, `/about`, plus
 `/feed.xml` (RSS), `/sitemap.xml`, `/robots.txt`, `/healthz`, `/api/lab`, `/api/minecraft`, `/api/visitors` (token), `/stats` (private dashboard). Listings paginate at 9.
+
+`/services` is the paid-work page (mini home servers in Montréal, website builds
+remote; offers and prices live in `SERVICES` in `app/main.py`). `/projects` is
+flagship-first (Dec 2026): ShipItAyiti, Road to CISSP, Kay Ayiti, Farelune,
+Project Zero, then Anima, Ventoryn, S. R. Spady, ProofFlow, Aegis CloudOps,
+Fishing Rod Terminal, Domainfolio, the third Proxmox host and Minecraft. Cards
+without a public site link only to their write-up here; every card's `post` slug
+must have an entry under `content/entries/` (a test enforces it). The About
+page's project grid mirrors `/projects`.
 
 Categories (fixed, in `app/content.py`): `built`, `repaired`, `pentested`, `assessed`,
 `administered`.
@@ -178,8 +188,7 @@ and never logged itself). It holds no data: it asks for the stats token, keeps i
 tab's session storage and reads `/api/visitors` with it. It shows views, unique visitors,
 countries and bot views for 24 h / 7 / 30 / 90 days; a **visitor map** — the same world
 silhouette, equirectangular projection and cyan count bubbles as the Aegis CloudOps Cloud Map
-and the DJINN cockpit's geo heatmap (`WORLD_LAND`, copied into
-`templates/partials/world_map.html`) — with a location list and each place's recent visits;
+(`templates/partials/world_map.html`) — with a location list and each place's recent visits;
 views per day; top pages, referrers, countries, browsers, OS and devices; and recent visits.
 Bubbles sit on the city when Cloudflare sends coordinates, otherwise on the country's centre
 (`app/countries.json`, Google's public country-centroid table).

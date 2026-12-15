@@ -1,0 +1,23 @@
+{
+  "slug": "s-r-spady",
+  "title": "S. R. Spady: a lifelong personal site, built as a digital museum",
+  "category": "built",
+  "date": "2026-11-26",
+  "summary": "A personal site designed as a digital museum — a lifelong home for work, projects and record, built in November 2026. Not public yet, so no link.",
+  "tags": [
+    "personal-site",
+    "archive",
+    "museum"
+  ],
+  "source": "hand",
+  "logos": [
+    "srspady.svg"
+  ],
+  "status": "in-progress",
+  "updates": [
+    {
+      "date": "2026-11-26",
+      "note": "S. R. Spady built — a lifelong personal site laid out as a digital museum. Not public yet."
+    }
+  ]
+}

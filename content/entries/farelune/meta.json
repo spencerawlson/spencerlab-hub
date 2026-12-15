@@ -1,0 +1,24 @@
+{
+  "slug": "farelune",
+  "title": "Farelune: flight comparison and destination guides, EN/FR",
+  "category": "built",
+  "date": "2026-12-09",
+  "summary": "farelune.com: flight comparison in English and French, destination guides, and affiliate flight search — compare routes and prices, then book with the provider.",
+  "tags": [
+    "travel",
+    "flights",
+    "affiliate",
+    "bilingual"
+  ],
+  "source": "hand",
+  "logos": [
+    "farelune.svg"
+  ],
+  "status": "in-progress",
+  "updates": [
+    {
+      "date": "2026-12-09",
+      "note": "Farelune live at farelune.com — EN/FR flight comparison with destination guides."
+    }
+  ]
+}

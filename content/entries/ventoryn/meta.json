@@ -1,0 +1,24 @@
+{
+  "slug": "ventoryn",
+  "title": "Ventoryn: AI agents that draft the fix, humans who approve it",
+  "category": "built",
+  "date": "2026-12-08",
+  "summary": "An AI-agent platform that drafts website fixes and content for human approval — agents propose, people decide. In development; a rebrand is pending, so no public URL yet.",
+  "tags": [
+    "ai-agents",
+    "automation",
+    "websites",
+    "human-in-the-loop"
+  ],
+  "source": "hand",
+  "logos": [
+    "ventoryn.svg"
+  ],
+  "status": "in-progress",
+  "updates": [
+    {
+      "date": "2026-12-08",
+      "note": "Ventoryn in development — AI agents drafting website fixes and content for human approval."
+    }
+  ]
+}

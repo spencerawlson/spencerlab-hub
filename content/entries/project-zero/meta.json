@@ -1,0 +1,25 @@
+{
+  "slug": "project-zero",
+  "title": "Project Zero: an open-world robot-city game in development",
+  "category": "built",
+  "date": "2026-12-15",
+  "summary": "An in-development, free-to-play open-world Roblox game set in a robot city: jobs, missions, driving, a rescue loop and a goals system. Built with Rojo and Luau, covered by automated tests, and in private playtest.",
+  "tags": [
+    "roblox",
+    "luau",
+    "rojo",
+    "game-dev",
+    "open-world"
+  ],
+  "source": "hand",
+  "logos": [
+    "project-zero.svg"
+  ],
+  "status": "in-progress",
+  "updates": [
+    {
+      "date": "2026-12-15",
+      "note": "Project Zero: hauler rescue loop complete; Chapter 5 prologue in. Private playtest continues."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "shipitayiti",
+  "title": "ShipItAyiti: Montréal → Haiti shipping, booked and tracked online",
+  "category": "built",
+  "date": "2026-12-13",
+  "summary": "shipitayiti.com: book, pay for and track boxes and barrels from Montréal to Haiti in English, French and Haitian Creole — portal booking, pickup, public tracking, warehouse pickup in Haiti, and a logistics back office for receiving, consolidation and scan-gated release. Deployed December 2026.",
+  "tags": [
+    "shipping",
+    "logistics",
+    "haiti",
+    "montreal",
+    "booking",
+    "tracking"
+  ],
+  "source": "hand",
+  "logos": [
+    "shipitayiti.svg"
+  ],
+  "status": "in-progress",
+  "updates": [
+    {
+      "date": "2026-12-13",
+      "note": "ShipItAyiti live: portal booking, public tracking and the logistics back office (receiving, consolidation, scan-gated release) deployed."
+    }
+  ]
+}

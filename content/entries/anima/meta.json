@@ -1,0 +1,24 @@
+{
+  "slug": "anima",
+  "title": "Anima: an open-world narrative game, built with a small team and AI agents",
+  "category": "built",
+  "date": "2026-12-10",
+  "summary": "An open-world narrative game in development. Its differentiator is the Witness system. Built by a small team working alongside AI agents. No public link yet.",
+  "tags": [
+    "game-dev",
+    "narrative",
+    "open-world",
+    "ai-agents"
+  ],
+  "source": "hand",
+  "logos": [
+    "anima.svg"
+  ],
+  "status": "in-progress",
+  "updates": [
+    {
+      "date": "2026-12-10",
+      "note": "Anima in development — open-world narrative game built around the Witness differentiator."
+    }
+  ]
+}

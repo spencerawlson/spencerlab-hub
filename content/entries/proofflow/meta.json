@@ -1,0 +1,24 @@
+{
+  "slug": "proofflow",
+  "title": "ProofFlow: proof of delivery and fleet tracking, in development",
+  "category": "built",
+  "date": "2026-12-05",
+  "summary": "ProofFlow is a proof-of-delivery and fleet-tracking product in development: confirm deliveries with evidence, and know where the fleet is. No public link yet.",
+  "tags": [
+    "logistics",
+    "fleet",
+    "proof-of-delivery",
+    "tracking"
+  ],
+  "source": "hand",
+  "logos": [
+    "proofflow.svg"
+  ],
+  "status": "in-progress",
+  "updates": [
+    {
+      "date": "2026-12-05",
+      "note": "ProofFlow in development — proof of delivery plus fleet tracking."
+    }
+  ]
+}

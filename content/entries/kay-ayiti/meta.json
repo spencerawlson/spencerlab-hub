@@ -1,0 +1,24 @@
+{
+  "slug": "kay-ayiti",
+  "title": "Kay Ayiti: free housing listings for Haiti, in Creole first",
+  "category": "built",
+  "date": "2026-12-11",
+  "summary": "kayayiti.app: a free housing platform for Haiti in Haitian Creole, French and English — French by default, free for everyone, supported by ads instead of listing fees.",
+  "tags": [
+    "housing",
+    "haiti",
+    "creole",
+    "marketplace"
+  ],
+  "source": "hand",
+  "logos": [
+    "kayayiti.svg"
+  ],
+  "status": "in-progress",
+  "updates": [
+    {
+      "date": "2026-12-11",
+      "note": "Kay Ayiti live at kayayiti.app — free housing listings for Haiti, French by default, Creole and English alongside."
+    }
+  ]
+}

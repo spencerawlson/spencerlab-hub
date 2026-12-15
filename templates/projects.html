@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% import "macros.html" as m %}
 {% block title %}Projects · SpencerLab{% endblock %}
-{% block description %}What's running in and around the homelab: Aegis CloudOps, Fishing Rod Terminal, Domainfolio, Road to CISSP, a third Proxmox host and a self-hosted Minecraft server, each with its write-up.{% endblock %}
+{% block description %}ShipItAyiti, Road to CISSP, Kay Ayiti, Farelune, Project Zero and the rest of what's built and running in and around the lab, each with its write-up.{% endblock %}
 
 {% macro mc_dot(v) -%}<span class="dot {{ 'up' if v else ('down' if v == false else 'unk') }}"></span>{%- endmacro %}
 {% macro mc_live(mc) -%}
@@ -22,7 +22,7 @@
 {% block content %}
 <header class="wrap pagehead">
   <p class="kicker">Projects</p>
-  <h1>What's running in and around the lab.</h1>
+  <h1>What's built, running, and in the works.</h1>
   <p>Things I've built and keep running. Each one has a write-up here: what it is, how it's put together, and what's still open.</p>
 </header>
 

@@ -4,10 +4,75 @@ write-up on this site and, where it has one, its own public home.
 
 `post` is an entry slug; the card links to it when that entry exists. `live` names a
 live-status widget the page renders on the card (only "minecraft" today).
+Order is flagship-first: the live products, then what's in development, then the lab.
 """
 from __future__ import annotations
 
 PROJECTS = [
+    {"slug": "shipitayiti", "name": "ShipItAyiti", "kind": "Logistics · Platform",
+     "logo": "shipitayiti.svg",
+     "blurb": "Montréal → Haiti shipping for boxes and barrels, in English, French and Haitian "
+              "Creole: portal booking, pickup and public tracking for customers, and a "
+              "logistics back office — receiving, consolidation, scan-gated release — behind "
+              "the counter. Deployed December 2026.",
+     "tags": ["EN · FR · HT", "Booking", "Tracking", "Warehouse ops"],
+     "link": "https://shipitayiti.com", "link_text": "shipitayiti.com",
+     "post": "shipitayiti", "status": "in-progress"},
+    {"slug": "road-to-cissp", "name": "Road to CISSP", "kind": "Learning platform",
+     "logo": "react.svg",
+     "blurb": "A study platform from IT fundamentals up to CISSP: guided tracks, career paths, "
+              "an AI tutor and interactive labs inside the lessons, with progress synced to "
+              "your account. Redesigned December 2026 in a clean academy style.",
+     "tags": ["React", "Vite", "FastAPI", "PostgreSQL", "OAuth"],
+     "link": "https://road2cissp.com", "link_text": "road2cissp.com",
+     "post": "road-to-cissp", "status": "in-progress"},
+    {"slug": "kay-ayiti", "name": "Kay Ayiti", "kind": "Housing · Marketplace",
+     "logo": "kayayiti.svg",
+     "blurb": "Free housing listings for Haiti in Haitian Creole, French and English — French "
+              "by default, free for everyone, supported by ads instead of listing fees.",
+     "tags": ["HT · FR · EN", "Housing", "Free", "Ad-supported"],
+     "link": "https://kayayiti.app", "link_text": "kayayiti.app",
+     "post": "kay-ayiti", "status": "in-progress"},
+    {"slug": "farelune", "name": "Farelune", "kind": "Travel · Affiliate",
+     "logo": "farelune.svg",
+     "blurb": "Flight comparison in English and French with destination guides: compare "
+              "routes and prices through affiliate search, then book with the provider.",
+     "tags": ["EN · FR", "Flights", "Destination guides"],
+     "link": "https://farelune.com", "link_text": "farelune.com",
+     "post": "farelune", "status": "in-progress"},
+    {"slug": "project-zero", "name": "Project Zero", "kind": "Game · In development",
+     "logo": "project-zero.svg",
+     "blurb": "A free-to-play open-world Roblox game set in a robot city: jobs, missions, "
+              "driving, a rescue loop and a goals system. Built with Rojo and Luau under "
+              "automated tests; in private playtest, no public link yet.",
+     "tags": ["Roblox", "Luau", "Rojo", "Open world"],
+     "post": "project-zero", "status": "in-progress"},
+    {"slug": "anima", "name": "Anima", "kind": "Game · In development",
+     "logo": "anima.svg",
+     "blurb": "An open-world narrative game whose differentiator is the Witness: the world "
+              "notices what you do and the story answers. Built by a small team working "
+              "alongside AI agents.",
+     "tags": ["Narrative", "Open world", "AI agents"],
+     "post": "anima", "status": "in-progress"},
+    {"slug": "ventoryn", "name": "Ventoryn", "kind": "AI agents · In development",
+     "logo": "ventoryn.svg",
+     "blurb": "An AI-agent platform that drafts website fixes and content for human approval: "
+              "agents propose, people decide, nothing ships unapproved. Rebrand pending.",
+     "tags": ["AI agents", "Human-in-the-loop", "Websites"],
+     "post": "ventoryn", "status": "in-progress"},
+    {"slug": "s-r-spady", "name": "S. R. Spady", "kind": "Personal site",
+     "logo": "srspady.svg",
+     "blurb": "A lifelong personal site built as a digital museum — rooms and exhibits for a "
+              "life's work, designed to accumulate for decades. Built November 2026; not "
+              "public yet.",
+     "tags": ["Personal site", "Archive", "Digital museum"],
+     "post": "s-r-spady", "status": "in-progress"},
+    {"slug": "proofflow", "name": "ProofFlow", "kind": "Logistics · In development",
+     "logo": "proofflow.svg",
+     "blurb": "Proof of delivery and fleet tracking: evidence captured at handover, attached "
+              "to the shipment, with a live picture of the fleet. In development.",
+     "tags": ["Proof of delivery", "Fleet tracking", "Logistics"],
+     "post": "proofflow", "status": "in-progress"},
     {"slug": "aegis-cloudops", "name": "Aegis CloudOps", "kind": "Cloud · SaaS",
      "logo": "aegis.png",
      "blurb": "AI-assisted cloud operations: live health, cost anomalies and security findings, "
@@ -26,17 +91,11 @@ PROJECTS = [
     {"slug": "domainfolio", "name": "Domainfolio", "kind": "Side project",
      "logo": "typescript.svg",
      "blurb": "One self-hosted app that serves a for-sale page for every domain I own, routed on "
-              "the Host header, with an offers inbox and per-domain visit stats.",
+              "the Host header, with an offers inbox and per-domain visit stats — and a "
+              "marketplace in development.",
      "tags": ["Next.js", "TypeScript", "SQLite", "Docker", "Cloudflare Tunnel"],
      "link": "https://domainfolio.site", "link_text": "domainfolio.site",
      "post": "domainfolio", "status": "in-progress"},
-    {"slug": "road-to-cissp", "name": "Road to CISSP", "kind": "Learning platform",
-     "logo": "react.svg",
-     "blurb": "A study platform from IT fundamentals up to CISSP: guided tracks, career paths, "
-              "an AI tutor and hands-on labs, with progress synced to your account.",
-     "tags": ["React", "Vite", "FastAPI", "PostgreSQL", "OAuth"],
-     "link": "https://road2cissp.com", "link_text": "road2cissp.com",
-     "post": "road-to-cissp", "status": "in-progress"},
     {"slug": "proxmox-third-node", "name": "A third Proxmox host", "kind": "Homelab",
      "logo": "proxmox.svg",
      "blurb": "A third machine running Proxmox VE as a standalone host, separate from the "
