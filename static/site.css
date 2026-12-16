@@ -1366,3 +1366,30 @@ a.project:hover{box-shadow:none; transform:none; border-color:#BFDBFE}
   .lang-switch{padding:0 10px; font-size:13px}
   .hero h1{font-size:31px}
 }
+
+/* ---------------- combined menu: Explore / Work groups (2026-12-16) ----------------
+   7 flat items -> Explore (Posts, Videos, Topics) + Work (Projects, Lab) + About;
+   Services folds into the Start a project CTA (same page). Footer keeps every link. */
+.mainnav{align-items:center}
+.nav-group{position:relative}
+.nav-group summary{list-style:none; display:inline-flex; align-items:center; gap:5px;
+  white-space:nowrap; font-size:15px; font-weight:500; color:#334155;
+  padding:8px 14px; border-radius:999px; cursor:pointer; transition:color .15s, background .15s}
+.nav-group summary::-webkit-details-marker{display:none}
+.nav-group summary svg{width:14px; height:14px; transition:transform .15s}
+.nav-group summary:hover{color:var(--accent-ink); background:var(--surface-2)}
+.nav-group summary.active{color:var(--accent-ink); background:var(--accent-soft)}
+.nav-group[open] summary{background:var(--accent-soft); color:var(--accent-ink)}
+.nav-group[open] summary svg{transform:rotate(180deg)}
+.nav-group summary:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+.nav-panel{position:absolute; left:0; top:calc(100% + 8px); min-width:190px;
+  display:flex; flex-direction:column; padding:6px; background:#fff;
+  border:1px solid var(--line); border-radius:14px;
+  box-shadow:0 18px 44px rgba(15,23,42,.16); z-index:60}
+.nav-panel a{display:flex; align-items:center; min-height:42px; padding:0 14px;
+  font-size:15px; border-radius:9px}
+@media(max-width:900px){
+  .mobile-nav-head{padding:12px 14px 2px; font-size:12px; font-weight:700;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3)}
+  .mobile-nav-head:first-child{padding-top:6px}
+}
