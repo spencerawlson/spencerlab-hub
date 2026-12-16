@@ -35,7 +35,7 @@
       <div class="console-history" data-console-history aria-live="polite"></div>
       <div class="console-line">
         <label class="prompt" for="console-in">spencer@lab:~$</label>
-        <input id="console-in" data-console-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{{ t.console_ph }}" enterkeyhint="send">
+        <input id="console-in" data-console-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal" enterkeyhint="send">
       </div>
       <noscript><p class="dim">{{ t.console_noscript }}</p></noscript>
     </div>
@@ -182,5 +182,5 @@
 {% set cservices = [] %}
 {% for s in services %}{% set _ = cservices.append({"id": s.id, "name": s.name, "range": s.range, "tag": s.tag, "tiers": s.tiers}) %}{% endfor %}
 <script type="application/json" id="console-data">{{ {"posts": cposts, "topics": ctopics, "total": total, "services": cservices, "lang": lang, "prefix": pfx} | tojson }}</script>
-<script src="/static/console.js?v=9" defer></script>
+<script src="/static/console.js?v=10" defer></script>
 {% endblock %}

@@ -57,4 +57,8 @@ def test_console_cursor_sits_after_text():
     js = open("static/console.js").read()
     # Input must not flex-grow (that pushed the idle block cursor to the far edge)
     assert ".console-line input{flex:0 1 auto" in css
-    assert "sizeInput" in js and "input.style.width" in js
+    assert "sizeInput" in js and "input.style.width = input.value.length + 'ch'" in js
+    # No placeholder text: empty line is just prompt + cursor behind the $
+    home = open("templates/home.html").read()
+    assert "placeholder=" not in home.split("data-console-input")[1].split(">")[0]
+    assert "input.placeholder" not in js

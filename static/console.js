@@ -443,11 +443,10 @@
     else print([{ t: T.cmdNotFound(name), cls: 'bad' }, [T.typeHelp[0], hl('help'), T.typeHelp[1]]]);
   }
 
-  /* Size the input to its text (monospace ch) so the idle block cursor
-     sits right after the placeholder/typed command, not at the far edge. */
+  /* Size the input to its text (monospace ch, 0 when empty) so the idle
+     block cursor sits right behind the $ and follows the typed command. */
   function sizeInput() {
-    var n = Math.max(input.value.length || (input.placeholder || '').length, 1);
-    input.style.width = n + 'ch';
+    input.style.width = input.value.length + 'ch';
   }
   sizeInput();
   input.addEventListener('input', function () {
