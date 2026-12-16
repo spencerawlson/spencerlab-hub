@@ -50,3 +50,11 @@ def test_active_group_marked(client):
     assert 'href="/posts" aria-current="page"' in head
     head = _header(client.get("/projects").text)
     assert '<summary class="active">Work' in head
+
+
+def test_console_cursor_sits_after_text():
+    css = open("static/site.css").read()
+    js = open("static/console.js").read()
+    # Input must not flex-grow (that pushed the idle block cursor to the far edge)
+    assert ".console-line input{flex:0 1 auto" in css
+    assert "sizeInput" in js and "input.style.width" in js

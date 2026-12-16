@@ -205,7 +205,7 @@ code,kbd,pre,.mono{font-family:var(--mono)}
 .console .dim{color:var(--ink-3)} .console .good{color:var(--ok)} .console .bad{color:var(--fail)} .console .warnc{color:var(--warn)}
 .console .prompt{color:var(--ok); font-weight:700; white-space:nowrap}
 .console-line{display:flex; align-items:center; gap:8px; padding-top:4px}
-.console-line input{flex:1; min-width:0; background:transparent; border:0; outline:0; padding:0; font:inherit; color:var(--accent); caret-color:var(--accent)}
+.console-line input{flex:0 1 auto; width:16ch; max-width:calc(100% - 16ch); min-width:1ch; field-sizing:content; background:transparent; border:0; outline:0; padding:0; font:inherit; color:var(--accent); caret-color:var(--accent)}
 .console-line input::placeholder{color:var(--ink-3)}
 .console-foot{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 12px; background:var(--bg); border-top:1px solid var(--line); font-family:var(--mono); font-size:12px; color:var(--ink-2)}
 .console-foot .dim{color:var(--ink-3)}
@@ -1173,7 +1173,7 @@ body::before,body::after{display:none; content:none; animation:none}
 .console-line input::placeholder{color:#5DA873}
 /* blinking block cursor while the line is idle; once focused, the real
    (block-shaped where supported) caret takes over */
-.console-line:not(:focus-within)::after{content:"█"; color:var(--term-green);
+.console-line:not(:focus-within)::after{content:"█"; margin-left:-6px; color:var(--term-green);
   text-shadow:0 0 8px rgba(51,255,102,.6); animation:term-blink 1.06s step-end infinite}
 @keyframes term-blink{0%,55%{opacity:1} 56%,100%{opacity:0}}
 .console-foot{background:#0A0F0C; border-top:1px solid #1C3324; color:var(--term-dim); box-shadow:none;

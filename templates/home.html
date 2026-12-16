@@ -182,5 +182,5 @@
 {% set cservices = [] %}
 {% for s in services %}{% set _ = cservices.append({"id": s.id, "name": s.name, "range": s.range, "tag": s.tag, "tiers": s.tiers}) %}{% endfor %}
 <script type="application/json" id="console-data">{{ {"posts": cposts, "topics": ctopics, "total": total, "services": cservices, "lang": lang, "prefix": pfx} | tojson }}</script>
-<script src="/static/console.js?v=8" defer></script>
+<script src="/static/console.js?v=9" defer></script>
 {% endblock %}

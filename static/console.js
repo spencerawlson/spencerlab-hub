@@ -443,13 +443,21 @@
     else print([{ t: T.cmdNotFound(name), cls: 'bad' }, [T.typeHelp[0], hl('help'), T.typeHelp[1]]]);
   }
 
+  /* Size the input to its text (monospace ch) so the idle block cursor
+     sits right after the placeholder/typed command, not at the far edge. */
+  function sizeInput() {
+    var n = Math.max(input.value.length || (input.placeholder || '').length, 1);
+    input.style.width = n + 'ch';
+  }
+  sizeInput();
   input.addEventListener('input', function () {
     input.type = /^\s*unlock\s/i.test(input.value) ? 'password' : 'text';   // hide the token as it's typed
+    sizeInput();
   });
   input.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') { run(input.value); input.value = ''; input.type = 'text'; }
-    else if (e.key === 'ArrowUp' && at > 0) { e.preventDefault(); input.value = past[--at]; }
-    else if (e.key === 'ArrowDown') { e.preventDefault(); at = Math.min(at + 1, past.length); input.value = past[at] || ''; }
+    if (e.key === 'Enter') { run(input.value); input.value = ''; input.type = 'text'; sizeInput(); }
+    else if (e.key === 'ArrowUp' && at > 0) { e.preventDefault(); input.value = past[--at]; sizeInput(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); at = Math.min(at + 1, past.length); input.value = past[at] || ''; sizeInput(); }
   });
   body.addEventListener('click', function (e) {
     if (e.target.tagName !== 'A' && !window.getSelection().toString()) input.focus({ preventScroll: true });
