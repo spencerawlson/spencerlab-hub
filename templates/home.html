@@ -6,7 +6,7 @@
 <section class="wrap bench-hero" id="console">
   <div class="bench-lead">
     <p class="bench-kicker">{{ t.home_kicker }}</p>
-    <h1>{{ t.bench_h1 }}</h1>
+    <h1>{{ t.bench_h1 }}<span class="mint">{{ t.bench_h1b }}</span></h1>
     <p class="bench-lede">{{ t.bench_lede }}</p>
     <div class="bench-cta-row">
       <a class="bench-cta" href="#bench-services">{{ t.bench_cta_prices }}</a>
@@ -31,7 +31,7 @@
   <div class="console" data-console>
     <div class="console-bar">
       <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="who">spencer@spencerlab:~ (ssh)</span>
+      <span class="who">spencerlab@lab: ~/build</span>
       <span class="tls">{{ m.icon("lock") }}Cloudflare Tunnel</span>
     </div>
     <div class="console-body" data-console-body>
@@ -56,6 +56,7 @@
     <p class="peg-note">{{ t.bench_note }}</p>
   </aside>
 </section>
+<div class="wrap tools-strip"><b>TOOLS OF THE LAB</b><span>Proxmox</span><span>Python</span><span>FastAPI</span><span>Cloudflare</span><span>Docker</span></div>
 
 <section class="wrap bench-section" id="bench-services" aria-labelledby="h-services">
   <h2 class="bench-big" id="h-services">{{ t.bench_svc_h }}</h2>
