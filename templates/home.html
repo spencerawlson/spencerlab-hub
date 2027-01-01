@@ -3,27 +3,31 @@
 {% import "lab_macros.html" as lab_m with context %}
 {% block content %}
 
-<section class="wrap hero" id="console">
-  <div class="hero-lead">
-    <p class="kicker">{{ m.icon("shield") }}{{ t.home_kicker }}</p>
-    <h1>{{ t.home_h1a }} <em>{{ t.home_h1b }}</em></h1>
-    <p class="sub">{{ t.home_sub }}</p>
-    <div class="stat-grid">
+<section class="wrap bench-hero" id="console">
+  <div class="bench-lead">
+    <p class="bench-kicker">{{ t.home_kicker }}</p>
+    <h1>{{ t.bench_h1 }}</h1>
+    <p class="bench-lede">{{ t.bench_lede }}</p>
+    <div class="bench-cta-row">
+      <a class="bench-cta" href="#bench-services">{{ t.bench_cta_prices }}</a>
+      <a class="bench-cta ghost" href="#bench-process">{{ t.bench_cta_how }}</a>
+    </div>
+    <p class="bench-fine">{{ t.bench_fine }}</p>
+    <div class="stat-grid bench-stats">
       <div class="stat"><b class="c-cyan">{{ total }}</b><span>{{ t.stat_writeups }}</span></div>
       <div class="stat"><b>{{ topics | selectattr("count") | list | length }}/5</b><span>{{ t.stat_topics }}</span></div>
       <div class="stat"><b>{{ lab.uptime.host_s | duration if lab.uptime.host_s else "—" }}</b><span>{{ t.stat_uptime }}</span></div>
       <div class="stat"><b class="c-ok">0</b><span>{{ t.stat_ports }}</span></div>
     </div>
-    <div class="tech">
-      <span>Proxmox / GNS3</span><span>Kali Linux</span><span>Active Directory</span><span>Cloudflare Tunnel</span><span>Nginx</span><span>Python</span>
-    </div>
-    <div class="actions">
-      <a class="btn primary" href="{{ pfx }}/services">{{ t.cta_services }}</a>
-      <a class="btn" href="{{ pfx }}/projects">{{ t.cta_work }}</a>
-      <a class="btn" href="{{ pfx }}/videos"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>{{ t.cta_videos }}</a>
-    </div>
   </div>
-
+  <aside class="pegboard" aria-label="{{ t.bench_peg_h }}">
+    <h2>{{ t.bench_peg_h }}</h2>
+    <div class="shelf">
+      <div class="peg-item"><div><b>{{ t.bench_i1 }}</b><small>{{ t.bench_i1s }}</small></div><span class="lamp" aria-hidden="true"></span></div>
+      <div class="peg-item"><div><b>{{ t.bench_i2 }}</b><small>{{ t.bench_i2s }}</small></div><span class="lamp" aria-hidden="true"></span></div>
+      <div class="peg-item"><div><b>{{ t.bench_i3 }}</b><small>{{ t.bench_i3s }}</small></div><span class="lamp" aria-hidden="true"></span></div>
+      <div class="peg-item"><div><b>{{ t.bench_i4 }}</b><small>{{ t.bench_i4s }}</small></div><span class="lamp" aria-hidden="true"></span></div>
+    </div>
   <div class="console" data-console>
     <div class="console-bar">
       <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -49,25 +53,55 @@
       <button type="button" data-cmd="services">services</button>
     </div>
   </div>
+    <p class="peg-note">{{ t.bench_note }}</p>
+  </aside>
 </section>
 
-<section class="wrap section" aria-labelledby="h-services">
-  <div class="sec-head">
-    <div><h2 id="h-services">{{ m.icon("hammer") }}{{ t.sec_services }}</h2>
-    <p>{{ t.sec_services_sub }}</p></div>
-    <a href="{{ pfx }}/services">{{ t.all_services }}</a>
+<section class="wrap bench-section" id="bench-services" aria-labelledby="h-services">
+  <h2 class="bench-big" id="h-services">{{ t.bench_svc_h }}</h2>
+  <p class="bench-intro">{{ t.bench_svc_sub }}</p>
+  <div class="bench-ledger">
+    <article class="bench-row">
+      <div><h3><a href="{{ pfx }}/services#home-servers">{{ t.home_svc1_name }}</a></h3><p>{{ t.home_svc1 }}</p></div>
+      <div class="bench-price">{{ t.bench_price1 }}<small>{{ t.bench_price1s }}</small></div>
+    </article>
+    <article class="bench-row">
+      <div><h3><a href="{{ pfx }}/services#websites">{{ t.home_svc2_name }}</a></h3><p>{{ t.home_svc2 }}</p></div>
+      <div class="bench-price">{{ t.bench_price2 }}<small>{{ t.bench_price2s }}</small></div>
+    </article>
   </div>
-  <div class="skills">
-    <a class="skill" href="{{ pfx }}/services#home-servers">
-      <h3>{{ t.home_svc1_name }}</h3>
-      <span class="price">{{ t.home_svc1_price }}</span>
-      <p>{{ t.home_svc1 }}</p>
-    </a>
-    <a class="skill" href="{{ pfx }}/services#websites">
-      <h3>{{ t.home_svc2_name }}</h3>
-      <span class="price">{{ t.home_svc2_price }}</span>
-      <p>{{ t.home_svc2 }}</p>
-    </a>
+  <p class="bench-all"><a href="{{ pfx }}/services">{{ t.all_services }}</a></p>
+</section>
+
+<section class="wrap bench-section" id="bench-process" aria-labelledby="h-process">
+  <h2 class="bench-big" id="h-process">{{ t.bench_proc_h }}</h2>
+  <p class="bench-intro">{{ t.bench_proc_sub }}</p>
+  <div class="bench-steps">
+    <div class="bench-step"><div class="n">1</div><h3>{{ t.bench_s1 }}</h3><p>{{ t.bench_s1p }}</p></div>
+    <div class="bench-step"><div class="n">2</div><h3>{{ t.bench_s2 }}</h3><p>{{ t.bench_s2p }}</p></div>
+    <div class="bench-step"><div class="n">3</div><h3>{{ t.bench_s3 }}</h3><p>{{ t.bench_s3p }}</p></div>
+    <div class="bench-step"><div class="n">4</div><h3>{{ t.bench_s4 }}</h3><p>{{ t.bench_s4p }}</p></div>
+  </div>
+</section>
+
+<section class="wrap bench-section" aria-labelledby="h-benchlog">
+  <h2 class="bench-big" id="h-benchlog">{{ t.bench_log_h }}</h2>
+  <p class="bench-intro">{{ t.bench_log_sub }}</p>
+  <div class="bench-log"><b>road2cissp.com</b>   learning platform, three languages, paying students
+<b>shipitayiti.com</b>  shipping Montréal to Haiti, payments and tracking
+<b>kayayiti.app</b>     housing listings for Haiti, free for everyone
+<b>axionory.com</b>     marketing tools, built and hosted in-house</div>
+</section>
+
+<section class="wrap bench-section" aria-labelledby="h-benchfaq">
+  <h2 class="bench-big" id="h-benchfaq">{{ t.bench_faq_h }}</h2>
+  <details class="bench-faq"><summary>{{ t.bench_q1 }}</summary><p>{{ t.bench_a1 }}</p></details>
+  <details class="bench-faq"><summary>{{ t.bench_q2 }}</summary><p>{{ t.bench_a2 }}</p></details>
+  <details class="bench-faq"><summary>{{ t.bench_q3 }}</summary><p>{{ t.bench_a3 }}</p></details>
+  <div class="bench-closing">
+    <h2>{{ t.bench_close_h }}</h2>
+    <p>{{ t.bench_close_p }}</p>
+    <a class="bench-cta label" href="mailto:spencerawlson.spad@gmail.com?subject=SpencerLab%20job">{{ t.bench_close_cta }}</a>
   </div>
 </section>
 
