@@ -1533,3 +1533,56 @@ body::before,body::after{display:none}
 .lang-switch{background:transparent!important;color:var(--ink-2)!important;border-color:var(--line-2)!important}
 .head-btn{background:var(--accent)!important;color:#04231a!important}
 .brand .mark{background:transparent!important;color:var(--accent)!important}
+
+/* CREAM + GREEN ACCENT ONLY (Spencer Jan 1 revision) — cream base, green accent, dark terminal */
+:root{--void:#f3ecdd;--bg:#faf6ee;--bg-2:#f3ecdd;--surface:#fffdf8;--surface-2:#f6f0e2;--surface-3:#efe6d3;--ink:#171a17;--ink-hi:#0e110e;--ink-2:#4b554e;--ink-3:#6f7a70;--line:#e3dccb;--line-2:#cfc4ab;--blue:#177245;--blue-hi:#0f5c36;--accent:#177245;--accent-ink:#0f5c36;--accent-soft:rgba(23,114,69,.10);--on-accent:#fff;--ok:#177245;--info:#177245;--term-bg:#0b1512;--term-ink:#d8ffe9;--term-dim:#8fb8a2;--term-line:rgba(216,255,233,.18);--maxw:1600px;--pad:52px;color-scheme:light}
+html{background:#faf6ee}
+body{background:#faf6ee!important;color:#171a17}
+body::before,body::after{display:none!important}
+.wrap{max-width:1600px;padding-inline:52px}
+.site-head{background:rgba(250,246,238,.96)!important;border-bottom:1px solid #e3dccb;box-shadow:none!important;color:#171a17}
+.brand .mark{background:transparent!important;color:#177245!important;box-shadow:none}
+.brand .name b{color:#0e110e}.brand .name small{color:#6f7a70}
+.mainnav a,.mainnav button,.mainnav summary{color:#333a34!important;background:transparent}
+.mainnav a:hover,.mainnav a[aria-current="page"]{color:#0f5c36!important;background:rgba(23,114,69,.10)}
+.head-btn,.btn.primary{background:#177245!important;color:#fff!important;border-color:#177245;box-shadow:none}
+.head-btn:hover,.btn.primary:hover{background:#0f5c36!important}
+.searchbox,.iconbtn,.btn{background:#fffdf8;border-color:#cfc4ab;color:#333a34}
+.lang-switch{background:#fffdf8!important;color:#333a34!important;border-color:#cfc4ab!important}
+.lang-switch a[aria-current="true"],.lang-switch a[aria-current="page"]{background:#177245;color:#fff}
+.status-pill{background:#fffdf8;border-color:#cfc4ab;color:#333a34}
+.bench-hero,.bench-section{background:transparent!important;color:#171a17;padding-inline:52px}
+.bench-kicker{color:#177245}
+.bench-hero h1{color:#0e110e}.bench-hero h1 .mint{color:#177245}
+.bench-lede,.bench-intro,.bench-row p,.bench-step p,.bench-faq p{color:#4b554e}
+.bench-fine{color:#6f7a70}
+.bench-cta{background:#177245;color:#fff;border-color:#177245}
+.bench-cta:hover{background:#0f5c36}
+.bench-cta.ghost{background:transparent;color:#0f5c36;border-color:#177245}
+.bench-cta.label{background:#177245;border-color:#177245;color:#fff}
+.bench-stats .stat{background:#fffdf8!important;border:1px solid #e3dccb;color:#171a17}
+.bench-stats .stat b,.stat b,.stat b.c-cyan,.stat b.c-ok{color:#177245!important}
+.pegboard{background:#fffdf8;border:1px solid #e3dccb;border-radius:16px;background-image:none;color:#171a17;box-shadow:0 24px 60px -36px rgba(23,26,23,.35)}
+.pegboard h2{color:#0e110e}
+.peg-item{background:#faf6ee;border:1px solid #e3dccb;color:#171a17;box-shadow:none}
+.peg-item small{color:#6f7a70}.lamp{background:#177245;box-shadow:0 0 0 3px rgba(23,114,69,.16)}
+.peg-note{color:#6f7a70}
+.console,.term{background:#0b1512;color:#d8ffe9;border:1px solid #24382e;border-radius:14px;box-shadow:0 24px 60px -28px rgba(11,21,18,.55)}
+.tools-strip{border-block:1px solid #e3dccb;color:#4b554e}.tools-strip b{color:#177245}
+.bench-big{color:#0e110e}
+.bench-ledger{border-top-color:#171a17}.bench-row,.bench-faq{border-bottom-color:#e3dccb}
+.bench-row h3,.bench-row h3 a{color:#0e110e}.bench-price{background:transparent;color:#177245}.bench-price small{color:#6f7a70}
+.bench-steps{background:#fffdf8;border-color:#e3dccb}.bench-step{border-color:#e3dccb}.bench-step .n{color:#177245}.bench-step h3{color:#0e110e}
+.bench-log{background:#0b1512;border:1px solid #24382e;color:#cfe8d8}.bench-log b{color:#7ee2ae}
+.bench-faq summary{color:#0e110e}.bench-all,.bench-all a{color:#0f5c36}
+.bench-closing{background:#fffdf8;border:1px solid #e3dccb;color:#171a17}.bench-closing h2{color:#0e110e}.bench-closing p{color:#4b554e}
+.card,.topic,.skill,.project,.feature,.result,.stat,.contact-band{background:#fffdf8!important;border-color:#e3dccb;color:#171a17;box-shadow:none!important}
+.sec-head h2{color:#0e110e}.sec-head p{color:#6f7a70}.sec-head a{color:#0f5c36}
+.chip,.kicker,.ev-k{background:rgba(23,114,69,.10);border-color:rgba(23,114,69,.30);color:#0f5c36}
+.tags a,.tech span,.pill,.project .tags span{background:#f6f0e2;color:#333a34;border-color:#e3dccb}
+.thumb.gen{background:linear-gradient(160deg,#f6f0e2,#fffdf8)}
+.thumb[data-cat],.topic[data-cat]{--c:#177245}
+.prose{color:#333a34}.prose h1,.prose h2,.prose h3{color:#0e110e}
+.site-foot{background:#f3ecdd!important;color:#4b554e;border-top:1px solid #e3dccb;box-shadow:none!important}
+.site-foot h4{color:#0e110e}.site-foot li a,.site-foot p{color:#4b554e}.site-foot .fine{color:#6f7a70;border-top-color:#e3dccb}
+@media(max-width:900px){.wrap,.bench-hero,.bench-section{padding-inline:20px}}
