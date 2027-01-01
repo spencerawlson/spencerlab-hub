@@ -1391,3 +1391,50 @@ a.project:hover{box-shadow:none; transform:none; border-color:#BFDBFE}
     letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3)}
   .mobile-nav-head:first-child{padding-top:6px}
 }
+
+/* SpencerLab bench design (approved Jan 1, 2027) — light paper panel on dark site */
+.bench-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;padding-block:56px 64px;align-items:start;background:#eef1ea;color:#17211b;border-radius:8px;margin-top:24px}
+.bench-lead{padding-left:8px}
+.bench-kicker{font-family:var(--mono);font-size:13px;color:#33566e;margin:0 0 14px}
+.bench-hero h1{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:clamp(38px,5.4vw,62px);line-height:1.04;font-weight:600;letter-spacing:-.015em;margin:0;color:#17211b}
+.bench-lede{margin-top:20px;font-size:19px;max-width:34em;color:#2c3a31}
+.bench-cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.bench-cta{background:#1e4d3b;color:#fff;text-decoration:none;font-weight:600;padding:15px 26px;border-radius:4px;border:2px solid #1e4d3b;display:inline-block}
+.bench-cta.ghost{background:transparent;color:#1e4d3b}
+.bench-cta.label{background:#f2c230;border-color:#f2c230;color:#17211b;margin-top:24px}
+.bench-fine{margin-top:16px;font-size:14.5px;color:#4a5a4f}
+.bench-stats{margin-top:28px}
+.pegboard{background:#1e4d3b;border-radius:6px;padding:26px;color:#eef4ee;background-image:radial-gradient(rgba(255,255,255,.16) 2px,transparent 2.5px);background-size:26px 26px;min-width:0}
+.pegboard h2{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:22px;font-weight:600;margin:0 0 18px;color:#eef4ee}
+.shelf{display:grid;gap:12px;margin-bottom:18px}
+.peg-item{background:#fbfcf9;color:#17211b;border-radius:4px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.peg-item b{display:block;font-size:16px}.peg-item small{color:#4a5a4f;font-size:13.5px}
+.lamp{flex:none;width:12px;height:12px;border-radius:50%;background:#37b26d;box-shadow:0 0 0 3px #d9f2e2}
+.peg-note{margin-top:16px;font-size:14px;color:#cfe0d2}
+.pegboard .console{margin:0}
+.bench-section{background:#eef1ea;color:#17211b;border-radius:8px;padding:44px 32px;margin-top:24px}
+.bench-big{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:clamp(30px,4vw,42px);font-weight:600;letter-spacing:-.01em;margin:0 0 10px;color:#17211b}
+.bench-intro{max-width:38em;color:#2c3a31;margin:0 0 30px}
+.bench-ledger{border-top:2px solid #17211b;container-type:inline-size}
+.bench-row{display:grid;grid-template-columns:1fr auto;gap:8px 32px;padding-block:26px;border-bottom:1px solid #c9d2c6;align-items:start}
+.bench-row h3{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:27px;font-weight:600;margin:0}
+.bench-row p{max-width:36em;color:#2c3a31;margin-top:6px}
+.bench-price{font-family:var(--mono);font-size:20px;background:#f2c230;color:#17211b;padding:8px 14px;border-radius:3px;white-space:nowrap;transform:rotate(-1.2deg)}
+.bench-price small{display:block;font-size:12px;text-align:center}
+.bench-all{margin-top:18px;font-weight:600;color:#1e4d3b}
+.bench-steps{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid #17211b;border-radius:6px;overflow:hidden;background:#fbfcf9}
+.bench-step{padding:22px;border-right:1px solid #c9d2c6}.bench-step:last-child{border-right:0}
+.bench-step .n{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:34px;color:#1e4d3b;font-weight:700}
+.bench-step h3{font-size:17px;margin-block:6px}.bench-step p{font-size:15px;color:#2c3a31}
+.bench-log{font-family:var(--mono);font-size:15px;background:#17211b;color:#d7e6d8;border-radius:6px;padding:24px;overflow-x:auto;white-space:pre;line-height:1.7}
+.bench-log b{color:#f2c230;font-weight:600}
+.bench-faq{border-bottom:1px solid #c9d2c6;padding-block:16px}
+.bench-faq summary{cursor:pointer;font-weight:600;font-size:17px}
+.bench-faq p{margin-top:8px;max-width:38em;color:#2c3a31}
+.bench-closing{background:#1e4d3b;color:#eef4ee;border-radius:6px;padding:40px;margin-top:36px}
+.bench-closing h2{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:clamp(28px,4vw,40px);font-weight:600;max-width:18em;margin:0}
+.bench-closing p{margin-top:12px;max-width:36em;color:#cfe0d2}
+@container (max-width:760px){.bench-row{grid-template-columns:1fr}.bench-price{justify-self:start}}
+@media (max-width:860px){.bench-hero{grid-template-columns:1fr;padding-block:40px 48px}.bench-steps{grid-template-columns:1fr 1fr}.bench-step{border-bottom:1px solid #c9d2c6}}
+@media (max-width:520px){.bench-steps{grid-template-columns:1fr}.bench-step{border-right:0}.bench-hero h1{font-size:36px}.pegboard{padding:20px 16px}.bench-section{padding:32px 18px}.bench-log{white-space:pre-wrap;font-size:13.5px}}
+@media (prefers-color-scheme:dark){.bench-hero,.bench-section{background:#16241c;color:#e6efe7}.bench-hero h1,.bench-big{color:#eef4ee}.bench-lede,.bench-intro,.bench-row p,.bench-step p,.bench-faq p{color:#b9cdbd}.bench-fine{color:#9db8a4}.bench-cta.ghost{color:#f2c230;border-color:#f2c230}.bench-ledger{border-top-color:#eef4ee}.bench-row,.bench-faq{border-bottom-color:#2c4638}.bench-steps{background:#1b2f24;border-color:#eef4ee}.bench-step{border-color:#2c4638}.bench-step .n{color:#f2c230}.bench-all{color:#f2c230}}
