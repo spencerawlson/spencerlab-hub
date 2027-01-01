@@ -1438,3 +1438,48 @@ a.project:hover{box-shadow:none; transform:none; border-color:#BFDBFE}
 @media (max-width:860px){.bench-hero{grid-template-columns:1fr;padding-block:40px 48px}.bench-steps{grid-template-columns:1fr 1fr}.bench-step{border-bottom:1px solid #c9d2c6}}
 @media (max-width:520px){.bench-steps{grid-template-columns:1fr}.bench-step{border-right:0}.bench-hero h1{font-size:36px}.pegboard{padding:20px 16px}.bench-section{padding:32px 18px}.bench-log{white-space:pre-wrap;font-size:13.5px}}
 @media (prefers-color-scheme:dark){.bench-hero,.bench-section{background:#16241c;color:#e6efe7}.bench-hero h1,.bench-big{color:#eef4ee}.bench-lede,.bench-intro,.bench-row p,.bench-step p,.bench-faq p{color:#b9cdbd}.bench-fine{color:#9db8a4}.bench-cta.ghost{color:#f2c230;border-color:#f2c230}.bench-ledger{border-top-color:#eef4ee}.bench-row,.bench-faq{border-bottom-color:#2c4638}.bench-steps{background:#1b2f24;border-color:#eef4ee}.bench-step{border-color:#2c4638}.bench-step .n{color:#f2c230}.bench-all{color:#f2c230}}
+
+/* Unified bench palette Jan 1: ONE system — deep green + paper. No blue, no white shell. */
+:root{--void:#0f2018;--bg:#12261c;--bg-2:#183325;--surface:rgba(238,244,238,.06);--surface-2:rgba(238,244,238,.10);--surface-3:rgba(238,244,238,.16);--glass-tint:none;--glass-sheen:none;--glass-lift:none;--ink:#eef4ee;--ink-hi:#fff;--ink-2:#b9cdbd;--ink-3:#8fae97;--line:rgba(238,244,238,.16);--line-2:rgba(238,244,238,.28);--blue:#1e4d3b;--blue-hi:#2a6a50;--accent:#9fd8b4;--accent-ink:#c8ecd4;--accent-soft:rgba(159,216,180,.14);--ok:#9fd8b4;--info:#9fd8b4;--glow:none;--glow-blue:none;--term-bg:#0b1a12;--term-ink:#d7e6d8;--term-dim:#8fae97;--term-line:rgba(238,244,238,.16);--maxw:1600px;--pad:20px;color-scheme:dark}
+html{background:#12261c}
+body{background:#12261c!important;color:#eef4ee}
+body::before,body::after{display:none!important}
+.wrap{max-width:1600px;padding-inline:20px}
+.site-head{background:#12261c!important;border-bottom:1px solid rgba(238,244,238,.16);box-shadow:none!important;backdrop-filter:none}
+.brand .mark{background:#eef4ee!important;color:#12261c!important;box-shadow:none}
+.brand .name b{color:#fff}.brand .name small,.mainnav a{color:#b9cdbd}
+.mainnav a:hover,.mainnav a[aria-current="page"]{color:#fff;background:rgba(238,244,238,.10)}
+.head-btn,.btn.primary{background:#eef4ee!important;color:#12261c!important;border-color:#eef4ee;box-shadow:none}
+.head-btn:hover,.btn.primary:hover{background:#c8ecd4!important}
+.searchbox,.iconbtn,.btn{background:rgba(238,244,238,.08);border-color:rgba(238,244,238,.24);color:#eef4ee}
+.status-pill{background:transparent;border-color:rgba(238,244,238,.24)}
+.bench-hero,.bench-section{background:transparent!important;color:#eef4ee;border-radius:0;margin-top:0;padding-inline:20px}
+.bench-hero{padding-block:40px 48px;gap:36px}
+.bench-section{padding-block:36px}
+.bench-hero h1,.bench-big{color:#fff}
+.bench-kicker{color:#9fd8b4}
+.bench-lede,.bench-intro,.bench-row p,.bench-step p,.bench-faq p{color:#b9cdbd}
+.bench-fine{color:#8fae97}
+.bench-cta{background:#eef4ee;color:#12261c;border-color:#eef4ee}
+.bench-cta.ghost{background:transparent;color:#eef4ee;border-color:#eef4ee}
+.bench-cta.label,.bench-price{background:#eef4ee;color:#12261c;border-color:#eef4ee}
+.pegboard{background:#1e4d3b}
+.bench-ledger{border-top-color:#eef4ee}
+.bench-row,.bench-faq{border-bottom-color:rgba(238,244,238,.18)}
+.bench-steps{background:#183325;border-color:rgba(238,244,238,.35)}
+.bench-step{border-color:rgba(238,244,238,.18)}
+.bench-step .n,.bench-all{color:#9fd8b4}
+.bench-log{background:#0b1a12}.bench-log b{color:#9fd8b4}
+.bench-closing{background:#1e4d3b}
+.section{padding-block:24px}
+.card,.topic,.skill,.project,.feature,.result,.stat{background:#183325!important;border-color:rgba(238,244,238,.16);box-shadow:none!important;backdrop-filter:none}
+.site-foot{background:#0f2018!important;border-top:1px solid rgba(238,244,238,.16);box-shadow:none!important;margin-top:40px}
+.site-foot h4,.site-foot li a,.site-foot p{color:#b9cdbd}
+.site-foot .fine{color:#8fae97;border-top-color:rgba(238,244,238,.16)}
+.chip,.kicker{background:rgba(159,216,180,.14);border-color:rgba(159,216,180,.35);color:#c8ecd4}
+.thumb.gen{background:linear-gradient(160deg,#1e4d3b,#0f2018)}
+.thumb[data-cat],.topic[data-cat]{--c:#9fd8b4}
+@media(max-width:860px){.bench-hero{padding-block:28px 36px}.wrap,.bench-hero,.bench-section{padding-inline:16px}}
+.mainnav button,.mainnav summary{color:#b9cdbd!important;background:transparent}
+.lang-switch{background:#eef4ee!important;color:#12261c!important;border-color:#eef4ee!important}
+.stat b,.stat b.c-cyan,.stat b.c-ok{color:#fff!important}
