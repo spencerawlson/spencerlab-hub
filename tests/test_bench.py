@@ -20,7 +20,7 @@ def client(tmp_path, monkeypatch):
 
 def test_bench_home_en(client):
     html = client.get("/").text
-    assert "A server in your closet. A website that earns its keep." in html
+    assert "Build digital." in html
     assert "Running on the bench right now" in html
     assert "$500–$1,500" in html and "$1,000–$5,000" in html
     assert "mailto:spencerawlson.spad@gmail.com" in html
@@ -31,6 +31,6 @@ def test_bench_home_en(client):
 
 def test_bench_home_fr(client):
     html = client.get("/fr").text
-    assert "Un serveur dans votre placard. Un site web qui rapporte." in html
+    assert "Construire le numérique." in html
     assert "500 $ à 1 500 $" in html and "1 000 $ à 5 000 $" in html
     assert "data-console-input" in html
