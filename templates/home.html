@@ -3,10 +3,11 @@
 {% import "lab_macros.html" as lab_m with context %}
 {% block content %}
 
-<section class="wrap bench-hero" id="console">
-  <div class="bench-lead">
+<section class="wrap bench-hero anim-hero" id="console">
+  <canvas id="hero-net" aria-hidden="true"></canvas>
+  <div class="bench-lead" id="hero-lead">
     <p class="bench-kicker">{{ t.home_kicker }}</p>
-    <h1>{{ t.bench_h1 }}<span class="mint">{{ t.bench_h1b }}</span></h1>
+    <h1 aria-label="{{ t.bench_h1 }} {{ t.bench_h1b }}"><span aria-hidden="true">{% for w in t.bench_h1.split() %}<span class="hword"><span style="animation-delay:{{ loop.index0 * 0.14 }}s">{{ w }}</span></span> {% endfor %}<span class="mint">{% for w in t.bench_h1b.split() %}<span class="hword"><span class="sheen" style="animation-delay:{{ (t.bench_h1.split()|length + loop.index0) * 0.14 }}s,1.8s">{{ w }}</span></span> {% endfor %}</span></span></h1>
     <p class="bench-lede">{{ t.bench_lede }}</p>
     <div class="bench-cta-row">
       <a class="bench-cta" href="#bench-services">{{ t.bench_cta_prices }}</a>
@@ -56,7 +57,7 @@
     <p class="peg-note">{{ t.bench_note }}</p>
   </aside>
 </section>
-<div class="wrap tools-strip"><b>TOOLS OF THE LAB</b><span>Proxmox</span><span>Python</span><span>FastAPI</span><span>Cloudflare</span><span>Docker</span></div>
+<div class="tools-marquee"><div class="tools-track"><b>TOOLS OF THE LAB</b><span>Proxmox</span><span>Python</span><span>FastAPI</span><span>Cloudflare</span><span>Docker</span><span aria-hidden="true"><b>TOOLS OF THE LAB</b></span><span aria-hidden="true">Proxmox</span><span aria-hidden="true">Python</span><span aria-hidden="true">FastAPI</span><span aria-hidden="true">Cloudflare</span><span aria-hidden="true">Docker</span></div></div>
 
 <section class="wrap bench-section" id="bench-services" aria-labelledby="h-services">
   <h2 class="bench-big" id="h-services">{{ t.bench_svc_h }}</h2>
@@ -218,4 +219,5 @@
 {% for s in services %}{% set _ = cservices.append({"id": s.id, "name": s.name, "range": s.range, "tag": s.tag, "tiers": s.tiers}) %}{% endfor %}
 <script type="application/json" id="console-data">{{ {"posts": cposts, "topics": ctopics, "total": total, "services": cservices, "lang": lang, "prefix": pfx} | tojson }}</script>
 <script src="/static/console.js?v=10" defer></script>
+<script src="/static/hero.js?v=1" defer></script>
 {% endblock %}
