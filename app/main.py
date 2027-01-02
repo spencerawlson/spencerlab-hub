@@ -314,6 +314,29 @@ _LISTING = {
 }
 
 
+_CAROUSEL = ["road-to-cissp", "shipitayiti", "kay-ayiti", "axionory",
+             "farelune", "project-zero", "zaka-3d"]
+
+
+def _carousel(lang: str):
+    by_slug = {e["slug"]: i18n.localize_entry(e, lang) for e in _ENTRIES}
+    proj = {p["slug"]: p for p in PROJECTS}
+    cards = []
+    for slug in _CAROUSEL:
+        if slug == "axionory":  # bench-log product; no write-up entry yet
+            cards.append({"slug": slug, "name": "Axionory",
+                          "kind": "Outils marketing" if lang == "fr" else "Marketing tools",
+                          "blurb": ("Outils marketing, construits et hébergés à l'interne."
+                                    if lang == "fr" else
+                                    "Marketing tools, built and hosted in-house."),
+                          "link": "https://axionory.com", "entry": None})
+            continue
+        p = dict(i18n.localize_project(proj[slug], lang))
+        p["entry"] = by_slug.get(p.get("post"))
+        cards.append(p)
+    return cards
+
+
 def _home(request: Request, lang: str):
     entries = i18n.localize_entries(_ENTRIES, lang)
     posts = [e for e in entries if e["type"] == "post"]
@@ -325,7 +348,7 @@ def _home(request: Request, lang: str):
         "total_posts": len(posts), "total": len(entries),
         "lab": LAB.status(), "activity": ACTIVITY.feed(_ENTRIES, limit=8),
         "building": [e for e in entries if e.get("status") in ("in-progress", "planned")][:3],
-        "services": i18n.services_for(lang, SERVICES),
+        "services": i18n.services_for(lang, SERVICES), "carousel": _carousel(lang),
         "seo_title": _SEO[lang]["home_t"], "seo_desc": _SEO[lang]["home_d"],
     })
 
