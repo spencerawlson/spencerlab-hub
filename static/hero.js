@@ -88,7 +88,7 @@
 
   // --- scroll reveals (added by JS so no-JS stays fully visible) ---
   var targets = document.querySelectorAll(
-    '.bench-section,.section,.bench-row,.bench-step,.bench-faq,.feature,.topic,.card,.contact-band');
+    '.bench-section,.bench-row,.bench-step,.bench-faq,.explore-links a');
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }

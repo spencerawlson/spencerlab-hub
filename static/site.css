@@ -1693,3 +1693,52 @@ body::before,body::after{display:none!important}
   .peg-item,.lamp,.tools-track{animation:none}
   .reveal{opacity:1;transform:none}
 }
+
+/* STOREFRONT TRIM (Spencer Jan 1 23:33) — home = hero+terminal, services,
+   process, bench, FAQ, explore strip, closing. Fixes the 5 photo defects. */
+/* 1. Terminal sized to content: intro + prompt visible on load, no empty slab.
+   Root cause was min-height:440px + contain:size stretching the body so the
+   intro/prompt sat at the top of a tall void. */
+.console{contain:none;min-height:0}
+.console-body{flex:0 1 auto;min-height:168px;max-height:340px;background:#0b1830;color:#dbeafe;text-shadow:none}
+.console-intro{color:#bcd6f7;font-size:13.5px;line-height:1.6}
+.console-intro b,.console .hl{color:#f59e0b}
+.console .prompt{color:#4ade80;text-shadow:none}
+.console-line input{color:#fff;caret-color:#4ade80}
+.console .out{color:#dbeafe;border-left-color:rgba(245,158,11,.5)}
+.console .out a{color:#93c5fd}
+.console .dim{color:#8fb0d8}
+.console-bar{background:#081226}
+.console-bar .who{color:#dbeafe}
+.console-bar .tls{color:#8fb0d8}.console-bar .tls .i{color:#4ade80}
+.console-foot{background:#081226;color:#8fb0d8;border-top-color:rgba(219,234,254,.18)}
+.console-foot .dim{color:#8fb0d8}
+.console-foot button{color:#4ade80}
+.console-foot button:hover{color:#fff}
+.console::after{opacity:.25}
+/* 2. Hero stats: strong contrast, hard shadow like peg items */
+.bench-stats .stat{background:#fff!important;border:2px solid #12233d;border-radius:14px;box-shadow:6px 6px 0 rgba(18,35,61,.9);padding:16px 18px}
+.bench-stats .stat b,.bench-stats .stat b.c-cyan,.bench-stats .stat b.c-ok{color:#0b1830!important;font-size:26px;line-height:1.1}
+.bench-stats .stat span{color:#24365a;font-size:13.5px;font-weight:600;margin-top:4px}
+/* 3. Bench log sized to content, not a full-width empty slab */
+.bench-log{width:fit-content;max-width:100%;padding:26px 32px;line-height:1.85;font-size:15.5px;box-shadow:8px 8px 0 rgba(127,176,232,.55)}
+/* explore strip: compact cards to inner pages */
+.explore-strip{margin-top:44px}
+.explore-strip h3{font-size:20px;font-weight:800;color:#0b1830;margin:0 0 16px;letter-spacing:-.01em}
+.explore-links{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.explore-links a{background:#fff;border:2px solid #12233d;border-radius:14px;padding:18px;color:#0b1830;font-weight:800;font-size:17px;text-decoration:none;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.explore-links a span{display:block;margin-top:5px;font-size:13.5px;font-weight:600;color:#3d5170;line-height:1.45}
+.explore-links a:hover{transform:translate(-3px,-4px);box-shadow:7px 8px 0 #7fb0e8}
+.explore-links a:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+@media(max-width:1020px){.explore-links{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.explore-links{grid-template-columns:1fr 1fr}.bench-log{width:auto;padding:20px;font-size:13.5px}}
+@media(max-width:400px){.explore-links{grid-template-columns:1fr}}
+/* 4. Closing band balanced: copy left, real prices + CTA right */
+.bench-closing{display:grid;grid-template-columns:1.35fr .65fr;gap:36px;align-items:center;padding:44px}
+.bench-closing h2{max-width:20em}
+.bench-closing p{max-width:42em}
+.bench-closing-side{display:grid;gap:12px;justify-items:start}
+.bench-closing-price{font-family:var(--mono);font-size:22px;font-weight:700;color:#fff;margin:0}
+.bench-closing-price small{display:block;font-size:12.5px;font-weight:600;color:#bfdbfe;margin-top:2px}
+.bench-closing .bench-cta.label{margin-top:8px}
+@media(max-width:860px){.bench-closing{grid-template-columns:1fr;padding:32px 24px;gap:24px}}
