@@ -28,7 +28,9 @@ def test_replace_keeps_site_fields_and_appends_update(client):
 
     html = client.get("/pentested/nmap-recon-on-the-lab").text
     assert "Build log" in html and "70%" in html and "Scanned the second subnet." in html
-    assert "Scanned the second subnet." in client.get("/").text   # surfaced in the activity feed
+    # Storefront trim (Jan 1 23:33): activity feed left home; it surfaces on /lab.
+    assert "Scanned the second subnet." in client.get("/lab").text
+    assert "Scanned the second subnet." not in client.get("/").text
 
 
 @pytest.mark.parametrize("overrides", [{"status": "done-ish"}, {"progress": 140}, {"progress": "half"}])
@@ -40,7 +42,9 @@ def test_lab_api_shape_without_agents(client, monkeypatch):
     monkeypatch.setattr(main, "LAB", Lab("https://example.invalid"))
     d = client.get("/api/lab").json()
     assert set(d) >= {"now", "history", "uptime", "agents"}
-    assert "offline" in client.get("/").text or d["agents"]["online"]
+    # Storefront trim: telemetry/agents panel left home; /lab still shows it.
+    assert "offline" in client.get("/lab").text or d["agents"]["online"]
+    assert "HA AGENTS" not in client.get("/").text
 
 
 def test_agents_offline_without_path(monkeypatch):

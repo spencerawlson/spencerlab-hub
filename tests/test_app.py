@@ -77,9 +77,13 @@ def test_pages_render(client, path):
     assert client.get(path).status_code == 200
 
 
-def test_home_features_newest(client):
+def test_home_console_data_newest_first(client):
+    # Storefront trim (Jan 1 23:33): home no longer embeds featured/latest
+    # sections; newest-first order now lives in the terminal console-data.
     html = client.get("/").text
-    assert html.index("Cyberdeck Video") < html.index("Tunnel Post")
+    assert 'id="h-featured"' not in html
+    data = html.split('id="console-data"')[1]
+    assert data.index("Cyberdeck Video") < data.index("Tunnel Post")
 
 
 def test_post_page_strips_masthead_keeps_byline_and_builds_toc(client):
