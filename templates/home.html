@@ -58,6 +58,29 @@
 </section>
 <div class="tools-marquee"><div class="tools-track"><b>TOOLS OF THE LAB</b><span>Proxmox</span><span>Python</span><span>FastAPI</span><span>Cloudflare</span><span>Docker</span><span aria-hidden="true"><b>TOOLS OF THE LAB</b></span><span aria-hidden="true">Proxmox</span><span aria-hidden="true">Python</span><span aria-hidden="true">FastAPI</span><span aria-hidden="true">Cloudflare</span><span aria-hidden="true">Docker</span></div></div>
 
+<section class="wrap bench-section work-carousel" aria-labelledby="h-work">
+  <div class="work-head">
+    <div><h2 class="bench-big" id="h-work">{{ t.work_h }}</h2>
+    <p class="bench-intro">{{ t.work_sub }}</p></div>
+    <div class="work-controls">
+      <button type="button" class="work-btn" data-work-prev aria-label="{{ t.work_prev }}">‹</button>
+      <button type="button" class="work-btn" data-work-next aria-label="{{ t.work_next }}">›</button>
+    </div>
+  </div>
+  <div class="work-track" data-work-track tabindex="0" aria-label="{{ t.work_h }}">
+    {% for p in carousel %}
+    <a class="work-card" href="{{ p.entry.url if p.entry else p.link }}"{% if not p.entry and p.link %} target="_blank" rel="noopener noreferrer"{% endif %}>
+      {% if p.image %}<span class="work-cover{% if p.image_fit %} {{ p.image_fit }}{% endif %}"><img src="{{ p.image }}" alt="{{ p.image_alt or '' }}" loading="lazy"></span>
+      {% else %}<span class="work-cover work-initial" aria-hidden="true">{{ p.name[0] }}</span>{% endif %}
+      <span class="work-kind">{{ p.kind }}</span>
+      <b>{{ p.name }}</b>
+      <span class="work-blurb">{{ p.blurb.split('. ')[0] }}.</span>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="bench-all"><a href="{{ pfx }}/projects">{{ t.work_all }}</a></p>
+</section>
+
 <section class="wrap bench-section" id="bench-services" aria-labelledby="h-services">
   <h2 class="bench-big" id="h-services">{{ t.bench_svc_h }}</h2>
   <p class="bench-intro">{{ t.bench_svc_sub }}</p>
@@ -133,5 +156,5 @@
 {% for s in services %}{% set _ = cservices.append({"id": s.id, "name": s.name, "range": s.range, "tag": s.tag, "tiers": s.tiers}) %}{% endfor %}
 <script type="application/json" id="console-data">{{ {"posts": cposts, "topics": ctopics, "total": total, "services": cservices, "lang": lang, "prefix": pfx} | tojson }}</script>
 <script src="/static/console.js?v=10" defer></script>
-<script src="/static/hero.js?v=2" defer></script>
+<script src="/static/hero.js?v=3" defer></script>
 {% endblock %}

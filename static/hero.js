@@ -96,3 +96,19 @@
   }, { threshold: .12 });
   targets.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
 })();
+
+// --- work carousel prev/next (native swipe/scroll; no autoplay) ---
+(function () {
+  var track = document.querySelector('[data-work-track]');
+  if (!track) return;
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function step(dir) {
+    var card = track.querySelector('.work-card');
+    var w = card ? card.getBoundingClientRect().width + 18 : 320;
+    track.scrollBy({ left: dir * w, behavior: reduced ? 'auto' : 'smooth' });
+  }
+  var prev = document.querySelector('[data-work-prev]');
+  var next = document.querySelector('[data-work-next]');
+  if (prev) prev.addEventListener('click', function () { step(-1); });
+  if (next) next.addEventListener('click', function () { step(1); });
+})();
